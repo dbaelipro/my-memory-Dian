@@ -26,6 +26,7 @@ Correspondances (noms exacts) :
 
 ## 1. Démarrer une conversation (`/memory-engine <epic>`)
 Rien n'est écrit dans le dépôt avant la validation de l'utilisateur. Ensuite, la validation de phase ne couvre que la fiche et le Readme : dès que la fiche existe, un document de `docs/` se crée ou s'enrichit sans attendre (demande de l'utilisateur ou produit du travail), se commite et se signale en une ligne.
+- Si l'argument est `HOME`, c'est la conversation HOME : passe directement à la section 9, sans demander de domaine ni d'epic.
 - Si l'argument est une **sous-commande** (section 12, par exemple `revue-domaines`), exécute-la au lieu de démarrer un epic.
 - Epic Y : le nom passé après la commande ; à défaut, le nom de la conversation donné dans le premier message ; sinon, à demander. Claude ne voit pas le nom de la conversation.
 - Domaine X : le nom du projet Claude auquel la session est rattachée ; sinon, à demander. Confirme-le avec l'utilisateur.

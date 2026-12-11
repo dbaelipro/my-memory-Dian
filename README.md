@@ -2,6 +2,27 @@
 
 Une mémoire personnelle tenue par Claude, rangée par domaine, pour finir ses epics un par un. Un dépôt GitHub privé en Markdown, des règles écrites dans le dépôt, un skill Claude qui les applique : pas de serveur, pas de base de données.
 
+**Pourquoi** : chaque conversation avec une IA produit du contexte, des décisions et des apprentissages, et presque tout s'évapore à la conversation suivante. Les sujets s'éparpillent, les travaux restent ouverts. Ici, la continuité vit dans des fichiers versionnés que Claude lit et tient à jour, pas dans les conversations : on peut en abandonner une sans rien perdre, et on finit ce qu'on commence.
+
+```mermaid
+flowchart LR
+  subgraph CL["Claude · ordinateur et mobile"]
+    H["Conversation HOME · tableau de bord"]
+    P["Projet Claude = domaine"]
+    C["Conversation = epic"]
+    P --> C
+  end
+  subgraph GH["Dépôt GitHub privé · source unique, historique Git"]
+    HM["HOME.md · SESSIONS.md"]
+    D["domains/X/ · Readme, epics, docs"]
+    E["_memory_engine/ · règles, skill, agents"]
+  end
+  H <--> HM
+  C <-- "lit · écrit · commit" --> D
+  C -. "suit les règles" .-> E
+  D -. "lien, jamais copie" .-> DR["Google Drive · documents lourds"]
+```
+
 > **La règle à bien comprendre**
 > - **1 projet Claude = 1 domaine** : le dossier `domains/X/`, au même nom exact.
 > - **1 conversation Claude = 1 epic du domaine** : sa fiche `domains/X/epics/Y.md`, au même nom exact. Un epic est un travail avec un objectif, des critères de succès et une fin.
@@ -23,6 +44,10 @@ Au début de chaque conversation, Claude charge sa fiche, puis il la met à jour
 | `_memory_engine/` | Le moteur : [Conventions](_memory_engine/Conventions.md), skill, agents, scripts, [Guide](_memory_engine/Guide.md) |
 
 **HOME** est la conversation d'accueil, hors domaine : elle installe le système, puis veille à l'équilibre et au focus d'ensemble. Les domaines lui écrivent, et elle leur écrit, par la section **Messages** de leurs fichiers.
+
+## Ce qui n'entre jamais dans la mémoire
+
+Pas de secrets (mots de passe, clés, jetons), pas de données internes d'un employeur ou d'un client, pas de données personnelles de tiers. Le dépôt est privé, mais il est copié sur chaque appareil et dans chaque session Claude. Le confidentiel nécessaire va dans le Drive, lié depuis la mémoire et jamais copié.
 
 ## Ce qu'il faut côté Claude
 
@@ -50,8 +75,8 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 ```text
 Cette conversation est HOME. Installe MyMemoryEngine dans ce dépôt vide, sans rien me demander :
 1. Clone https://github.com/dbaelipro/my-memory-Dian à côté, et copie son contenu dans ce dépôt, sauf .git/, LICENSE et les domaines d'exemple (domains/MyCareer, domains/TechEngineering, domains/PersonalTrips).
-2. Remplace partout <votre-compte>/<votre-memoire> par le nom de ce dépôt.
-3. Dans HOME.md, vide les priorités d'exemple et mets le lien de cette session dans « Accès ». Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
+2. Remplace partout <votre-compte>/<votre-memoire> par le nom complet de ce dépôt (propriétaire/nom), puis <votre-memoire> seul par son nom.
+3. Dans HOME.md, vide les priorités d'exemple et la ligne « À ne pas travailler », et mets le lien de cette session dans « Accès ». Dans README.md, retire la ligne des domaines d'exemple de « Pour aller plus loin ». Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
 4. Fabrique le ZIP du skill (le dossier _memory_engine/skills/memory-engine/, en memory-engine/ à la racine du ZIP) et donne-le-moi à télécharger.
 Termine en me disant d'ajouter ce ZIP à mon compte Claude, puis de revenir ici taper /memory-engine HOME.
 ```
@@ -116,6 +141,20 @@ Les posts que vous enregistrez sur LinkedIn arrivent dans `linkedin/<Domaine>/`,
 - Entretien : `linkedin.py drop <id>` retire un post, `linkedin.py tidy` réaligne les notes déplacées d'un domaine à l'autre, `linkedin.py last` donne l'âge de la dernière collecte (revue hebdomadaire dans HOME).
 
 **Limites** : LinkedIn ne donne pas la date d'enregistrement, donc une note porte la date de publication du post. Rien ne tourne ordinateur éteint. Restez dans un usage personnel, conforme aux conditions de LinkedIn.
+
+## Mettre à jour le moteur
+
+Le modèle évolue. Votre copie, elle, ne bouge pas toute seule. Pour récupérer une nouvelle version, collez ce prompt dans HOME :
+
+```text
+Mets à jour le moteur de ma mémoire depuis le modèle https://github.com/dbaelipro/my-memory-Dian. Clone-le à côté, compare sa version (_memory_engine/CHANGELOG.md) à la mienne, puis présente-moi les différences de _memory_engine/, .claude/agents/ et CLAUDE.md, une par une. Garde mes adaptations : le nom de mon dépôt, mes règles de classement LinkedIn, et tout ce que mes epics de MyMemoryEngine ont changé. Ne touche jamais à domains/, HOME.md, SESSIONS.md ni linkedin/. Une fois mes choix faits, lance python3 _memory_engine/bin/sessions.py, fais un commit « systeme : mise à jour du moteur v<N> » et pousse. Si le skill a changé, fabrique son ZIP pour que je le réinstalle.
+```
+
+## Tester et faire un retour
+
+Le premier test est réussi si une personne qui découvre le dépôt va, **sans aide**, d'un compte Claude vierge à son premier epic en `running`, en moins de 30 minutes, et sait ensuite retrouver la conversation HOME et rouvrir son epic.
+
+Notez au fil de l'eau chaque endroit où vous hésitez, attendez ou devinez, puis ouvrez une [issue](https://github.com/dbaelipro/my-memory-Dian/issues) : ce qui était clair, ce qui ne l'était pas, ce qui a bloqué.
 
 ## Pour aller plus loin
 

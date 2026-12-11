@@ -4,7 +4,7 @@
 
 ## Priorités
 1. [MyCareer / 02-Objectifs2027](domains/MyCareer/epics/02-Objectifs2027.md) — objectifs prêts pour l'entretien annuel de janvier, en `running`.
-2. [PersonalTrips / 01-Ete2027](domains/PersonalTrips/epics/01-Ete2027.md) — vols à réserver avant le 31 janvier.
+2. [PersonalTrips / 02-Ete2027](domains/PersonalTrips/epics/02-Ete2027.md) — Japon à confirmer, vols à réserver avant le 31 janvier.
 3. [TechEngineering / 01-AgentsDeCode](domains/TechEngineering/epics/01-AgentsDeCode.md) — une tâche par semaine.
 
 **À ne pas travailler tant que les priorités ne sont pas réglées** : [TechEngineering / 02-OpenTelemetry](domains/TechEngineering/epics/02-OpenTelemetry.md).
