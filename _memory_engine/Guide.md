@@ -51,6 +51,10 @@ flowchart LR
 
 La conversation elle-même n'est jamais stockée : seule la synthèse compte, et elle doit se suffire.
 
+### Les domaines se parlent sans se mélanger
+
+Un domaine peut lire les autres, en lecture seule. Pour leur écrire, il ajoute une ligne dans la section **Messages** en fin du Readme du destinataire (ou de `README.md` pour HOME). À la reprise suivante dans ce domaine, Claude présente chaque message, vous décidez de ce qu'il devient, et il est retiré. HOME veille à l'équilibre et au focus d'ensemble ; chaque domaine s'occupe de lui-même.
+
 ### Ce que vous voyez
 
 - `README.md` : vos priorités et vos domaines, tenus par la conversation HOME.

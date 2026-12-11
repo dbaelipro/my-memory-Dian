@@ -39,6 +39,7 @@ _memory_engine/              le moteur : tout l'opérationnel, rien du contenu d
   Conventions.md             règles, source unique
   CHANGELOG.md               historique des versions du moteur
   skills/memory-engine/      source du skill (SKILL.md, prompts/ des sous-commandes), à déployer sur le compte
+  skills/content-review/  skill métier de relecture (SKILL.md, grilles dans checklists/), en inner-sourcing
   agents/                    source des agents (linkedin-collect), à déployer dans .claude/agents/
   bin/                       scripts des opérations régulières (sessions.py génère SESSIONS.md)
   model/example/             domaine de référence et espace de test
@@ -64,10 +65,18 @@ domains/<Domaine>/
 ```
 Tout sauf la fiche est créé au premier besoin. Un domaine réduit à sa fiche est un état valide.
 
-La fiche domaine sert à l'utilisateur et à Claude pour lancer un projet et mesurer l'atteinte des objectifs. Frontmatter : `type: domaine`, `langue` (langue des documents écrits par Claude dans `docs/` : `fr` par défaut, `en`…), `maj`. Trois parties :
+La fiche domaine sert à l'utilisateur et à Claude pour lancer un projet et mesurer l'atteinte des objectifs. Frontmatter : `type: domaine`, `langue` (langue des documents écrits par Claude dans `docs/` : `fr` par défaut, `en`…), `maj`. En tête, une section **Cadrage** facultative : les instructions de comportement pour Claude dans tout projet du domaine, en copie des instructions du projet Claude (les deux textes changent ensemble) ; elle est lue et appliquée avant le reste. Puis trois parties :
 1. **État de l'art** : raison d'être, situation, apprentissages par projet avec leurs remarques annexes (une revue facultative peut produire un document dans `docs/`), tableau des projets (phase, prochaine action), et une ligne **Next** pour le projet suivant. C'est ce que le lancement présente.
 2. **Manques et idées** : manques du domaine avec leur sévérité (haute, moyenne, basse), laissés ouverts ; idées en une ligne chacune, avec leur difficulté (faible, moyenne, forte) et un incrément au format PDCA (Plan → Do → Check → Act).
 3. **Bon à savoir** : le minimum à ne pas ignorer (règles, limites, cadre, documents clés, lien vers `References.md`) ; pas fait pour être lu.
+
+En fin de Readme, une section **Messages** reçoit les messages des autres domaines et de HOME (voir « Relations entre domaines ») ; elle est créée au premier message et retirée quand elle est vide.
+
+**Relations entre domaines**
+- **Lecture** : tout domaine peut lire les autres, en lecture seule ; Claude le dit en une ligne quand il le fait.
+- **Message** : HOME, un domaine ou un projet peut écrire à un autre domaine, et un domaine à HOME, par une ligne dans la section **Messages** en fin du Readme du destinataire (`README.md` racine pour HOME) : `- AAAA-MM-JJ — de X/Y : message`. Pas d'inbox ailleurs ; rien d'autre n'est modifié chez le destinataire.
+- **Lecture obligatoire** : à chaque reprise de conversation dans un projet du domaine (et dans HOME pour `README.md`), Claude lit la section Messages et présente chaque message ; l'utilisateur décide de ce qu'il devient (idée, manque, Bon à savoir, document, action du projet, ou rien) ; le message traité est retiré de la section.
+- **Rôles** : HOME s'occupe de l'équilibre et du focus global ; chaque domaine s'occupe de lui-même.
 
 Cette forme est un prérequis du closing : à la fin d'un closing, le Readme du domaine la respecte. Le modèle [[_memory_engine/model/example/Readme|Exemple]] sert de référence.
 
@@ -150,3 +159,4 @@ Pour qu'un site statique ou une application de lecture puisse s'ajouter plus tar
 4. Propager aux domaines dans un commit dédié, préfixé `systeme : v<N>`, qui ne contient que les adaptations de forme et jamais de changement de contenu.
 5. Mettre à jour le skill dans `_memory_engine/skills/memory-engine/`, puis le **déployer** : Claude présente la mise à jour, l'utilisateur l'accepte, et le skill déployé est utilisable par Claude. C'est le seul terme employé, jamais « carte » ni « proposition de skill ».
 6. Un agent se modifie dans `_memory_engine/agents/`, puis se **déploie** par copie à l'identique dans `.claude/agents/` (emplacement imposé par Claude Code), dans le même commit ; `_memory_engine/bin/sessions.py` refuse un agent non déployé.
+7. **Inner-sourcing des skills métier** : tout domaine peut contribuer à un skill métier de `_memory_engine/skills/` (aujourd'hui `content-review`), à la demande de l'utilisateur, avec ce qu'il a appris lui-même. La contribution ajoute une ligne au Journal de `_memory_engine/CHANGELOG.md` (date, origine `X/Y`, ce qui change), ne change pas la version du moteur, et se termine par une demande de déploiement du skill : l'utilisateur le revoit à ce moment-là. Le moteur (`memory-engine`, ce fichier, `bin/`, `agents/`, `model/`) reste réservé aux projets de MyMemoryEngine.

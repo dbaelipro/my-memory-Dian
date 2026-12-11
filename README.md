@@ -24,6 +24,7 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 3. **Ouvrez la conversation HOME** : une session Claude Code nommée `HOME`, avec votre dépôt attaché ([claude.ai/code](https://claude.ai/code)). C'est votre conversation d'accueil, hors domaine : elle installe le système, puis tient le tableau de bord (`README.md`). Collez-y le prompt d'installation ci-dessous : Claude copie le modèle, l'adapte avec vous une question à la fois, puis vous donne le ZIP du skill.
 4. **Ajoutez le ZIP du skill** à votre compte Claude (tableau ci-dessus).
 5. **Créez un projet Claude** par domaine, avec le nom exact du dossier (`MyCareer`, par exemple) et le dépôt attaché. Ouvrez-y une conversation nommée comme votre premier projet, puis tapez `/memory-engine 01-MonProjet`.
+6. **Faites les premiers pas** : dans HOME, tapez `/memory-engine premiers-pas`. Claude vous accompagne en cinq étapes : vos domaines et vos projets Claude (à épingler), Google Drive, la collecte LinkedIn, un premier message entre domaines, puis un bilan. Chaque étape optionnelle peut être passée.
 
 Jugez le système à la fin de votre premier projet, pas avant.
 
@@ -48,7 +49,7 @@ Ensuite, pose-moi une seule question à la fois, en annonçant où on en est (po
 4. Demande-moi quelles options j'active : Google Drive, collecte LinkedIn, skill de relecture. Pour la collecte LinkedIn, réécris les règles de classement de l'agent pour mes domaines, dans _memory_engine/agents/ et à l'identique dans .claude/agents/.
 5. Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
 6. Fabrique un ZIP par skill (memory-engine, et content-review si je l'active), chaque dossier de skill à la racine de son ZIP, et donne-les-moi à télécharger.
-Termine en passant avec moi la liste « Vérifier votre installation » du README, point par point, puis par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, créer un projet Claude par domaine et ouvrir ma première conversation de projet. Ensuite, cette conversation HOME reste celle du tableau de bord.
+Termine en passant avec moi la liste « Vérifier votre installation » du README, point par point, puis par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, puis revenir dans HOME taper /memory-engine premiers-pas. Ensuite, cette conversation HOME reste celle du tableau de bord.
 ```
 
 ## Options
