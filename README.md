@@ -24,7 +24,7 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 3. **Ouvrez la conversation HOME** : une session Claude Code nommée `HOME`, avec votre dépôt attaché ([claude.ai/code](https://claude.ai/code)). C'est votre conversation d'accueil, hors domaine : elle installe le système, puis tient le tableau de bord (`README.md`). Collez-y le prompt d'installation ci-dessous : Claude copie le modèle, l'adapte avec vous une question à la fois, puis vous donne le ZIP du skill.
 4. **Ajoutez le ZIP du skill** à votre compte Claude (tableau ci-dessus).
 5. **Créez un projet Claude** par domaine, avec le nom exact du dossier (`MyCareer`, par exemple) et le dépôt attaché. Ouvrez-y une conversation nommée comme votre premier projet, puis tapez `/memory-engine 01-MonProjet`.
-6. **Faites les premiers pas** : dans HOME, tapez `/memory-engine premiers-pas`. Claude vous accompagne en cinq étapes : vos domaines et vos projets Claude (à épingler), Google Drive, la collecte LinkedIn, un premier message entre domaines, puis un bilan. Chaque étape optionnelle peut être passée.
+6. **Faites les premiers pas** : revenez dans HOME et tapez `/memory-engine HOME`. Claude vous présente, un par un, les messages de bienvenue de la section **Messages** en fin de ce README : vos domaines et vos projets Claude, Google Drive, la collecte LinkedIn, un premier message entre domaines, puis un bilan. Chaque message est effacé une fois traité ; les options peuvent être passées.
 
 Jugez le système à la fin de votre premier projet, pas avant.
 
@@ -45,11 +45,11 @@ Cette conversation est HOME, la conversation d'accueil de ma mémoire : installe
 Ensuite, pose-moi une seule question à la fois, en annonçant où on en est (point n/N), et ne modifie rien d'autre avant d'avoir mes réponses.
 1. Remplace <votre-compte>/<votre-memoire> par le nom de ce dépôt (et /home/claude/<votre-memoire> par son chemin de clone) dans _memory_engine/ et .claude/. Demande-moi mon prénom pour remplacer « l'utilisateur » dans les règles et le skill, en gardant une phrase correcte (« d'Alex », pas « de Alex »).
 2. Demande-moi la langue de mes documents (fr par défaut), puis mes 1 à 3 premiers domaines, sans espace ni accent. Crée chacun depuis _memory_engine/model/example/Readme.md, avec une raison d'être en une phrase, en vidant les lignes d'exemple (apprentissages, projets, manques, idées).
-3. Réduis README.md au titre, à la présentation en deux phrases, aux liens vers le Guide et les Conventions, puis au tableau de bord réécrit avec mes domaines et le lien de cette session dans « Accès ». Aucun lien ne doit viser un domaine d'exemple.
+3. Réduis README.md au titre, à la présentation en deux phrases, aux liens vers le Guide et les Conventions, puis au tableau de bord réécrit avec mes domaines et le lien de cette session dans « Accès ». Garde à l'identique la section Messages en fin de README : ce sont les messages de bienvenue. Aucun lien ne doit viser un domaine d'exemple.
 4. Demande-moi quelles options j'active : Google Drive, collecte LinkedIn, skill de relecture. Pour la collecte LinkedIn, réécris les règles de classement de l'agent pour mes domaines, dans _memory_engine/agents/ et à l'identique dans .claude/agents/.
 5. Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
 6. Fabrique un ZIP par skill (memory-engine, et content-review si je l'active), chaque dossier de skill à la racine de son ZIP, et donne-les-moi à télécharger.
-Termine en passant avec moi la liste « Vérifier votre installation » du README, point par point, puis par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, puis revenir dans HOME taper /memory-engine premiers-pas. Ensuite, cette conversation HOME reste celle du tableau de bord.
+Termine en passant avec moi la liste « Vérifier votre installation » du README, point par point, puis par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, puis revenir dans HOME taper /memory-engine HOME pour traiter les messages de bienvenue. Ensuite, cette conversation HOME reste celle du tableau de bord.
 ```
 
 ## Options
@@ -133,3 +133,11 @@ Apache 2.0, voir [LICENSE](LICENSE).
 - Claude ne voit pas le nom de la conversation : lancez chaque conversation par `/memory-engine <projet>`, avec le nom exact du projet.
 - Claude ne peut pas archiver une conversation : à la fin d'une session de closing, il vous demande de le faire.
 - Le skill existe en deux copies, dans le dépôt et sur le compte Claude : après chaque changement, réinstallez-le sur le compte.
+
+## Messages
+<!-- Messages reçus par HOME, une ligne chacun : `- AAAA-MM-JJ — de X/Y : message`. Claude les présente un par un à chaque reprise de HOME, et retire chacun une fois traité. Les cinq ci-dessous sont les messages de bienvenue, à traiter dans l'ordre juste après l'installation. -->
+- 2026-12-11 — de MyMemoryEngine : Bienvenue 1/5, vos domaines. Reprenez avec moi vos projets Claude existants (un domaine chacun, nom sans espace ni accent, instructions recopiées dans la section Cadrage), ajoutez ceux qui manquent (2 à 5 domaines), créez chaque Readme depuis le modèle, épinglez les projets Claude dans la barre latérale, puis redites-moi la règle : une conversation par projet, au nom exact de sa fiche, ouverte par `/memory-engine <projet>`, et une seule conversation active à la fois par domaine.
+- 2026-12-11 — de MyMemoryEngine : Bienvenue 2/5, Google Drive (option). Connecteur Google Drive ajouté, un dossier par domaine au chemin `domains/<Domaine>/docs/`, son lien dans le Bon à savoir de chaque Readme, puis un document déposé que Claude lit pour tester. Rien du Drive n'est copié dans le dépôt.
+- 2026-12-11 — de MyMemoryEngine : Bienvenue 3/5, collecte LinkedIn (option). Claude dans Chrome connecté et session LinkedIn ouverte, règles de classement de l'agent `linkedin-collect` réécrites pour vos domaines (dans `_memory_engine/agents/` et à l'identique dans `.claude/agents/`), un ou deux posts enregistrés, puis une première collecte.
+- 2026-12-11 — de MyMemoryEngine : Bienvenue 4/5, un message entre domaines. Choisissez un domaine et une idée qui le concerne : HOME lui écrit dans la section Messages de son Readme, vous ouvrez votre première conversation dans ce domaine avec `/memory-engine <projet>`, Claude vous présente le message, vous décidez ce qu'il devient, puis vous revenez ici vérifier qu'il a été retiré.
+- 2026-12-11 — de MyMemoryEngine : Bienvenue 5/5, bilan. Récapitulez domaines, options actives et premier projet, posez une ou deux priorités dans ce tableau de bord, et jugez le système à la fin de votre premier closing.

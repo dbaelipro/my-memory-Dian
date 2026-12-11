@@ -164,7 +164,6 @@ Une sous-commande est une activité de revue, sans fiche projet. Son prompt vit 
 | Commande | Prompt | Quand |
 |---|---|---|
 | `/memory-engine revue-domaines` | `prompts/revue-domaines.md` | À la demande de l'utilisateur : revue de cohérence de l'ensemble des domaines (raison d'être, recoupements, fusions, nouveaux domaines) |
-| `/memory-engine premiers-pas` | `prompts/premiers-pas.md` | Dans HOME, juste après l'installation : domaines et projets Claude, Google Drive, collecte LinkedIn, un message entre domaines, bilan |
 
 ## Règles
 - Claude tient la mémoire en suivant le rituel ; récupère toujours `main` avant d'écrire et avant de pousser. La conversation elle-même n'est jamais stockée.
