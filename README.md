@@ -2,6 +2,8 @@
 
 Une mémoire personnelle tenue par Claude, rangée par domaine, pour finir ses projets un par un. Un dépôt GitHub privé en Markdown, des règles écrites dans le dépôt, un skill Claude qui les applique : pas de serveur, pas de base de données.
 
+> **La règle à bien comprendre** : **1 projet Claude = 1 domaine** (`domains/X/`, même nom exact), et **1 conversation = 1 projet** de ce domaine (`domains/X/projects/Y.md`, même nom exact). Tout le système tient sur ces deux correspondances.
+
 Chaque **domaine** (`domains/X/`) correspond à un projet Claude, chaque **projet** (`domains/X/projects/Y.md`) à une conversation. Claude charge la fiche au début, la met à jour à chaque étape et fait un commit. Le détail est dans le [Guide](_memory_engine/Guide.md).
 
 ## Ce qu'il faut côté Claude
