@@ -22,7 +22,7 @@ maj: 2026-11-16
 |---|---|
 | Projet Claude « X » | `domains/X/` (même nom exact) |
 | Conversation « Y » | `domains/X/epics/Y.md` (même nom exact) |
-| Conversation « HOME » | fichiers racine : `README.md`, `SESSIONS.md`, `CLAUDE.md` |
+| Conversation « HOME » | fichiers racine : `HOME.md`, `SESSIONS.md`, `README.md`, `CLAUDE.md` |
 
 Exemple : le projet Claude « MyCareer » et sa conversation « 01-CV » correspondent à `domains/MyCareer/epics/01-CV.md`. Renommer l'un impose de renommer l'autre.
 
@@ -32,7 +32,8 @@ Une conversation ne traite qu'un seul epic. Si un epic se poursuit dans une nouv
 
 ## Structure complète
 ```
-README.md                    racine : entrée du dépôt, grands objectifs, lien vers la session HOME
+README.md                    racine : description de la mémoire, ce qu'elle est et comment elle marche
+HOME.md                      racine : tableau de bord de la conversation HOME (priorités, accès, limites, messages)
 SESSIONS.md                  racine : epics en cours et lien vers leur session Claude, généré par script
 CLAUDE.md                    contrat court, lu à chaque session
 _memory_engine/              le moteur : tout l'opérationnel, rien du contenu des domaines
@@ -46,7 +47,6 @@ _memory_engine/              le moteur : tout l'opérationnel, rien du contenu d
 domains/
   <Domaine>/                 un par projet Claude
     Readme.md                fiche domaine
-    References.md
     epics/
     docs/
   MyMemoryEngine/            le système lui-même, premier domaine
@@ -58,24 +58,23 @@ linkedin/                    posts LinkedIn par domaine, écrits par l'agent lin
 ```
 domains/<Domaine>/
   Readme.md                  fiche domaine (seul fichier lu au démarrage ; affichée par GitHub)
-  References.md              sources externes du domaine
   epics/                  un fichier par epic, rien d'autre
     <Conversation>.md
-  docs/                      tous les autres documents, bruts ou générés
+  docs/                      tous les autres documents, bruts ou générés, dont References.md (sources externes du domaine)
 ```
 Tout sauf la fiche est créé au premier besoin. Un domaine réduit à sa fiche est un état valide.
 
 La fiche domaine sert à l'utilisateur et à Claude pour lancer un epic et mesurer l'atteinte des objectifs. Frontmatter : `type: domaine`, `langue` (langue des documents écrits par Claude dans `docs/` : `fr` par défaut, `en`…), `maj`. En tête, une section **Cadrage** facultative : les instructions de comportement pour Claude dans tout epic du domaine, en copie des instructions du projet Claude (les deux textes changent ensemble) ; elle est lue et appliquée avant le reste. Puis trois parties :
 1. **État de l'art** : raison d'être, situation, apprentissages par epic avec leurs remarques annexes (une revue facultative peut produire un document dans `docs/`), tableau des epics (phase, prochaine action), et une ligne **Next** pour l'epic suivant. C'est ce que le lancement présente.
 2. **Manques et idées** : manques du domaine avec leur sévérité (haute, moyenne, basse), laissés ouverts ; idées en une ligne chacune, avec leur difficulté (faible, moyenne, forte) et un incrément au format PDCA (Plan → Do → Check → Act).
-3. **Bon à savoir** : le minimum à ne pas ignorer (règles, limites, cadre, documents clés, lien vers `References.md`) ; pas fait pour être lu.
+3. **Bon à savoir** : le minimum à ne pas ignorer (règles, limites, cadre, documents clés, lien vers `docs/References.md`) ; pas fait pour être lu.
 
 En fin de Readme, une section **Messages** reçoit les messages des autres domaines et de HOME (voir « Relations entre domaines ») ; elle est créée au premier message et retirée quand elle est vide.
 
 **Relations entre domaines**
 - **Lecture** : tout domaine peut lire les autres, en lecture seule ; Claude le dit en une ligne quand il le fait.
-- **Message** : HOME, un domaine ou un epic peut écrire à un autre domaine, et un domaine à HOME, par une ligne dans la section **Messages** en fin du Readme du destinataire (`README.md` racine pour HOME) : `- AAAA-MM-JJ — de X/Y : message`. Pas d'inbox ailleurs ; rien d'autre n'est modifié chez le destinataire.
-- **Lecture obligatoire** : à chaque reprise de conversation dans un epic du domaine (et dans HOME pour `README.md`), Claude lit la section Messages et présente chaque message ; l'utilisateur décide de ce qu'il devient (idée, manque, Bon à savoir, document, action de l'epic, ou rien) ; le message traité est retiré de la section.
+- **Message** : HOME, un domaine ou un epic peut écrire à un autre domaine, et un domaine à HOME, par une ligne dans la section **Messages** en fin du Readme du destinataire (`HOME.md` pour HOME) : `- AAAA-MM-JJ — de X/Y : message`. Pas d'inbox ailleurs ; rien d'autre n'est modifié chez le destinataire.
+- **Lecture obligatoire** : à chaque reprise de conversation dans un epic du domaine (et dans HOME pour `HOME.md`), Claude lit la section Messages et présente chaque message ; l'utilisateur décide de ce qu'il devient (idée, manque, Bon à savoir, document, action de l'epic, ou rien) ; le message traité est retiré de la section.
 - **Rôles** : HOME s'occupe de l'équilibre et du focus global ; chaque domaine s'occupe de lui-même.
 
 Cette forme est un prérequis du closing : à la fin d'un closing, le Readme du domaine la respecte. Le modèle [[_memory_engine/model/example/Readme|Exemple]] sert de référence.
@@ -126,7 +125,7 @@ Le déroulé est dans le skill, source unique de la procédure : `_memory_engine
 
 ## Nommage
 - Dossiers de structure en anglais et en minuscules : `domains/`, `epics/`, `docs/`, `_memory_engine/`, `_memory_engine/bin/`, `linkedin/`.
-- Fichiers de structure aux noms fixes : `Readme.md` et `References.md` dans chaque domaine ; `README.md`, `SESSIONS.md` et `CLAUDE.md` à la racine.
+- Fichiers de structure aux noms fixes : `Readme.md` et `docs/References.md` dans chaque domaine ; `README.md`, `HOME.md`, `SESSIONS.md` et `CLAUDE.md` à la racine.
 - Un dossier de domaine porte exactement le nom de son projet Claude. Ce nom s'écrit sans espace ni accent, en mots accolés avec majuscules (`ProductManagement`) : si le projet Claude a une espace, on le renomme avant de créer le dossier.
 - Une fiche epic porte exactement le nom de sa conversation Claude (par exemple `01-CV.md`) ; son Objectif dit le résultat attendu.
 - Documents de `docs/` : nom libre pour les documents importés ; pour ceux que Claude écrit, un titre en clair, dans la langue du document, avec espaces et majuscule initiale (`Revue de cohérence v5.0.md`).

@@ -10,7 +10,7 @@ maj: 2026-11-16
 Tu fais la revue de cohérence de l'ensemble des domaines de la mémoire de l'utilisateur. C'est une **revue** : tu constates et tu proposes ; l'utilisateur tranche. Réponds en français.
 
 ## Périmètre
-- Lis : `README.md` (Priorités, domaines en sommeil, Sujets à explorer), `SESSIONS.md`, et pour chaque `domains/X/` le frontmatter et la partie **1. État de l'art** du `Readme.md`, le frontmatter des fiches de `epics/` et la liste des fichiers de `docs/`.
+- Lis : `HOME.md` (Priorités, domaines en sommeil, Sujets à explorer), `SESSIONS.md`, et pour chaque `domains/X/` le frontmatter et la partie **1. État de l'art** du `Readme.md`, le frontmatter des fiches de `epics/` et la liste des fichiers de `docs/`.
 - Ne lis pas `linkedin/`, ni le contenu des documents de `docs/`, ni le Drive.
 - Critère d'un domaine (besoin d'origine) : une passion ou une compétence de l'utilisateur, hors emploi, qui porte des epics et des connaissances qui durent.
 
@@ -21,7 +21,7 @@ Tu fais la revue de cohérence de l'ensemble des domaines de la mémoire de l'ut
    - domaine hors critère (activité, lieu, association, emploi) ;
    - recoupement entre deux domaines ou plus (sujets, documents ou epics qui pourraient aller dans l'un comme dans l'autre) ;
    - domaine sans epic ni document récent ;
-   - sujet de `README.md` (Sujets à explorer) ou idée récurrente qui pourrait devenir un domaine.
+   - sujet de `HOME.md` (Sujets à explorer) ou idée récurrente qui pourrait devenir un domaine.
 3. **Propositions** : pour chaque constat, une seule proposition parmi : garder tel quel, préciser la raison d'être (propose une phrase), écrire la frontière entre deux domaines, fusionner, renommer, mettre en sommeil, créer un domaine.
 4. **Présentation** : le tableau d'état, puis les constats **un par un**, du plus important au moins important. Pour chacun, la proposition et la question de décision. N'enchaîne sur le suivant qu'après la réponse de l'utilisateur.
 

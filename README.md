@@ -8,7 +8,21 @@ Une mémoire personnelle tenue par Claude, rangée par domaine, pour finir ses e
 >
 > Tout le système tient sur ces deux correspondances.
 
-Au début de chaque conversation, Claude charge sa fiche, puis il la met à jour à chaque étape et fait un commit. Le détail est dans le [Guide](_memory_engine/Guide.md).
+Au début de chaque conversation, Claude charge sa fiche, puis il la met à jour à chaque étape et fait un commit.
+
+## La mémoire en un coup d'œil
+
+| Fichier | Rôle |
+|---|---|
+| `README.md` | Ce fichier : ce qu'est la mémoire et comment elle marche |
+| `HOME.md` | Le tableau de bord de la conversation **HOME** : priorités, accès, limites, messages reçus |
+| `SESSIONS.md` | Les epics en cours et le lien de leur session Claude (généré) |
+| `domains/<Domaine>/README` | Chaque domaine a le sien, `Readme.md` : raison d'être, état de l'art, epics, manques et idées |
+| `domains/<Domaine>/epics/` | Une fiche par epic |
+| `domains/<Domaine>/docs/` | Tout le reste du domaine, dont `References.md` (ses sources) |
+| `_memory_engine/` | Le moteur : [Conventions](_memory_engine/Conventions.md), skill, agents, scripts, [Guide](_memory_engine/Guide.md) |
+
+**HOME** est la conversation d'accueil, hors domaine : elle installe le système, puis veille à l'équilibre et au focus d'ensemble. Les domaines lui écrivent, et elle leur écrit, par la section **Messages** de leurs fichiers.
 
 ## Ce qu'il faut côté Claude
 
@@ -19,20 +33,38 @@ Au début de chaque conversation, Claude charge sa fiche, puis il la met à jour
 | Skill `memory-engine` | Oui | claude.ai, **Plugins**, **Add**, **Upload** (ou **Customize**, **Skills**, **+**, **Upload a skill**) : le ZIP que fabrique le prompt d'installation |
 | Connecteur Google Drive | Option Drive | Réglages de Claude, connecteurs |
 | Claude dans Chrome (extension) | Option collecte LinkedIn | Chrome Web Store, sur l'ordinateur qui fait la collecte |
-| Skill `content-review` | Option relecture | Comme `memory-engine` |
+| Skill `content-review` | Option relecture | Comme `memory-engine`, avec le ZIP de `_memory_engine/skills/content-review/` |
 
 Les skills du compte suivent dans Claude Code : ils sont synchronisés au démarrage de chaque session.
 
 ## Installation minimale
 
-1. **Créez un dépôt GitHub vide et privé** pour votre mémoire (par exemple `ma-memoire`), sans README ni licence. Vous ne clonez ni ne forkez ce modèle : Claude y copie ce qu'il faut à l'étape 3, sans les domaines d'exemple.
+1. **Créez un dépôt GitHub vide et privé** pour votre mémoire (par exemple `ma-memoire`), sans README ni licence. Ne clonez ni ne forkez ce modèle : Claude y copie ce qu'il faut à l'étape 3, sans les domaines d'exemple.
 2. **Installez l'application GitHub de Claude** sur ce dépôt.
-3. **Ouvrez la conversation HOME** : une session Claude Code nommée `HOME`, avec votre dépôt attaché ([claude.ai/code](https://claude.ai/code)). C'est votre conversation d'accueil, hors domaine : elle installe le système, puis tient le tableau de bord (`README.md`). Collez-y le prompt d'installation ci-dessous : Claude copie le modèle, l'adapte avec vous une question à la fois, puis vous donne le ZIP du skill.
-4. **Ajoutez le ZIP du skill** à votre compte Claude (tableau ci-dessus).
-5. **Créez un projet Claude** par domaine, avec le nom exact du dossier (`MyCareer`, par exemple) et le dépôt attaché. Ouvrez-y une conversation nommée comme votre premier epic, puis tapez `/memory-engine 01-MonEpic`.
-6. **Faites les premiers pas** : revenez dans HOME et tapez `/memory-engine HOME`. Claude vous présente, un par un, les messages de bienvenue de la section **Messages** en fin de ce README : vos domaines et vos projets Claude, Google Drive, la collecte LinkedIn, un premier message entre domaines, puis un bilan. Chaque message est effacé une fois traité ; les options peuvent être passées.
+3. **Ouvrez la conversation HOME** : une session Claude Code nommée `HOME`, avec votre dépôt attaché ([claude.ai/code](https://claude.ai/code)). Collez-y le prompt d'installation ci-dessous.
+4. **Ajoutez le ZIP du skill** que Claude vous donne à votre compte Claude (tableau ci-dessus).
+5. **Revenez dans HOME** et tapez `/memory-engine HOME` : la suite se fait par les premiers pas ci-dessous.
 
-Jugez le système à la fin de votre premier epic, pas avant.
+### Prompt d'installation
+
+```text
+Cette conversation est HOME. Installe MyMemoryEngine dans ce dépôt vide, sans rien me demander :
+1. Clone https://github.com/dbaelipro/my-memory-Dian à côté, et copie son contenu dans ce dépôt, sauf .git/, LICENSE et les domaines d'exemple (domains/MyCareer, domains/TechEngineering, domains/PersonalTrips).
+2. Remplace partout <votre-compte>/<votre-memoire> par le nom de ce dépôt.
+3. Dans HOME.md, vide les priorités d'exemple et mets le lien de cette session dans « Accès ». Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
+4. Fabrique le ZIP du skill (le dossier _memory_engine/skills/memory-engine/, en memory-engine/ à la racine du ZIP) et donne-le-moi à télécharger.
+Termine en me disant d'ajouter ce ZIP à mon compte Claude, puis de revenir ici taper /memory-engine HOME.
+```
+
+## Premiers pas
+
+Au premier `/memory-engine HOME`, Claude trouve dans la section **Messages** de `HOME.md` cinq messages de bienvenue. Il les présente un par un, une question à la fois, et efface chacun une fois traité. Les options peuvent être passées, et le parcours reprend là où il s'est arrêté.
+
+1. **Vos domaines, un à la fois.** Choisissez un domaine : un projet Claude existant ou un nouveau sujet, au nom sans espace ni accent (`MyCareer`). Claude crée son `Readme.md` depuis le modèle, avec la langue des documents et une raison d'être en une phrase, et recopie les instructions du projet Claude dans la section **Cadrage**. Vous créez ou renommez le projet Claude au nom exact du dossier, avec le dépôt attaché, et vous l'**épinglez** dans la barre latérale. Puis vous redites la règle : une conversation par epic, au nom exact de sa fiche, ouverte par `/memory-engine <epic>`, et une seule conversation active à la fois par domaine. Ensuite seulement, Claude demande s'il faut un autre domaine.
+2. **Google Drive (option).** Voir [Google Drive](#google-drive) : connecteur, un dossier par domaine, lien dans le Bon à savoir, un document lu pour tester.
+3. **Collecte LinkedIn (option).** Voir [Collecte LinkedIn](#collecte-linkedin) : Claude dans Chrome, règles de classement réécrites pour vos domaines, un ou deux posts enregistrés, première collecte.
+4. **Un message entre domaines.** HOME écrit une idée dans la section **Messages** du Readme d'un domaine. Vous ouvrez votre premier epic dans ce domaine avec `/memory-engine <epic>` : Claude vous présente le message, vous décidez ce qu'il devient, et il est effacé. Retour dans HOME pour le vérifier.
+5. **Bilan.** Domaines créés, options actives, premier epic ouvert, une ou deux priorités dans `HOME.md`. Jugez le système à la fin de votre premier closing, pas avant.
 
 ### Vérifier votre installation
 
@@ -40,23 +72,8 @@ Jugez le système à la fin de votre premier epic, pas avant.
 - [ ] **Vous savez lire votre mémoire sans Claude** : sur GitHub (web ou mobile), ou dans Obsidian en ouvrant le dépôt cloné comme coffre, avec le plugin Git pour le tenir à jour.
 - [ ] **Un projet Claude par domaine**, au nom exact du dossier `domains/<Domaine>/` (sans espace ni accent).
 - [ ] **Une conversation par epic**, au nom exact de sa fiche (`01-MonEpic`), ouverte par `/memory-engine 01-MonEpic` : Claude ne voit pas le nom de la conversation, c'est cet argument qui fait le lien. Renommer l'un impose de renommer l'autre.
-- [ ] **Une conversation HOME**, hors domaine, pour le tableau de bord, avec son lien dans « Accès ».
+- [ ] **Une conversation HOME**, hors domaine, pour le tableau de bord, avec son lien dans « Accès » de `HOME.md`.
 - [ ] **Le skill est installé** : `/memory-engine` est proposé quand vous tapez `/` dans une conversation.
-
-### Prompt d'installation
-
-```text
-Cette conversation est HOME, la conversation d'accueil de ma mémoire : installe MyMemoryEngine dans ce dépôt, qui est vide.
-0. Clone le modèle public https://github.com/dbaelipro/my-memory-Dian à côté, puis copie dans ce dépôt tout son contenu sauf .git/, LICENSE et les domaines d'exemple (domains/MyCareer, domains/TechEngineering, domains/PersonalTrips). Lis README.md, _memory_engine/Guide.md et _memory_engine/Conventions.md.
-Ensuite, pose-moi une seule question à la fois, en annonçant où on en est (point n/N), et ne modifie rien d'autre avant d'avoir mes réponses.
-1. Remplace <votre-compte>/<votre-memoire> par le nom de ce dépôt (et /home/claude/<votre-memoire> par son chemin de clone) dans _memory_engine/ et .claude/. Demande-moi mon prénom pour remplacer « l'utilisateur » dans les règles et le skill, en gardant une phrase correcte (« d'Alex », pas « de Alex »).
-2. Demande-moi la langue de mes documents (fr par défaut), puis mon premier domaine, un seul, sans espace ni accent (les autres viendront avec les messages de bienvenue). Crée-le depuis _memory_engine/model/example/Readme.md, avec une raison d'être en une phrase, en vidant les lignes d'exemple (apprentissages, epics, manques, idées).
-3. Réduis README.md au titre, à la présentation en deux phrases, aux liens vers le Guide et les Conventions, puis au tableau de bord réécrit avec mes domaines et le lien de cette session dans « Accès ». Garde à l'identique la section Messages en fin de README : ce sont les messages de bienvenue. Aucun lien ne doit viser un domaine d'exemple.
-4. Demande-moi quelles options j'active : Google Drive, collecte LinkedIn, skill de relecture. Pour la collecte LinkedIn, réécris les règles de classement de l'agent pour mes domaines, dans _memory_engine/agents/ et à l'identique dans .claude/agents/.
-5. Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
-6. Fabrique un ZIP par skill (memory-engine, et content-review si je l'active), chaque dossier de skill à la racine de son ZIP, et donne-les-moi à télécharger.
-Termine en passant avec moi la liste « Vérifier votre installation » du README, point par point, puis par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, puis revenir dans HOME taper /memory-engine HOME pour traiter les messages de bienvenue. Ensuite, cette conversation HOME reste celle du tableau de bord.
-```
 
 ## Options
 
@@ -88,7 +105,7 @@ Les posts que vous enregistrez sur LinkedIn arrivent dans `linkedin/<Domaine>/`,
 - La conversation HOME doit voir les outils de Claude dans Chrome : vérifiez-le en lui demandant d'ouvrir un onglet.
 
 **Installation**
-1. Adaptez les règles de classement de l'agent à vos domaines (section « Classement » de `_memory_engine/agents/linkedin-collect.md`, recopiée à l'identique dans `.claude/agents/`). Le prompt d'installation le fait pour vous si vous activez l'option.
+1. Adaptez les règles de classement de l'agent à vos domaines (section « Classement » de `_memory_engine/agents/linkedin-collect.md`, recopiée à l'identique dans `.claude/agents/`). Le message de bienvenue 3/5 le fait avec vous.
 2. Dans HOME, demandez : « Lance la collecte LinkedIn ».
 
 **Fonctionnement**
@@ -104,46 +121,8 @@ Les posts que vous enregistrez sur LinkedIn arrivent dans `linkedin/<Domaine>/`,
 
 - [Guide](_memory_engine/Guide.md) : comment ça marche, structure, architecture, extensions, limites.
 - [Conventions](_memory_engine/Conventions.md) : les règles, qui priment sur le skill.
-- Les domaines d'exemple : [MyCareer](domains/MyCareer/Readme.md), [TechEngineering](domains/TechEngineering/Readme.md), [PersonalTrips](domains/PersonalTrips/Readme.md).
+- Les domaines d'exemple, absents de votre copie : [MyCareer](domains/MyCareer/Readme.md), [TechEngineering](domains/TechEngineering/Readme.md), [PersonalTrips](domains/PersonalTrips/Readme.md), et le [tableau de bord HOME](HOME.md) qui va avec.
 
 ## Licence
 
 Apache 2.0, voir [LICENSE](LICENSE).
-
----
-
-# Tableau de bord
-
-<!-- Tenu par la conversation HOME. Ce fichier pointe, il ne recopie pas : l'état et la prochaine action vivent dans les fiches. Un epic hors de cette liste ne se travaille pas tant que les priorités au-dessus ne sont pas réglées. Les lignes ci-dessous sont des exemples. -->
-
-## Priorités
-1. [MyCareer / 02-Objectifs2027](domains/MyCareer/epics/02-Objectifs2027.md) — objectifs prêts pour l'entretien annuel de janvier, en `running`.
-2. [PersonalTrips / 01-Ete2027](domains/PersonalTrips/epics/01-Ete2027.md) — vols à réserver avant le 31 janvier.
-3. [TechEngineering / 01-AgentsDeCode](domains/TechEngineering/epics/01-AgentsDeCode.md) — une tâche par semaine.
-
-**À ne pas travailler tant que les priorités ne sont pas réglées** : [TechEngineering / 02-OpenTelemetry](domains/TechEngineering/epics/02-OpenTelemetry.md).
-
-**Domaines en sommeil** (aucun epic ; sujet suivant à définir au réveil, dans leur Readme) : aucun.
-
-**Sujets à explorer** (ni domaine ni epic ; à reprendre par la conversation HOME au moment de choisir l'epic suivant) :
-- Un sujet qui vous intéresse, en une ligne.
-
-## Accès
-- [Epics en cours et leurs sessions Claude](SESSIONS.md)
-- [Domaines](domains/)
-- Rouvrir la session Claude « HOME » : collez ici son lien.
-- [Règles](_memory_engine/Conventions.md)
-- [Modèle de domaine](_memory_engine/model/example/Readme.md)
-
-## Limites de Claude à connaître
-- Claude ne voit pas le nom de la conversation : lancez chaque conversation par `/memory-engine <epic>`, avec le nom exact de l'epic.
-- Claude ne peut pas archiver une conversation : à la fin d'une session de closing, il vous demande de le faire.
-- Le skill existe en deux copies, dans le dépôt et sur le compte Claude : après chaque changement, réinstallez-le sur le compte.
-
-## Messages
-<!-- Messages reçus par HOME, une ligne chacun : `- AAAA-MM-JJ — de X/Y : message`. Claude les présente un par un à chaque reprise de HOME, et retire chacun une fois traité. Les cinq ci-dessous sont les messages de bienvenue, à traiter dans l'ordre juste après l'installation. -->
-- 2026-12-11 — de MyMemoryEngine : Bienvenue 1/5, vos domaines. Un seul domaine à la fois : choisissez-en un (un projet Claude existant ou un nouveau sujet ; nom sans espace ni accent, instructions de l'epic recopiées dans la section Cadrage), créez son Readme depuis le modèle, épinglez son projet Claude dans la barre latérale, et redites-moi la règle : une conversation par epic, au nom exact de sa fiche, ouverte par `/memory-engine <epic>`, et une seule conversation active à la fois par domaine. Ensuite seulement, je vous demande s'il en faut un autre, et on recommence ; ce message reste tant que vous en ajoutez.
-- 2026-12-11 — de MyMemoryEngine : Bienvenue 2/5, Google Drive (option). Connecteur Google Drive ajouté, un dossier par domaine au chemin `domains/<Domaine>/docs/`, son lien dans le Bon à savoir de chaque Readme, puis un document déposé que Claude lit pour tester. Rien du Drive n'est copié dans le dépôt.
-- 2026-12-11 — de MyMemoryEngine : Bienvenue 3/5, collecte LinkedIn (option). Claude dans Chrome connecté et session LinkedIn ouverte, règles de classement de l'agent `linkedin-collect` réécrites pour vos domaines (dans `_memory_engine/agents/` et à l'identique dans `.claude/agents/`), un ou deux posts enregistrés, puis une première collecte.
-- 2026-12-11 — de MyMemoryEngine : Bienvenue 4/5, un message entre domaines. Choisissez un domaine et une idée qui le concerne : HOME lui écrit dans la section Messages de son Readme, vous ouvrez votre première conversation dans ce domaine avec `/memory-engine <epic>`, Claude vous présente le message, vous décidez ce qu'il devient, puis vous revenez ici vérifier qu'il a été retiré.
-- 2026-12-11 — de MyMemoryEngine : Bienvenue 5/5, bilan. Récapitulez domaines, options actives et premier epic, posez une ou deux priorités dans ce tableau de bord, et jugez le système à la fin de votre premier closing.

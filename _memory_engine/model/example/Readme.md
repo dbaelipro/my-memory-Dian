@@ -46,7 +46,7 @@ Apprentissages de Exemple d'epic précédent (AAAA-MM-JJ) :
 ## 3. Bon à savoir
 - Règles ou limites à ne pas ignorer dans ce domaine.
 - Documents clés : [[Exemple de document]].
-- Sources : [[_memory_engine/model/example/References|Références Exemple]].
+- Sources : [[_memory_engine/model/example/docs/References|Références Exemple]].
 
 ## Messages
 %% Messages reçus des autres domaines et de HOME, une ligne chacun : `- AAAA-MM-JJ — de X/Y : message`. Lus à chaque reprise de conversation, retirés une fois traités. Section retirée quand elle est vide. %%

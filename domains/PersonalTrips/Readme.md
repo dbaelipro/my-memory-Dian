@@ -36,4 +36,4 @@ maj: 2026-12-11
 ## 3. Bon à savoir
 - Documents de réservation (billets, passeports) dans le Drive, jamais dans le dépôt.
 - Documents clés : [[Comparatif des destinations été 2027]].
-- Sources : [[domains/PersonalTrips/References|Références PersonalTrips]].
+- Sources : [[domains/PersonalTrips/docs/References|Références PersonalTrips]].

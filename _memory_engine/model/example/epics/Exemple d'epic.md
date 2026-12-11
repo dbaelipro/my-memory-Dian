@@ -13,7 +13,7 @@ Le résultat visible qui marque la fin de l'epic, en une phrase.
 ## Critères de succès
 %% 2 à 4 critères vérifiables, posés à l'ouverture, vérifiés au closing sur une preuve. %%
 - [ ] Le plan en trois parties existe dans `docs/`.
-- [ ] Chaque partie a sa source dans `References.md`.
+- [ ] Chaque partie a sa source dans `docs/References.md`.
 
 ## Cohérence
 %% Verdict du check de cohérence domaine ↔ epic au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. %%

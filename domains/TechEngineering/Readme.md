@@ -38,4 +38,4 @@ maj: 2026-12-11
 ## 3. Bon à savoir
 - Un sujet à la fois ; chaque apprentissage se termine par une note dans `docs/` qui dit quand utiliser la technologie, et quand ne pas l'utiliser.
 - Documents clés : [[Agents de code - notes d'évaluation]].
-- Sources : [[domains/TechEngineering/References|Références TechEngineering]].
+- Sources : [[domains/TechEngineering/docs/References|Références TechEngineering]].

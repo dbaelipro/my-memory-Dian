@@ -23,7 +23,7 @@ Les conversations avec une IA produisent beaucoup de contexte, et presque tout s
 |---|---|
 | Un projet Claude « X » | Un domaine : `domains/X/` |
 | Une conversation « Y » dans cet epic | Une fiche epic : `domains/X/epics/Y.md` |
-| La conversation « HOME » | Les fichiers racine : `README.md`, `SESSIONS.md`, `CLAUDE.md` |
+| La conversation « HOME » | Les fichiers racine : `HOME.md` (tableau de bord), `SESSIONS.md`, `README.md`, `CLAUDE.md` |
 
 Les noms sont identiques des deux côtés : c'est le seul lien, et il suffit. Claude ne voit pas le nom de la conversation, donc chaque conversation démarre par la commande du skill suivie du nom de l'epic (par exemple `/memory-engine 01-PremierProjet`).
 
@@ -53,18 +53,19 @@ La conversation elle-même n'est jamais stockée : seule la synthèse compte, et
 
 ### Les domaines se parlent sans se mélanger
 
-Un domaine peut lire les autres, en lecture seule. Pour leur écrire, il ajoute une ligne dans la section **Messages** en fin du Readme du destinataire (ou de `README.md` pour HOME). À la reprise suivante dans ce domaine, Claude présente chaque message, vous décidez de ce qu'il devient, et il est retiré. HOME veille à l'équilibre et au focus d'ensemble ; chaque domaine s'occupe de lui-même.
+Un domaine peut lire les autres, en lecture seule. Pour leur écrire, il ajoute une ligne dans la section **Messages** en fin du Readme du destinataire (ou de `HOME.md` pour HOME). À la reprise suivante dans ce domaine, Claude présente chaque message, vous décidez de ce qu'il devient, et il est retiré. HOME veille à l'équilibre et au focus d'ensemble ; chaque domaine s'occupe de lui-même.
 
 ### Ce que vous voyez
 
-- `README.md` : vos priorités et vos domaines, tenus par la conversation HOME.
+- `HOME.md` : vos priorités, vos accès et les messages reçus, tenus par la conversation HOME. `README.md` décrit la mémoire.
 - `SESSIONS.md` : les epics en cours, avec un lien pour rouvrir la session Claude de chacun.
 - `domains/X/Readme.md` : la fiche d'un domaine, en trois parties (état de l'art, manques et idées, bon à savoir).
 
 ## 3. Structure du dépôt
 
 ```
-README.md                  installation, options, puis le tableau de bord (tenu par la conversation HOME)
+README.md                  description de la mémoire : ce qu'elle est, installation, premiers pas, options
+HOME.md                    tableau de bord de la conversation HOME : priorités, accès, limites, messages
 SESSIONS.md                epics en cours et lien de leur session Claude (généré)
 CLAUDE.md                  contrat court, lu par Claude à chaque session
 _memory_engine/            le moteur : rien de votre contenu
@@ -81,9 +82,8 @@ domains/
   MyMemoryEngine/          le système lui-même : ses epics, ses retours d'usage, ses idées
   <Domaine>/
     Readme.md              fiche du domaine (seul fichier lu au démarrage)
-    References.md          sources externes
     epics/              une fiche par epic, rien d'autre
-    docs/                  tout le reste : notes, documents produits, imports bruts
+    docs/                  tout le reste : notes, documents produits, imports bruts, et References.md (sources externes)
 linkedin/                  source brute : posts LinkedIn enregistrés, classés par domaine
 ```
 

@@ -108,8 +108,8 @@ def check(projects):
         dst = ROOT / ".claude" / "agents" / src.name
         if not dst.is_file() or dst.read_text(encoding="utf-8") != src.read_text(encoding="utf-8"):
             problems.append(f"{dst.relative_to(ROOT)} : agent non déployé, copier {src.relative_to(ROOT)}")
-    files = [ROOT / "README.md", SESSIONS, *(ROOT / "_memory_engine").rglob("*.md")]
-    for pattern in ("*/Readme.md", "*/References.md", "*/epics/*.md"):
+    files = [ROOT / "README.md", ROOT / "HOME.md", SESSIONS, *(ROOT / "_memory_engine").rglob("*.md")]
+    for pattern in ("*/Readme.md", "*/docs/References.md", "*/epics/*.md"):
         files += (ROOT / "domains").glob(pattern)
     for f in files:
         if not f.is_file():
