@@ -1,6 +1,6 @@
 ---
 name: memory-engine
-description: Relie une conversation Claude à sa fiche projet dans la mémoire de l'utilisateur (dépôt <votre-compte>/<votre-memoire>) et la mène à travers les phases collecting, launching, running, closing et monitoring, avec validation de l'utilisateur à chaque passage ; mise au carré d'un domaine, conversation Master.
+description: Relie une conversation Claude à sa fiche projet dans la mémoire de l'utilisateur (dépôt <votre-compte>/<votre-memoire>) et la mène à travers les phases collecting, launching, running, closing et monitoring, avec validation de l'utilisateur à chaque passage ; mise au carré d'un domaine, conversation HOME.
 ---
 
 # Mémoire : conversation ↔ projet
@@ -10,7 +10,7 @@ La mémoire est le dépôt GitHub `<votre-compte>/<votre-memoire>`. Ses règles 
 Correspondances (noms exacts) :
 - projet Claude « X » → `domains/X/` (fiche domaine `domains/X/Readme.md`) ;
 - conversation « Y » → `domains/X/projects/Y.md` ;
-- conversation « Master » → fichiers racine (section 9).
+- conversation « HOME » → fichiers racine (section 9).
 
 **`linkedin/` n'est touché que par la collecte LinkedIn** (section 9) : c'est un import à côté de `domains/`, tenu par l'agent `linkedin-collect`. Hors de cette collecte, ne le lis pas à l'ouverture, n'y écris rien, ne propose pas de le mettre au carré.
 
@@ -134,21 +134,22 @@ Sur demande seulement, dans une conversation du domaine. Jamais pour `linkedin/`
 4. Corrige les liens cassés par les déplacements.
 5. Un seul commit : `systeme : v5 <X>`, sans modifier le contenu des documents.
 
-## 9. Conversation Master (fichiers racine)
-La conversation « Master », hors domaine, est **très légère** : pas de question sur le domaine, pas de fiche projet. Elle fait trois choses, rien d'autre :
+## 9. Conversation HOME (fichiers racine)
+Si le dépôt n'est pas encore installé (il reste des `<votre-compte>/<votre-memoire>`), HOME commence par l'installation : suis le « Prompt d'installation » de `README.md`.
+La conversation « HOME », hors domaine, est **très légère** : pas de question sur le domaine, pas de fiche projet. Elle fait trois choses, rien d'autre :
 - **contrôler l'ordre des projets** : lire `SESSIONS.md` et la ligne Next des Readme, signaler à l'utilisateur un domaine sans projet actif ou un ordre à revoir ; elle ne décide rien à la place des conversations de projet ;
-- **collecter les posts LinkedIn**, à la demande de l'utilisateur ou quand la revue hebdomadaire (section 11) signale un retard : lancer l'agent `linkedin-collect` (source `_memory_engine/agents/linkedin-collect.md`, déployé dans `.claude/agents/`, modèle Haiku), qui relève par Claude dans Chrome les posts enregistrés pas encore importés, les écrit classés par domaine dans `linkedin/` et pousse un commit par lot ; vérifier son compte rendu. Tâche mécanique : le Master reste léger. Il faut l'ordinateur de l'utilisateur allumé, Chrome ouvert et l'extension Claude connectée ;
+- **collecter les posts LinkedIn**, à la demande de l'utilisateur ou quand la revue hebdomadaire (section 11) signale un retard : lancer l'agent `linkedin-collect` (source `_memory_engine/agents/linkedin-collect.md`, déployé dans `.claude/agents/`, modèle Haiku), qui relève par Claude dans Chrome les posts enregistrés pas encore importés, les écrit classés par domaine dans `linkedin/` et pousse un commit par lot ; vérifier son compte rendu. Tâche mécanique : HOME reste légère. Il faut l'ordinateur de l'utilisateur allumé, Chrome ouvert et l'extension Claude connectée ;
 - **vérifier régulièrement que le skill marche bien** : comparer le skill déployé à `_memory_engine/skills/memory-engine/SKILL.md`, relancer `python3 _memory_engine/bin/sessions.py`, et déposer chaque écart en retour d'usage (section 6).
-Elle n'écrit que les fichiers racine, plus les notes de `linkedin/` par l'agent de collecte : `README.md` (entrée du dépôt, grands objectifs, lien de la session Master), `SESSIONS.md` (par le script) et `CLAUDE.md`. Elle ne recopie aucune donnée des domaines ou des projets. Elle ne modifie jamais le système (skill, `_memory_engine/`, agents compris) : c'est le rôle des projets de MyMemoryEngine. Si la conversation Master change, mets à jour son lien dans `README.md`.
+Elle n'écrit que les fichiers racine, plus les notes de `linkedin/` par l'agent de collecte : `README.md` (entrée du dépôt, grands objectifs, lien de la session HOME), `SESSIONS.md` (par le script) et `CLAUDE.md`. Elle ne recopie aucune donnée des domaines ou des projets. Elle ne modifie jamais le système (skill, `_memory_engine/`, agents compris) : c'est le rôle des projets de MyMemoryEngine. Si la conversation HOME change, mets à jour son lien dans `README.md`.
 - `SESSIONS.md` liste les projets en `collecting`, `launching`, `running` et `closing`, puis ceux en `monitoring` (section « En maintenance »), avec le lien de leur session. Il est généré : ne l'écris jamais à la main, lance le script.
 - Pas de tâche planifiée : chaque session régénère `SESSIONS.md` en enregistrant.
-- Commits du Master : `racine : <ce qui a changé>`. Une évolution des règles, du skill ou de `_memory_engine/bin/` se fait dans un projet de MyMemoryEngine : `systeme : <ce qui a changé>`.
+- Commits de HOME : `racine : <ce qui a changé>`. Une évolution des règles, du skill ou de `_memory_engine/bin/` se fait dans un projet de MyMemoryEngine : `systeme : <ce qui a changé>`.
 
 ## 10. Renommage
 Si le projet Claude ou la conversation change de nom, renomme le dossier ou la fiche à l'identique (`git mv`), corrige les liens qui y pointent, puis enregistre avec `X/Y : renommage`.
 
 ## 11. Revue hebdomadaire (samedi matin)
-Dans la conversation Master, quand l'utilisateur la demande : pas de tâche planifiée.
+Dans la conversation HOME, quand l'utilisateur la demande : pas de tâche planifiée.
 1. Lance `python3 _memory_engine/bin/sessions.py` (obligatoire).
 2. **Collecte LinkedIn** : `python3 _memory_engine/bin/linkedin.py last` donne la date de la dernière collecte. Au-delà de sept jours, propose à l'utilisateur de lancer l'agent `linkedin-collect` (section 9).
 3. Le reste de la revue (projets sans `maj` récente, prochaines actions par domaine, plafond de deux retours d'usage) est encore une idée du Readme de MyMemoryEngine.

@@ -15,14 +15,14 @@ maj: 2026-11-16
 - **La continuité est dans les fiches, pas dans les conversations.** Une conversation peut être abandonnée sans rien perdre.
 - **Pas d'inbox pour ce qui passe par Claude.** Une conversation range directement à sa place dans le domaine.
 - **Claude tient la mémoire.** Claude écrit `domains/` et le cadre en suivant le rituel ; il récupère toujours `main` avant d'écrire et de pousser.
-- **`linkedin/` est une source brute, à côté de `domains/`.** Seule la collecte LinkedIn y écrit : l'agent `linkedin-collect`, lancé depuis la conversation Master, y dépose les posts enregistrés, classés par domaine. Hors de cette collecte, Claude ne le lit pas à l'ouverture et n'y écrit jamais. Les notes ne rejoignent pas encore les `docs/` des domaines. La collecte ne remonte pas avant mai 2026. Voir [[Extensions]].
+- **`linkedin/` est une source brute, à côté de `domains/`.** Seule la collecte LinkedIn y écrit : l'agent `linkedin-collect`, lancé depuis la conversation HOME, y dépose les posts enregistrés, classés par domaine. Hors de cette collecte, Claude ne le lit pas à l'ouverture et n'y écrit jamais. Les notes ne rejoignent pas encore les `docs/` des domaines. La collecte ne remonte pas avant mai 2026. Voir [[Extensions]].
 
 ## Correspondances
 | Claude | Dépôt |
 |---|---|
 | Projet Claude « X » | `domains/X/` (même nom exact) |
 | Conversation « Y » | `domains/X/projects/Y.md` (même nom exact) |
-| Conversation « Master » | fichiers racine : `README.md`, `SESSIONS.md`, `CLAUDE.md` |
+| Conversation « HOME » | fichiers racine : `README.md`, `SESSIONS.md`, `CLAUDE.md` |
 
 Exemple : le projet Claude « MyCareer » et sa conversation « 01-CV » correspondent à `domains/MyCareer/projects/01-CV.md`. Renommer l'un impose de renommer l'autre.
 
@@ -32,7 +32,7 @@ Une conversation ne traite qu'un seul projet. Si un projet se poursuit dans une 
 
 ## Structure complète
 ```
-README.md                    racine : entrée du dépôt, grands objectifs, lien vers la session Master
+README.md                    racine : entrée du dépôt, grands objectifs, lien vers la session HOME
 SESSIONS.md                  racine : projets en cours et lien vers leur session Claude, généré par script
 CLAUDE.md                    contrat court, lu à chaque session
 _memory_engine/              le moteur : tout l'opérationnel, rien du contenu des domaines
@@ -110,7 +110,7 @@ Chaque phase se termine par une validation obligatoire de l'utilisateur.
 - [[SESSIONS]] liste les projets en `collecting`, `launching`, `running` et `closing`, puis, à part, ceux en `monitoring` (section « En maintenance »).
 
 ## Rituel de conversation
-Le déroulé est dans le skill, source unique de la procédure : `_memory_engine/skills/memory-engine/SKILL.md` (démarrage, collecting, launching et check de cohérence, running, closing en sept étapes, maintenance, retours d'usage, conversation Master, revue hebdomadaire, sous-commandes). Les règles de ce fichier priment sur lui. Trois règles de conduite s'y ajoutent :
+Le déroulé est dans le skill, source unique de la procédure : `_memory_engine/skills/memory-engine/SKILL.md` (démarrage, collecting, launching et check de cohérence, running, closing en sept étapes, maintenance, retours d'usage, conversation HOME, revue hebdomadaire, sous-commandes). Les règles de ce fichier priment sur lui. Trois règles de conduite s'y ajoutent :
 - **Une question à la fois** : quand Claude a besoin de précisions, il pose une seule question par message, en annonçant où on en est (« point 1/9 »). Il peut présenter d'abord tout le contexte en un bloc, mais ne pose ensuite qu'une question. Cela vaut aussi pour le lancement, le check de cohérence et le closing.
 - **Ce qui n'est pas stocké** : la conversation elle-même. Seule la synthèse compte ; elle doit se suffire sans le fil.
 - **Hors projet** : une question posée dans un domaine sans projet se termine par un document dans `docs/`, une idée dans la fiche domaine, ou la création d'un projet en `collecting`.
@@ -136,7 +136,7 @@ Pour qu'un site statique ou une application de lecture puisse s'ajouter plus tar
 ## Rangement
 - Pas de tâche planifiée en v5.0. [[SESSIONS]] est régénéré par chaque session, à chaque changement de phase et à chaque grande étape, avec `_memory_engine/bin/sessions.py` (jamais à la main).
 - **Revue de cohérence des domaines** (à la demande, sous-commande `/memory-engine revue-domaines`) : prompt externe `_memory_engine/skills/memory-engine/prompts/revue-domaines.md`, modifiable sans redéployer le skill ; constats et propositions présentés un par un, décisions notées dans [[Cohérence des domaines]] ; une raison d'être validée est posée au prochain lancement ou closing du domaine ; une fusion, un renommage ou une création de domaine devient une idée de MyMemoryEngine, jamais un projet.
-- **Revue hebdomadaire** (samedi matin, conversation Master, à la demande) : `_memory_engine/bin/sessions.py`, puis signal de collecte LinkedIn en retard au-delà de sept jours (`_memory_engine/bin/linkedin.py last`).
+- **Revue hebdomadaire** (samedi matin, conversation HOME, à la demande) : `_memory_engine/bin/sessions.py`, puis signal de collecte LinkedIn en retard au-delà de sept jours (`_memory_engine/bin/linkedin.py last`).
 - La mise au carré d'un domaine se fait à la demande, dans une conversation de ce domaine.
 - Le rangement automatique (liens cassés, doublons, projets sans mise à jour, documents à revérifier) est une piste de [[domains/MyMemoryEngine/Readme|MyMemoryEngine]].
 

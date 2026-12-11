@@ -21,7 +21,7 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 
 1. **Créez votre dépôt** avec « Use this template », en **privé**.
 2. **Installez l'application GitHub de Claude** sur ce dépôt.
-3. **Ouvrez une session Claude Code** avec le dépôt attaché ([claude.ai/code](https://claude.ai/code)), et collez le prompt d'installation ci-dessous. Claude adapte le dépôt avec vous, une question à la fois, puis vous donne le ZIP du skill.
+3. **Ouvrez la conversation HOME** : une session Claude Code nommée `HOME`, avec le dépôt attaché ([claude.ai/code](https://claude.ai/code)). C'est votre conversation d'accueil, hors domaine : elle installe le système, puis tient le tableau de bord (`README.md`). Collez-y le prompt d'installation ci-dessous : Claude adapte le dépôt avec vous, une question à la fois, puis vous donne le ZIP du skill.
 4. **Ajoutez le ZIP du skill** à votre compte Claude (tableau ci-dessus).
 5. **Créez un projet Claude** par domaine, avec le nom exact du dossier (`MyCareer`) et le dépôt attaché. Ouvrez-y une conversation nommée comme votre premier projet, puis tapez `/memory-engine 01-MonProjet`.
 
@@ -30,15 +30,15 @@ Jugez le système à la fin de votre premier projet, pas avant.
 ### Prompt d'installation
 
 ```text
-Installe MyMemoryEngine dans ce dépôt. Lis d'abord README.md, _memory_engine/Guide.md et _memory_engine/Conventions.md.
+Cette conversation est HOME, la conversation d'accueil de ma mémoire : installe MyMemoryEngine dans ce dépôt. Lis d'abord README.md, _memory_engine/Guide.md et _memory_engine/Conventions.md.
 Pose-moi une seule question à la fois, en annonçant où on en est (point n/N), et ne modifie rien avant d'avoir mes réponses.
 1. Remplace <votre-compte>/<votre-memoire> par le nom de ce dépôt (et /home/claude/<votre-memoire> par son chemin de clone) dans _memory_engine/ et .claude/. Demande-moi mon prénom pour remplacer « l'utilisateur » dans les règles et le skill.
 2. Demande-moi la langue de mes documents (fr par défaut), puis mes 1 à 3 premiers domaines, sans espace ni accent. Crée chacun depuis _memory_engine/model/example/Readme.md, avec une raison d'être en une phrase.
-3. Demande-moi si je garde les domaines d'exemple (MyCareer, TechEngineering, PersonalTrips). Sinon, supprime-les. Réécris le tableau de bord en fin de README.md avec mes domaines, et retire de README.md les sections d'installation.
+3. Demande-moi si je garde les domaines d'exemple (MyCareer, TechEngineering, PersonalTrips). Sinon, supprime-les. Réécris le tableau de bord en fin de README.md avec mes domaines et le lien de cette session dans « Accès », et retire de README.md les sections d'installation.
 4. Demande-moi quelles options j'active : Google Drive, collecte LinkedIn, skill de relecture. Pour la collecte LinkedIn, réécris les règles de classement de l'agent pour mes domaines, dans _memory_engine/agents/ et à l'identique dans .claude/agents/.
 5. Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
 6. Fabrique un ZIP par skill (memory-engine, et content-review si je l'active), chaque dossier de skill à la racine de son ZIP, et donne-les-moi à télécharger.
-Termine par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, créer un projet Claude par domaine, ouvrir la conversation Master et ma première conversation de projet.
+Termine par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, créer un projet Claude par domaine et ouvrir ma première conversation de projet. Ensuite, cette conversation HOME reste celle du tableau de bord.
 ```
 
 ## Options
@@ -47,9 +47,8 @@ Chacune s'ajoute quand le besoin se présente, dans n'importe quel ordre.
 
 | Option | Ce qu'elle apporte | Mise en place |
 |---|---|---|
-| **Conversation Master** | Un tableau de bord : priorités, domaines en sommeil, ce qu'il ne faut pas travailler. Il est en fin de ce README | Une conversation « Master », hors domaine, qui tient `README.md`. Collez son lien dans « Accès » |
 | **Google Drive pour les documents lourds** | PDF, documents confidentiels, fichiers partagés, sans les mettre dans Git | Voir ci-dessous |
-| **Collecte LinkedIn** | Vos posts enregistrés, classés par domaine dans `linkedin/` | Claude dans Chrome sur votre ordinateur, allumé pendant la collecte. Lancez l'agent `linkedin-collect` depuis la conversation Master, puis adaptez ses règles de classement à vos domaines |
+| **Collecte LinkedIn** | Vos posts enregistrés, classés par domaine dans `linkedin/` | Claude dans Chrome sur votre ordinateur, allumé pendant la collecte. Lancez l'agent `linkedin-collect` depuis la conversation HOME, puis adaptez ses règles de classement à vos domaines |
 | **Skill de relecture** | Relire un talk ou un long contenu avec une grille, et préparer des retours pour l'auteur | Ajoutez le ZIP de `content-review` à votre compte |
 | **Lecture dans Obsidian** | Graphe, rétroliens, recherche | Ouvrez le dépôt cloné comme coffre Obsidian, avec le plugin Git |
 
@@ -77,7 +76,7 @@ Apache 2.0, voir [LICENSE](LICENSE).
 
 # Tableau de bord
 
-<!-- Tenu par la conversation Master. Ce fichier pointe, il ne recopie pas : l'état et la prochaine action vivent dans les fiches. Un projet hors de cette liste ne se travaille pas tant que les priorités au-dessus ne sont pas réglées. Les lignes ci-dessous sont des exemples. -->
+<!-- Tenu par la conversation HOME. Ce fichier pointe, il ne recopie pas : l'état et la prochaine action vivent dans les fiches. Un projet hors de cette liste ne se travaille pas tant que les priorités au-dessus ne sont pas réglées. Les lignes ci-dessous sont des exemples. -->
 
 ## Priorités
 1. [MyCareer / 02-Objectifs2027](domains/MyCareer/projects/02-Objectifs2027.md) — objectifs prêts pour l'entretien annuel de janvier, en `running`.
@@ -88,13 +87,13 @@ Apache 2.0, voir [LICENSE](LICENSE).
 
 **Domaines en sommeil** (aucun projet ; sujet suivant à définir au réveil, dans leur Readme) : aucun.
 
-**Sujets à explorer** (ni domaine ni projet ; à reprendre par la conversation Master au moment de choisir le projet suivant) :
+**Sujets à explorer** (ni domaine ni projet ; à reprendre par la conversation HOME au moment de choisir le projet suivant) :
 - Un sujet qui vous intéresse, en une ligne.
 
 ## Accès
 - [Projets en cours et leurs sessions Claude](SESSIONS.md)
 - [Domaines](domains/)
-- Rouvrir la session Claude « Master » : collez ici son lien.
+- Rouvrir la session Claude « HOME » : collez ici son lien.
 - [Règles](_memory_engine/Conventions.md)
 - [Modèle de domaine](_memory_engine/model/example/Readme.md)
 

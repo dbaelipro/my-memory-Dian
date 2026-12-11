@@ -23,7 +23,7 @@ Les conversations avec une IA produisent beaucoup de contexte, et presque tout s
 |---|---|
 | Un projet Claude « X » | Un domaine : `domains/X/` |
 | Une conversation « Y » dans ce projet | Une fiche projet : `domains/X/projects/Y.md` |
-| La conversation « Master » | Les fichiers racine : `README.md`, `SESSIONS.md`, `CLAUDE.md` |
+| La conversation « HOME » | Les fichiers racine : `README.md`, `SESSIONS.md`, `CLAUDE.md` |
 
 Les noms sont identiques des deux côtés : c'est le seul lien, et il suffit. Claude ne voit pas le nom de la conversation, donc chaque conversation démarre par la commande du skill suivie du nom du projet (par exemple `/memory-engine 01-PremierProjet`).
 
@@ -53,14 +53,14 @@ La conversation elle-même n'est jamais stockée : seule la synthèse compte, et
 
 ### Ce que vous voyez
 
-- `README.md` : vos priorités et vos domaines, tenus par la conversation Master.
+- `README.md` : vos priorités et vos domaines, tenus par la conversation HOME.
 - `SESSIONS.md` : les projets en cours, avec un lien pour rouvrir la session Claude de chacun.
 - `domains/X/Readme.md` : la fiche d'un domaine, en trois parties (état de l'art, manques et idées, bon à savoir).
 
 ## 3. Structure du dépôt
 
 ```
-README.md                  installation, options, puis le tableau de bord (tenu par la conversation Master)
+README.md                  installation, options, puis le tableau de bord (tenu par la conversation HOME)
 SESSIONS.md                projets en cours et lien de leur session Claude (généré)
 CLAUDE.md                  contrat court, lu par Claude à chaque session
 _memory_engine/            le moteur : rien de votre contenu
@@ -149,7 +149,7 @@ Trois rôles, pour étendre sans toucher au noyau :
 Une source qui disparaît laisse la mémoire intacte. Une source peut tourner sur un agent à modèle léger, avec son prompt versionné dans le dépôt.
 
 Deux extensions sont livrées en exemple :
-- **La collecte LinkedIn** (source) : l'agent `linkedin-collect`, lancé depuis la conversation Master, lit vos posts enregistrés par Claude dans Chrome (ordinateur allumé), les classe par domaine et les dépose dans `linkedin/`, une note par post. Ce qui est jeté est tracé dans `linkedin/ignores.md` pour ne jamais revenir.
+- **La collecte LinkedIn** (source) : l'agent `linkedin-collect`, lancé depuis la conversation HOME, lit vos posts enregistrés par Claude dans Chrome (ordinateur allumé), les classe par domaine et les dépose dans `linkedin/`, une note par post. Ce qui est jeté est tracé dans `linkedin/ignores.md` pour ne jamais revenir.
 - **La relecture de contenus** (skill consommateur) : `content-review` relit un talk ou un long contenu avec une grille par type et prépare des retours pour l'auteur.
 
 Pour faire évoluer le moteur : tester dans `_memory_engine/model/`, mettre à jour les Conventions, noter la version dans le CHANGELOG, puis réinstaller le skill.
