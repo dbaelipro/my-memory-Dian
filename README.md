@@ -19,7 +19,7 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 
 ## Installation minimale
 
-1. **Créez votre dépôt** avec « Use this template », en **privé**.
+1. **Créez votre dépôt** avec le bouton « Use this template » de ce dépôt, en **privé**.
 2. **Installez l'application GitHub de Claude** sur ce dépôt.
 3. **Ouvrez la conversation HOME** : une session Claude Code nommée `HOME`, avec le dépôt attaché ([claude.ai/code](https://claude.ai/code)). C'est votre conversation d'accueil, hors domaine : elle installe le système, puis tient le tableau de bord (`README.md`). Collez-y le prompt d'installation ci-dessous : Claude adapte le dépôt avec vous, une question à la fois, puis vous donne le ZIP du skill.
 4. **Ajoutez le ZIP du skill** à votre compte Claude (tableau ci-dessus).
@@ -32,9 +32,9 @@ Jugez le système à la fin de votre premier projet, pas avant.
 ```text
 Cette conversation est HOME, la conversation d'accueil de ma mémoire : installe MyMemoryEngine dans ce dépôt. Lis d'abord README.md, _memory_engine/Guide.md et _memory_engine/Conventions.md.
 Pose-moi une seule question à la fois, en annonçant où on en est (point n/N), et ne modifie rien avant d'avoir mes réponses.
-1. Remplace <votre-compte>/<votre-memoire> par le nom de ce dépôt (et /home/claude/<votre-memoire> par son chemin de clone) dans _memory_engine/ et .claude/. Demande-moi mon prénom pour remplacer « l'utilisateur » dans les règles et le skill.
-2. Demande-moi la langue de mes documents (fr par défaut), puis mes 1 à 3 premiers domaines, sans espace ni accent. Crée chacun depuis _memory_engine/model/example/Readme.md, avec une raison d'être en une phrase.
-3. Demande-moi si je garde les domaines d'exemple (MyCareer, TechEngineering, PersonalTrips). Sinon, supprime-les. Réécris le tableau de bord en fin de README.md avec mes domaines et le lien de cette session dans « Accès », et retire de README.md les sections d'installation.
+1. Remplace <votre-compte>/<votre-memoire> par le nom de ce dépôt (et /home/claude/<votre-memoire> par son chemin de clone) dans _memory_engine/ et .claude/. Demande-moi mon prénom pour remplacer « l'utilisateur » dans les règles et le skill, en gardant une phrase correcte (« d'Alex », pas « de Alex »).
+2. Demande-moi la langue de mes documents (fr par défaut), puis mes 1 à 3 premiers domaines, sans espace ni accent. Crée chacun depuis _memory_engine/model/example/Readme.md, avec une raison d'être en une phrase, en vidant les lignes d'exemple (apprentissages, projets, manques, idées).
+3. Demande-moi si je garde les domaines d'exemple (MyCareer, TechEngineering, PersonalTrips). Sinon, supprime-les, ainsi que leurs mentions dans _memory_engine/Guide.md et _memory_engine/Conventions.md. Réécris le tableau de bord en fin de README.md avec mes domaines et le lien de cette session dans « Accès », et retire de README.md les sections d'installation.
 4. Demande-moi quelles options j'active : Google Drive, collecte LinkedIn, skill de relecture. Pour la collecte LinkedIn, réécris les règles de classement de l'agent pour mes domaines, dans _memory_engine/agents/ et à l'identique dans .claude/agents/.
 5. Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
 6. Fabrique un ZIP par skill (memory-engine, et content-review si je l'active), chaque dossier de skill à la racine de son ZIP, et donne-les-moi à télécharger.

@@ -15,7 +15,7 @@ maj: 2026-11-16
 - **La continuité est dans les fiches, pas dans les conversations.** Une conversation peut être abandonnée sans rien perdre.
 - **Pas d'inbox pour ce qui passe par Claude.** Une conversation range directement à sa place dans le domaine.
 - **Claude tient la mémoire.** Claude écrit `domains/` et le cadre en suivant le rituel ; il récupère toujours `main` avant d'écrire et de pousser.
-- **`linkedin/` est une source brute, à côté de `domains/`.** Seule la collecte LinkedIn y écrit : l'agent `linkedin-collect`, lancé depuis la conversation HOME, y dépose les posts enregistrés, classés par domaine. Hors de cette collecte, Claude ne le lit pas à l'ouverture et n'y écrit jamais. Les notes ne rejoignent pas encore les `docs/` des domaines. La collecte ne remonte pas avant la première collecte : elle part des posts enregistrés les plus récents. Voir [[Extensions]].
+- **`linkedin/` est une source brute, à côté de `domains/`.** Seule la collecte LinkedIn y écrit : l'agent `linkedin-collect`, lancé depuis la conversation HOME, y dépose les posts enregistrés, classés par domaine. Hors de cette collecte, Claude ne le lit pas à l'ouverture et n'y écrit jamais. Les notes ne rejoignent pas encore les `docs/` des domaines. La collecte ne remonte pas avant la première collecte : elle part des posts enregistrés les plus récents. Voir le Guide, section « Étendre le système ».
 
 ## Correspondances
 | Claude | Dépôt |
@@ -69,7 +69,7 @@ La fiche domaine sert à l'utilisateur et à Claude pour lancer un projet et mes
 2. **Manques et idées** : manques du domaine avec leur sévérité (haute, moyenne, basse), laissés ouverts ; idées en une ligne chacune, avec leur difficulté (faible, moyenne, forte) et un incrément au format PDCA (Plan → Do → Check → Act).
 3. **Bon à savoir** : le minimum à ne pas ignorer (règles, limites, cadre, documents clés, lien vers `References.md`) ; pas fait pour être lu.
 
-Cette forme est un prérequis du closing : à la fin d'un closing, le Readme du domaine la respecte. Le Readme de [[domains/MyCareer/Readme|MyCareer]] sert d'exemple.
+Cette forme est un prérequis du closing : à la fin d'un closing, le Readme du domaine la respecte. Le modèle [[_memory_engine/model/example/Readme|Exemple]] sert de référence.
 
 ### Version du système
 - **Seul le système porte une version**, `majeur.mineur.correctif`, dans le frontmatter de ce fichier et dans [[CHANGELOG]]. Les domaines n'ont pas de version : ni dans leur Readme, ni dans leur tableau de projets.
@@ -135,7 +135,7 @@ Pour qu'un site statique ou une application de lecture puisse s'ajouter plus tar
 
 ## Rangement
 - Pas de tâche planifiée en v5.0. [[SESSIONS]] est régénéré par chaque session, à chaque changement de phase et à chaque grande étape, avec `_memory_engine/bin/sessions.py` (jamais à la main).
-- **Revue de cohérence des domaines** (à la demande, sous-commande `/memory-engine revue-domaines`) : prompt externe `_memory_engine/skills/memory-engine/prompts/revue-domaines.md`, modifiable sans redéployer le skill ; constats et propositions présentés un par un, décisions notées dans [[Cohérence des domaines]] ; une raison d'être validée est posée au prochain lancement ou closing du domaine ; une fusion, un renommage ou une création de domaine devient une idée de MyMemoryEngine, jamais un projet.
+- **Revue de cohérence des domaines** (à la demande, sous-commande `/memory-engine revue-domaines`) : prompt externe `_memory_engine/skills/memory-engine/prompts/revue-domaines.md`, modifiable sans redéployer le skill ; constats et propositions présentés un par un, décisions notées dans `domains/MyMemoryEngine/docs/Cohérence des domaines.md`, créé à la première revue ; une raison d'être validée est posée au prochain lancement ou closing du domaine ; une fusion, un renommage ou une création de domaine devient une idée de MyMemoryEngine, jamais un projet.
 - **Revue hebdomadaire** (samedi matin, conversation HOME, à la demande) : `_memory_engine/bin/sessions.py`, puis signal de collecte LinkedIn en retard au-delà de sept jours (`_memory_engine/bin/linkedin.py last`).
 - La mise au carré d'un domaine se fait à la demande, dans une conversation de ce domaine.
 - Le rangement automatique (liens cassés, doublons, projets sans mise à jour, documents à revérifier) est une piste de [[domains/MyMemoryEngine/Readme|MyMemoryEngine]].
