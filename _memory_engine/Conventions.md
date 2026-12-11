@@ -1,0 +1,152 @@
+---
+type: systeme
+version: 1.0.0
+maj: 2026-11-16
+---
+# Conventions
+
+%% Source unique des règles. Les instructions de chaque projet Claude et le skill « memory-engine » renvoient ici : une règle modifiée ici vaut pour tous les domaines. %%
+
+## Principes
+- **Une idée = une note.** On lie, on ne recopie jamais.
+- **Chaque conversation est un incrément livré.** On peut s'arrêter après n'importe quelle session et l'état est propre.
+- **Finir avant d'ouvrir.** Un seul projet actif (`launching`, `running` ou `closing`) par domaine : le dernier lancé. Exception réservée aux domaines à accompagnements parallèles : le frontmatter de leur Readme déclare un plafond, `max_projets_actifs: 2`. Les autres sont en collecte, en suivi ou abandonnés.
+- **l'utilisateur valide chaque passage de phase.** Claude propose, l'utilisateur décide ; aucune phase ne change sans sa validation.
+- **La continuité est dans les fiches, pas dans les conversations.** Une conversation peut être abandonnée sans rien perdre.
+- **Pas d'inbox pour ce qui passe par Claude.** Une conversation range directement à sa place dans le domaine.
+- **Claude tient la mémoire.** Claude écrit `domains/` et le cadre en suivant le rituel ; il récupère toujours `main` avant d'écrire et de pousser.
+- **`linkedin/` est une source brute, à côté de `domains/`.** Seule la collecte LinkedIn y écrit : l'agent `linkedin-collect`, lancé depuis la conversation Master, y dépose les posts enregistrés, classés par domaine. Hors de cette collecte, Claude ne le lit pas à l'ouverture et n'y écrit jamais. Les notes ne rejoignent pas encore les `docs/` des domaines. La collecte ne remonte pas avant mai 2026. Voir [[Extensions]].
+
+## Correspondances
+| Claude | Dépôt |
+|---|---|
+| Projet Claude « X » | `domains/X/` (même nom exact) |
+| Conversation « Y » | `domains/X/projects/Y.md` (même nom exact) |
+| Conversation « Master » | fichiers racine : `README.md`, `SESSIONS.md`, `CLAUDE.md` |
+
+Exemple : le projet Claude « MyCareer » et sa conversation « 01-CV » correspondent à `domains/MyCareer/projects/01-CV.md`. Renommer l'un impose de renommer l'autre.
+
+Une conversation ne traite qu'un seul projet. Si un projet se poursuit dans une nouvelle conversation, celle-ci reprend le même nom et `session` prend son lien.
+
+`_memory_engine/` contient tout l'opérationnel du moteur : règles, skill et prompts, agents, scripts, modèle, historique des versions. Le travail sur le système (projets, apprentissages, manques, idées, conception, références) est un domaine comme les autres : [[domains/MyMemoryEngine/Readme|MyMemoryEngine]].
+
+## Structure complète
+```
+README.md                    racine : entrée du dépôt, grands objectifs, lien vers la session Master
+SESSIONS.md                  racine : projets en cours et lien vers leur session Claude, généré par script
+CLAUDE.md                    contrat court, lu à chaque session
+_memory_engine/              le moteur : tout l'opérationnel, rien du contenu des domaines
+  Conventions.md             règles, source unique
+  CHANGELOG.md               historique des versions du moteur
+  skills/memory-engine/      source du skill (SKILL.md, prompts/ des sous-commandes), à déployer sur le compte
+  agents/                    source des agents (linkedin-collect), à déployer dans .claude/agents/
+  bin/                       scripts des opérations régulières (sessions.py génère SESSIONS.md)
+  model/example/             domaine de référence et espace de test
+domains/
+  <Domaine>/                 un par projet Claude
+    Readme.md                fiche domaine
+    References.md
+    projects/
+    docs/
+  MyMemoryEngine/            le système lui-même, premier domaine
+linkedin/                    posts LinkedIn par domaine, écrits par l'agent linkedin-collect
+.claude/agents/              agents déployés (copie de _memory_engine/agents/, emplacement imposé par Claude Code)
+```
+
+## Structure d'un domaine
+```
+domains/<Domaine>/
+  Readme.md                  fiche domaine (seul fichier lu au démarrage ; affichée par GitHub)
+  References.md              sources externes du domaine
+  projects/                  un fichier par projet, rien d'autre
+    <Conversation>.md
+  docs/                      tous les autres documents, bruts ou générés
+```
+Tout sauf la fiche est créé au premier besoin. Un domaine réduit à sa fiche est un état valide.
+
+La fiche domaine sert à l'utilisateur et à Claude pour lancer un projet et mesurer l'atteinte des objectifs. Frontmatter : `type: domaine`, `langue` (langue des documents écrits par Claude dans `docs/` : `fr` par défaut, `en`…), `maj`. Trois parties :
+1. **État de l'art** : raison d'être, situation, apprentissages par projet avec leurs remarques annexes (une revue facultative peut produire un document dans `docs/`), tableau des projets (phase, prochaine action), et une ligne **Next** pour le projet suivant. C'est ce que le lancement présente.
+2. **Manques et idées** : manques du domaine avec leur sévérité (haute, moyenne, basse), laissés ouverts ; idées en une ligne chacune, avec leur difficulté (faible, moyenne, forte) et un incrément au format PDCA (Plan → Do → Check → Act).
+3. **Bon à savoir** : le minimum à ne pas ignorer (règles, limites, cadre, documents clés, lien vers `References.md`) ; pas fait pour être lu.
+
+Cette forme est un prérequis du closing : à la fin d'un closing, le Readme du domaine la respecte. Le Readme de [[domains/MyCareer/Readme|MyCareer]] sert d'exemple.
+
+### Version du système
+- **Seul le système porte une version**, `majeur.mineur.correctif`, dans le frontmatter de ce fichier et dans [[CHANGELOG]]. Les domaines n'ont pas de version : ni dans leur Readme, ni dans leur tableau de projets.
+- Au lancement d'un projet de MyMemoryEngine, Claude propose la version du système visée (correctif, mineur ou v6, voir « Faire évoluer le système ») ; elle va dans le frontmatter de la fiche (`version`). Les projets des autres domaines n'ont pas de `version`.
+- À la fin d'un closing de projet MyMemoryEngine (passage en `monitoring`), le système prend la version du projet : `version` de ce fichier et ligne du CHANGELOG.
+- Une maintenance publiée incrémente le correctif (5.0 → 5.0.1) de la même façon. Un projet repart du mineur ou du majeur suivant (5.0.1 → 5.1).
+
+## Documents (docs/)
+- **Seuls les projets ont leur répertoire** (`projects/`) ; tout le reste du domaine va dans `docs/`.
+- `docs/` accepte les documents tels quels, bruts (notes importées, articles, images) ou générés par Claude ; sous-dossiers permis.
+- **Écrire dans `docs/` sans validation de phase** : `docs/` est la mémoire du domaine. La validation de phase couvre la fiche projet et le Readme, pas `docs/`. Dès que la fiche existe (`collecting` ou après), Claude crée ou enrichit un document de `docs/` quand l'utilisateur le demande ou que le travail le produit, le commite et le signale en une ligne.
+- **Import de contexte brut** : l'utilisateur peut déposer des fichiers dans `docs/` (plus tard, l'import LinkedIn aussi). Ce n'est pas une inbox : Claude les prend comme des documents du domaine, sans les trier ni les signaler.
+- Un document généré dans un projet est lié depuis la section **Documents** de la fiche projet.
+- Frontmatter recommandé pour les documents écrits par Claude : `type: doc`, `domaine`, `maj`, et `verifie: AAAA-MM-JJ` pour les faits qui vieillissent (matériel, prix, règles, versions). Les documents bruts restent tels quels.
+- Jamais de doublon : on enrichit un document existant plutôt que d'en créer un second sur le même sujet.
+
+## Fiche projet
+Sections fixes : **Objectif** (une phrase, résultat visible) · **Critères de succès** (2 à 4 critères vérifiables, posés au lancement, vérifiés au closing) · **État** (où on en est) · **Prochaine action** (une seule, physique, faisable en une session) · **Journal** (une ligne datée par conversation) · **Documents** (documents de `docs/` produits ou utilisés) · **Bilan** (ajouté à la session de closing : mesure du succès, issue, renvoi aux sections Apprentissages et Manques du Readme).
+
+Frontmatter : `type: projet`, `domaine`, `phase`, `version` (seulement pour un projet de MyMemoryEngine : version du système visée), `langue` (seulement si les livrables du projet ne sont pas dans la langue du domaine), `maj: AAAA-MM-JJ`, `session` (lien pour rouvrir la dernière session Claude qui a porté le projet, `https://claude.ai/code/session_…` ; vide tant qu'aucune session ne l'a ouvert).
+
+La session se retrouve de trois façons : `session` dans la fiche, [[SESSIONS]] pour les projets en cours, et la ligne `Claude-Session:` en fin de chaque message de commit.
+
+### Cycle de vie d'un projet
+Chaque phase se termine par une validation obligatoire de l'utilisateur.
+
+| Phase | Ce qu'on y fait | Validation de l'utilisateur pour en sortir |
+|---|---|---|
+| `collecting` | Réunir le contexte, rédiger le brief et les questions de lancement ; pour un projet déjà avancé, état reconstitué et inventaire des livrables existants ; rien d'autre n'est modifié | Le brief est complet ; il demande le lancement |
+| `launching` | Présenter l'état de l'art du domaine, vérifier le projet actif, situer le projet parmi les idées ou le challenger, poser objectif, critères de succès et prochaine action (et version du système visée pour un projet de MyMemoryEngine) ; check de cohérence domaine ↔ projet | Objectif, critères, prochaine action, version visée (MyMemoryEngine) et verdict de cohérence validés |
+| `running` | Travailler ; une grande étape à chaque décision, résultat ou nouvelle prochaine action | L'objectif semble atteint, ou il demande d'arrêter : passage au closing |
+| `closing` | Session d'apprentissage en sept étapes (voir Rituel) | Chaque étape, puis la décision finale |
+| `monitoring` | Projet terminé ; petites évolutions de maintenance sur demande | Chaque micro-évolution avant son commit |
+| `abandonne` | Hors cycle : arrêt décidé, raison notée au Journal | Décision de l'utilisateur |
+
+- Un seul projet actif par domaine (`launching`, `running` ou `closing`), ou `max_projets_actifs` si le Readme le déclare. Plusieurs projets peuvent être en `collecting` ou en `monitoring`.
+- Un closing interrompu par un manque du projet revient en `running` ; un projet mis en attente revient en `collecting`.
+- [[SESSIONS]] liste les projets en `collecting`, `launching`, `running` et `closing`, puis, à part, ceux en `monitoring` (section « En maintenance »).
+
+## Rituel de conversation
+Le déroulé est dans le skill, source unique de la procédure : `_memory_engine/skills/memory-engine/SKILL.md` (démarrage, collecting, launching et check de cohérence, running, closing en sept étapes, maintenance, retours d'usage, conversation Master, revue hebdomadaire, sous-commandes). Les règles de ce fichier priment sur lui. Trois règles de conduite s'y ajoutent :
+- **Une question à la fois** : quand Claude a besoin de précisions, il pose une seule question par message, en annonçant où on en est (« point 1/9 »). Il peut présenter d'abord tout le contexte en un bloc, mais ne pose ensuite qu'une question. Cela vaut aussi pour le lancement, le check de cohérence et le closing.
+- **Ce qui n'est pas stocké** : la conversation elle-même. Seule la synthèse compte ; elle doit se suffire sans le fil.
+- **Hors projet** : une question posée dans un domaine sans projet se termine par un document dans `docs/`, une idée dans la fiche domaine, ou la création d'un projet en `collecting`.
+
+## Nommage
+- Dossiers de structure en anglais et en minuscules : `domains/`, `projects/`, `docs/`, `_memory_engine/`, `_memory_engine/bin/`, `linkedin/`.
+- Fichiers de structure aux noms fixes : `Readme.md` et `References.md` dans chaque domaine ; `README.md`, `SESSIONS.md` et `CLAUDE.md` à la racine.
+- Un dossier de domaine porte exactement le nom de son projet Claude. Ce nom s'écrit sans espace ni accent, en mots accolés avec majuscules (`ProductManagement`) : si le projet Claude a une espace, on le renomme avant de créer le dossier.
+- Une fiche projet porte exactement le nom de sa conversation Claude (par exemple `01-CV.md`) ; son Objectif dit le résultat attendu.
+- Documents de `docs/` : nom libre pour les documents importés ; pour ceux que Claude écrit, un titre en clair, dans la langue du document, avec espaces et majuscule initiale (`Revue de cohérence v5.0.md`).
+- Langue : les fiches (Readme, fiches projet) sont toujours en français ; un document écrit par Claude suit la `langue` de la fiche projet, sinon celle du Readme, sinon `fr`. Les documents bruts gardent leur langue.
+- Frontmatter `maj` à chaque modification.
+
+## Format ouvert
+Pour qu'un site statique ou une application de lecture puisse s'ajouter plus tard sans migration :
+- Markdown standard, une note par fichier, extension `.md`.
+- Métadonnées uniquement dans le frontmatter YAML (`type`, `domaine`, `phase`, `version`, `langue`, `maj`, `verifie`, `session`).
+- Liens entre notes en `[[Nom de la note]]`, sans chemin ; les noms de fichiers sont donc uniques dans tout le dépôt. Exception : `Readme.md` et `References.md`, présents dans chaque domaine, se lient par leur chemin : `[[domains/X/Readme|X]]`. Le `README.md` de la racine se cite en clair ou par un lien Markdown standard.
+- **Jamais de `|` dans une cellule de tableau** : la barre coupe la colonne et rend le tableau illisible. Dans une ligne de tableau, pas de lien à alias `[[chemin|texte]]` : écrire un lien Markdown standard, `[X](domains/X/Readme.md)` (chemin relatif au fichier, espaces en `%20`). Un `|` de texte s'écrit `\|`. Le script `_memory_engine/bin/sessions.py` le vérifie.
+- Pas de syntaxe propre à un outil (requêtes de plugin, blocs spéciaux) dans le contenu.
+- **Documents lourds dans Google Drive** : le dépôt ne garde que du markdown (et de petites images si besoin). Ce qui est lourd ou n'a pas sa place dans GitHub (PDF, documents « ne pas diffuser », raccourcis vers des fichiers partagés) vit dans le Drive partagé de la mémoire, au même chemin que dans le dépôt (`domains/<Domaine>/docs/`), et n'est jamais copié dans le dépôt. Chaque fichier Drive utilisé par un projet est lié depuis la section **Documents** de sa fiche ; le lien vers le dossier Drive du domaine va dans le **Bon à savoir** du Readme. Le Drive n'est pas lu au démarrage : Claude l'ouvre, par le connecteur Google Drive, seulement quand un projet en a besoin.
+
+## Rangement
+- Pas de tâche planifiée en v5.0. [[SESSIONS]] est régénéré par chaque session, à chaque changement de phase et à chaque grande étape, avec `_memory_engine/bin/sessions.py` (jamais à la main).
+- **Revue de cohérence des domaines** (à la demande, sous-commande `/memory-engine revue-domaines`) : prompt externe `_memory_engine/skills/memory-engine/prompts/revue-domaines.md`, modifiable sans redéployer le skill ; constats et propositions présentés un par un, décisions notées dans [[Cohérence des domaines]] ; une raison d'être validée est posée au prochain lancement ou closing du domaine ; une fusion, un renommage ou une création de domaine devient une idée de MyMemoryEngine, jamais un projet.
+- **Revue hebdomadaire** (samedi matin, conversation Master, à la demande) : `_memory_engine/bin/sessions.py`, puis signal de collecte LinkedIn en retard au-delà de sept jours (`_memory_engine/bin/linkedin.py last`).
+- La mise au carré d'un domaine se fait à la demande, dans une conversation de ce domaine.
+- Le rangement automatique (liens cassés, doublons, projets sans mise à jour, documents à revérifier) est une piste de [[domains/MyMemoryEngine/Readme|MyMemoryEngine]].
+
+## Faire évoluer le système
+1. Tester la modification dans `_memory_engine/model/`.
+2. Mettre à jour ce fichier et incrémenter `version` :
+   - **correctif** (5.1.3 → 5.1.4) pour tout ce qui se traite sans projet : maintenance, refactoring ou petite fonction nouvelle, jusqu'à une dizaine de commits et sans recherche ;
+   - **mineur** (5.2…) pour une évolution compatible qui demande un projet, de la recherche et plus d'une dizaine de commits (par exemple la collecte LinkedIn) : les domaines existants restent valides sans modification ; les étapes ne sont pas planifiées à l'avance ;
+   - **v6** pour ce que la 5 ne peut pas porter : tout ce qui touche des tiers (multi-utilisateurs, agent qui parle à quelqu'un d'autre) et exige une vraie protection des données ; structure, noms ou outillage à migrer dans les domaines.
+3. Noter l'évolution dans `_memory_engine/CHANGELOG.md`, seul historique des versions.
+4. Propager aux domaines dans un commit dédié, préfixé `systeme : v<N>`, qui ne contient que les adaptations de forme et jamais de changement de contenu.
+5. Mettre à jour le skill dans `_memory_engine/skills/memory-engine/`, puis le **déployer** : Claude présente la mise à jour, l'utilisateur l'accepte, et le skill déployé est utilisable par Claude. C'est le seul terme employé, jamais « carte » ni « proposition de skill ».
+6. Un agent se modifie dans `_memory_engine/agents/`, puis se **déploie** par copie à l'identique dans `.claude/agents/` (emplacement imposé par Claude Code), dans le même commit ; `_memory_engine/bin/sessions.py` refuse un agent non déployé.

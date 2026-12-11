@@ -1,0 +1,8 @@
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+.DS_Store
+.obsidian/core-plugins.json
+.obsidian/appearance.json
+.obsidian/app.json
+__pycache__/
