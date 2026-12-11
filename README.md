@@ -4,17 +4,42 @@ Une mémoire personnelle tenue par Claude, rangée par domaine, pour finir ses p
 
 Chaque **domaine** (`domains/X/`) correspond à un projet Claude, chaque **projet** (`domains/X/projects/Y.md`) à une conversation. Claude charge la fiche au début, la met à jour à chaque étape et fait un commit. Le détail est dans le [Guide](_memory_engine/Guide.md).
 
+## Ce qu'il faut côté Claude
+
+| Élément | Requis | Où l'installer |
+|---|---|---|
+| Claude Code (web, ordinateur ou mobile) | Oui | Inclus dans les abonnements Claude payants |
+| Application GitHub de Claude, sur votre dépôt | Oui | [github.com/apps/claude](https://github.com/apps/claude) |
+| Skill `memory-engine` | Oui | claude.ai, **Plugins**, **Add**, **Upload** (ou **Customize**, **Skills**, **+**, **Upload a skill**) : le ZIP que fabrique le prompt d'installation |
+| Connecteur Google Drive | Option Drive | Réglages de Claude, connecteurs |
+| Claude dans Chrome (extension) | Option collecte LinkedIn | Chrome Web Store, sur l'ordinateur qui fait la collecte |
+| Skill `content-review` | Option relecture | Comme `memory-engine` |
+
+Les skills du compte suivent dans Claude Code : ils sont synchronisés au démarrage de chaque session.
+
 ## Installation minimale
 
-Il faut un compte GitHub et un abonnement Claude avec Claude Code (web, ordinateur ou mobile).
-
 1. **Créez votre dépôt** avec « Use this template », en **privé**.
-2. **Donnez-y accès à Claude** : connectez GitHub à Claude et installez l'application GitHub de Claude sur ce dépôt.
-3. **Installez le skill** : ajoutez le dossier `_memory_engine/skills/memory-engine/` aux skills de votre compte Claude.
-4. **Créez un projet Claude** nommé comme votre premier domaine, sans espace ni accent (`MyCareer`), avec le dépôt attaché.
-5. **Ouvrez une conversation** dans ce projet, nommée comme votre premier projet, et tapez `/memory-engine 01-MonProjet`. Claude crée le domaine depuis le modèle, puis la fiche projet, et vous guide de phase en phase.
+2. **Installez l'application GitHub de Claude** sur ce dépôt.
+3. **Ouvrez une session Claude Code** avec le dépôt attaché ([claude.ai/code](https://claude.ai/code)), et collez le prompt d'installation ci-dessous. Claude adapte le dépôt avec vous, une question à la fois, puis vous donne le ZIP du skill.
+4. **Ajoutez le ZIP du skill** à votre compte Claude (tableau ci-dessus).
+5. **Créez un projet Claude** par domaine, avec le nom exact du dossier (`MyCareer`) et le dépôt attaché. Ouvrez-y une conversation nommée comme votre premier projet, puis tapez `/memory-engine 01-MonProjet`.
 
-C'est tout. Supprimez les trois domaines d'exemple (`MyCareer`, `TechEngineering`, `PersonalTrips`) quand vous n'en avez plus besoin, et jugez le système à la fin de votre premier projet.
+Jugez le système à la fin de votre premier projet, pas avant.
+
+### Prompt d'installation
+
+```text
+Installe MyMemoryEngine dans ce dépôt. Lis d'abord README.md, _memory_engine/Guide.md et _memory_engine/Conventions.md.
+Pose-moi une seule question à la fois, en annonçant où on en est (point n/N), et ne modifie rien avant d'avoir mes réponses.
+1. Remplace <votre-compte>/<votre-memoire> par le nom de ce dépôt (et /home/claude/<votre-memoire> par son chemin de clone) dans _memory_engine/ et .claude/. Demande-moi mon prénom pour remplacer « l'utilisateur » dans les règles et le skill.
+2. Demande-moi la langue de mes documents (fr par défaut), puis mes 1 à 3 premiers domaines, sans espace ni accent. Crée chacun depuis _memory_engine/model/example/Readme.md, avec une raison d'être en une phrase.
+3. Demande-moi si je garde les domaines d'exemple (MyCareer, TechEngineering, PersonalTrips). Sinon, supprime-les. Réécris le tableau de bord en fin de README.md avec mes domaines, et retire de README.md les sections d'installation.
+4. Demande-moi quelles options j'active : Google Drive, collecte LinkedIn, skill de relecture. Pour la collecte LinkedIn, réécris les règles de classement de l'agent pour mes domaines, dans _memory_engine/agents/ et à l'identique dans .claude/agents/.
+5. Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
+6. Fabrique un ZIP par skill (memory-engine, et content-review si je l'active), chaque dossier de skill à la racine de son ZIP, et donne-les-moi à télécharger.
+Termine par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, créer un projet Claude par domaine, ouvrir la conversation Master et ma première conversation de projet.
+```
 
 ## Options
 
@@ -24,8 +49,8 @@ Chacune s'ajoute quand le besoin se présente, dans n'importe quel ordre.
 |---|---|---|
 | **Conversation Master** | Un tableau de bord : priorités, domaines en sommeil, ce qu'il ne faut pas travailler. Il est en fin de ce README | Une conversation « Master », hors domaine, qui tient `README.md`. Collez son lien dans « Accès » |
 | **Google Drive pour les documents lourds** | PDF, documents confidentiels, fichiers partagés, sans les mettre dans Git | Voir ci-dessous |
-| **Collecte LinkedIn** | Vos posts enregistrés, classés par domaine dans `linkedin/` | Claude dans Chrome sur votre ordinateur. Lancez l'agent `linkedin-collect` depuis la conversation Master, puis adaptez ses règles de classement à vos domaines |
-| **Skill de relecture** | Relire un talk ou un long contenu avec une grille, et préparer des retours pour l'auteur | Ajoutez `_memory_engine/skills/content-review/` aux skills de votre compte |
+| **Collecte LinkedIn** | Vos posts enregistrés, classés par domaine dans `linkedin/` | Claude dans Chrome sur votre ordinateur, allumé pendant la collecte. Lancez l'agent `linkedin-collect` depuis la conversation Master, puis adaptez ses règles de classement à vos domaines |
+| **Skill de relecture** | Relire un talk ou un long contenu avec une grille, et préparer des retours pour l'auteur | Ajoutez le ZIP de `content-review` à votre compte |
 | **Lecture dans Obsidian** | Graphe, rétroliens, recherche | Ouvrez le dépôt cloné comme coffre Obsidian, avec le plugin Git |
 
 ### Google Drive
@@ -33,7 +58,7 @@ Chacune s'ajoute quand le besoin se présente, dans n'importe quel ordre.
 Le dépôt ne garde que du Markdown. Ce qui est lourd, confidentiel ou partagé vit dans un dossier Google Drive :
 
 1. **Créez un dossier Drive** pour la mémoire, qui reproduit le chemin du dépôt : `domains/<Domaine>/docs/`.
-2. **Connectez Google Drive à Claude** (connecteur Google Drive, dans les réglages de Claude).
+2. **Connectez Google Drive à Claude** (connecteur Google Drive, dans les réglages de Claude), et attachez-le aux projets Claude qui en ont besoin.
 3. **Liez, ne copiez pas** : un fichier Drive utilisé par un projet est lié depuis la section **Documents** de sa fiche, et le lien du dossier Drive du domaine va dans le **Bon à savoir** de son Readme.
 
 Claude ne lit pas le Drive à l'ouverture d'une conversation : il l'ouvre par le connecteur seulement quand un projet en a besoin. Rien du Drive n'est copié dans le dépôt.
