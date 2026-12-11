@@ -1,11 +1,11 @@
 ---
-type: projet
+type: epic
 domaine: "[[_memory_engine/model/example/Readme|Exemple]]"
 phase: collecting
 maj: 2026-11-10
 session: 
 ---
-# Exemple de projet en attente
+# Exemple d'epic en attente
 
 ## Objectif
 Un résultat visible, en une phrase.
@@ -15,11 +15,11 @@ Un résultat visible, en une phrase.
 - [ ] Une option est choisie parmi les trois, avec sa raison.
 
 ## Cohérence
-%% Verdict du check de cohérence domaine ↔ projet au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. %%
+%% Verdict du check de cohérence domaine ↔ epic au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. %%
 —
 
 ## État
-Cadré, en attente : un autre projet est en cours dans le domaine.
+Cadré, en attente : un autre epic est en cours dans le domaine.
 
 ## Prochaine action
 Lister les trois options.

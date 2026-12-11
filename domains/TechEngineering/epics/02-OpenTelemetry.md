@@ -1,5 +1,5 @@
 ---
-type: projet
+type: epic
 domaine: "[[domains/TechEngineering/Readme|TechEngineering]]"
 phase: collecting
 maj: 2026-12-06

@@ -1,5 +1,5 @@
 ---
-type: projet
+type: epic
 domaine: "[[_memory_engine/model/example/Readme|Exemple]]"
 phase: collecting
 maj: 2026-11-02
@@ -15,7 +15,7 @@ Un résultat visible, en une phrase. C'est tout ce qu'il faut au stade idée.
 —
 
 ## Cohérence
-%% Verdict du check de cohérence domaine ↔ projet au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. %%
+%% Verdict du check de cohérence domaine ↔ epic au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. %%
 —
 
 ## État

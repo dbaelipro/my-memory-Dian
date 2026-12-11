@@ -8,12 +8,12 @@ maj: 2026-12-11
 
 ## 1. Ce que ça fait
 
-Les conversations avec une IA produisent beaucoup de contexte, et presque tout s'évapore : la conversation suivante repart de zéro, les décisions se perdent, les projets restent ouverts. MyMemoryEngine part d'une idée simple : **la continuité vit dans des fichiers, pas dans les conversations.**
+Les conversations avec une IA produisent beaucoup de contexte, et presque tout s'évapore : la conversation suivante repart de zéro, les décisions se perdent, les epics restent ouverts. MyMemoryEngine part d'une idée simple : **la continuité vit dans des fichiers, pas dans les conversations.**
 
 - Chaque **domaine** (une passion, une compétence, un sujet au long cours) a sa fiche : où on en est, ce qu'on a appris, ce qui manque, les idées.
-- Chaque **projet** a sa fiche : objectif, critères de succès, état, une seule prochaine action, un journal.
-- Chaque **conversation Claude** est reliée à un projet. Elle charge le minimum de contexte à l'ouverture, écrit sa synthèse à chaque grande étape, et peut être abandonnée sans rien perdre.
-- Un projet ne se ferme jamais sans **closing** : mesure du succès, apprentissages, manques, mise à jour de la fiche du domaine. C'est là que la mémoire se consolide.
+- Chaque **epic** a sa fiche : objectif, critères de succès, état, une seule prochaine action, un journal.
+- Chaque **conversation Claude** est reliée à un epic. Elle charge le minimum de contexte à l'ouverture, écrit sa synthèse à chaque grande étape, et peut être abandonnée sans rien perdre.
+- Un epic ne se ferme jamais sans **closing** : mesure du succès, apprentissages, manques, mise à jour de la fiche du domaine. C'est là que la mémoire se consolide.
 
 ## 2. Comment ça marche
 
@@ -22,12 +22,12 @@ Les conversations avec une IA produisent beaucoup de contexte, et presque tout s
 | Dans Claude | Dans le dépôt |
 |---|---|
 | Un projet Claude « X » | Un domaine : `domains/X/` |
-| Une conversation « Y » dans ce projet | Une fiche projet : `domains/X/projects/Y.md` |
+| Une conversation « Y » dans cet epic | Une fiche epic : `domains/X/epics/Y.md` |
 | La conversation « HOME » | Les fichiers racine : `README.md`, `SESSIONS.md`, `CLAUDE.md` |
 
-Les noms sont identiques des deux côtés : c'est le seul lien, et il suffit. Claude ne voit pas le nom de la conversation, donc chaque conversation démarre par la commande du skill suivie du nom du projet (par exemple `/memory-engine 01-PremierProjet`).
+Les noms sont identiques des deux côtés : c'est le seul lien, et il suffit. Claude ne voit pas le nom de la conversation, donc chaque conversation démarre par la commande du skill suivie du nom de l'epic (par exemple `/memory-engine 01-PremierProjet`).
 
-### Le cycle de vie d'un projet
+### Le cycle de vie d'un epic
 
 ```mermaid
 flowchart LR
@@ -36,17 +36,17 @@ flowchart LR
   R --> CL["closing · succès, apprentissages, manques, consolidation"]
   CL --> M["monitoring · terminé, petite maintenance"]
   CL -. "mis en attente" .-> C
-  CL -. "manque du projet" .-> R
+  CL -. "manque de l'epic" .-> R
 ```
 
 - **Vous validez chaque passage de phase.** Claude propose, vous décidez.
-- **Un seul projet actif par domaine** (launching, running ou closing). Finir avant d'ouvrir.
+- **Un seul epic actif par domaine** (launching, running ou closing). Finir avant d'ouvrir.
 - **Une question à la fois** : quand Claude a besoin de précisions, il pose une seule question et annonce où il en est (« point 2/5 »).
 
 ### Ce qui se passe à chaque grande étape
 
-1. Claude met à jour la fiche projet (état, prochaine action, journal) et, si besoin, la fiche du domaine.
-2. Il régénère `SESSIONS.md` avec `_memory_engine/bin/sessions.py`, qui vérifie aussi la mémoire (un seul projet actif par domaine, lien de session renseigné, tableaux lisibles).
+1. Claude met à jour la fiche epic (état, prochaine action, journal) et, si besoin, la fiche du domaine.
+2. Il régénère `SESSIONS.md` avec `_memory_engine/bin/sessions.py`, qui vérifie aussi la mémoire (un seul epic actif par domaine, lien de session renseigné, tableaux lisibles).
 3. Il récupère `main`, fait un commit dont le message se termine par le lien de la session Claude, et pousse.
 
 La conversation elle-même n'est jamais stockée : seule la synthèse compte, et elle doit se suffire.
@@ -58,14 +58,14 @@ Un domaine peut lire les autres, en lecture seule. Pour leur écrire, il ajoute 
 ### Ce que vous voyez
 
 - `README.md` : vos priorités et vos domaines, tenus par la conversation HOME.
-- `SESSIONS.md` : les projets en cours, avec un lien pour rouvrir la session Claude de chacun.
+- `SESSIONS.md` : les epics en cours, avec un lien pour rouvrir la session Claude de chacun.
 - `domains/X/Readme.md` : la fiche d'un domaine, en trois parties (état de l'art, manques et idées, bon à savoir).
 
 ## 3. Structure du dépôt
 
 ```
 README.md                  installation, options, puis le tableau de bord (tenu par la conversation HOME)
-SESSIONS.md                projets en cours et lien de leur session Claude (généré)
+SESSIONS.md                epics en cours et lien de leur session Claude (généré)
 CLAUDE.md                  contrat court, lu par Claude à chaque session
 _memory_engine/            le moteur : rien de votre contenu
   Conventions.md           les règles, source unique ; elles priment sur le skill
@@ -78,11 +78,11 @@ _memory_engine/            le moteur : rien de votre contenu
   bin/linkedin*.{py,js}    scripts de la collecte LinkedIn
   model/example/           domaine d'exemple : modèle et espace de test
 domains/
-  MyMemoryEngine/          le système lui-même : ses projets, ses retours d'usage, ses idées
+  MyMemoryEngine/          le système lui-même : ses epics, ses retours d'usage, ses idées
   <Domaine>/
     Readme.md              fiche du domaine (seul fichier lu au démarrage)
     References.md          sources externes
-    projects/              une fiche par projet, rien d'autre
+    epics/              une fiche par epic, rien d'autre
     docs/                  tout le reste : notes, documents produits, imports bruts
 linkedin/                  source brute : posts LinkedIn enregistrés, classés par domaine
 ```
@@ -95,7 +95,7 @@ Tout est en Markdown standard, avec les métadonnées dans le frontmatter YAML e
 flowchart TD
   subgraph CL["Claude · mobile et ordinateur"]
     DOM["Projet Claude = domaine"]
-    CONV["Conversation = projet · skill"]
+    CONV["Conversation = epic · skill"]
     DOM --> CONV
   end
 
@@ -114,7 +114,7 @@ flowchart TD
 
   CONV -. "lit les règles" .-> REG
   CONV <-- "lit · écrit · commit sur main" --> MD
-  CONV -- "phase du projet" --> SES
+  CONV -- "phase de l'epic" --> SES
   MD --> APP
   MD <--> OBS
   CONV -. "lit à la demande" .-> DRV
@@ -166,5 +166,5 @@ Pour faire évoluer le moteur : tester dans `_memory_engine/model/`, mettre à j
 - Deux conversations qui écrivent en même temps doivent rejouer leurs commits avant de pousser.
 - Une conversation ne voit pas les autres : une clôture oubliée se rattrape grâce à `SESSIONS.md`, pas automatiquement.
 - La lecture confortable (recherche, graphe) passe par GitHub ou Obsidian ; rien de dédié.
-- Pas de rangement automatique (liens cassés, doublons, projets oubliés) : c'est la prochaine étape naturelle.
+- Pas de rangement automatique (liens cassés, doublons, epics oubliés) : c'est la prochaine étape naturelle.
 - Usage personnel uniquement : rien ici ne protège des données de tiers.

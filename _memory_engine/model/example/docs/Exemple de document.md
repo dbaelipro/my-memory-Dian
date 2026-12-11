@@ -6,7 +6,7 @@ verifie: 2026-11-14
 ---
 # Exemple de document
 
-%% Document écrit par Claude dans docs/. Un document brut importé, lui, reste tel quel. Enrichi au fil des projets, jamais dupliqué. %%
+%% Document écrit par Claude dans docs/. Un document brut importé, lui, reste tel quel. Enrichi au fil des epics, jamais dupliqué. %%
 
 L'idée, dans mes mots.
 
@@ -14,5 +14,5 @@ L'idée, dans mes mots.
 -
 
 ## Liens
-- Produit dans : [[Exemple de projet]]
+- Produit dans : [[Exemple d'epic]]
 - Voir aussi :

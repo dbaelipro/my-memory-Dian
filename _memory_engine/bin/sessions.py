@@ -3,15 +3,15 @@
 
 Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
 
-- SESSIONS.md : une ligne par projet en collecte ou actif, avec sa phase et le lien de sa session Claude ;
-  puis, dans « En maintenance », les projets en monitoring qui ont un lien de session.
+- SESSIONS.md : une ligne par epic en collecte ou actif, avec sa phase et le lien de sa session Claude ;
+  puis, dans « En maintenance », les epics en monitoring qui ont un lien de session.
   Le fichier n'est réécrit (et `maj` changé) que si son contenu change.
 - Vérifications (code retour 1 si l'une échoue) :
   - aucune ligne de tableau ne contient un lien à alias `[[chemin|texte]]`
     (la barre verticale coupe la colonne) ;
-  - un seul projet actif (launching, running, closing) par domaine, sauf plafond déclaré par
-    `max_projets_actifs: N` dans le frontmatter du Readme du domaine ;
-  - chaque projet listé a un lien `session` ;
+  - un seul epic actif (launching, running, closing) par domaine, sauf plafond déclaré par
+    `max_epics_actifs: N` dans le frontmatter du Readme du domaine ;
+  - chaque epic listé a un lien `session` ;
   - chaque agent de `_memory_engine/agents/` est déployé à l'identique dans `.claude/agents/`.
 Le dossier `linkedin/` n'est jamais lu.
 """
@@ -47,12 +47,12 @@ def link(label, path):
 
 
 def open_projects(phases=LISTED):
-    """Projets des phases données, par domaine : (domaine, fiche, frontmatter)."""
+    """Epics des phases données, par domaine : (domaine, fiche, frontmatter)."""
     out = []
     for domain in sorted((ROOT / "domains").iterdir(), key=lambda p: p.name.lower()):
         if not (domain / "projects").is_dir():
             continue
-        for f in sorted(domain.glob("projects/*.md"), key=lambda p: p.name.lower()):
+        for f in sorted(domain.glob("epics/*.md"), key=lambda p: p.name.lower()):
             meta = frontmatter(f.read_text(encoding="utf-8"))
             if meta.get("phase") in phases:
                 out.append((domain.name, f, meta))
@@ -62,9 +62,9 @@ def open_projects(phases=LISTED):
 
 
 def max_active(domain):
-    """Plafond de projets actifs du domaine : `max_projets_actifs` de son Readme, 1 par défaut."""
+    """Plafond d'epics actifs du domaine : `max_epics_actifs` de son Readme, 1 par défaut."""
     readme = ROOT / "domains" / domain / "Readme.md"
-    value = frontmatter(readme.read_text(encoding="utf-8")).get("max_projets_actifs", "1") if readme.is_file() else "1"
+    value = frontmatter(readme.read_text(encoding="utf-8")).get("max_epics_actifs", "1") if readme.is_file() else "1"
     return int(value) if value.isdigit() and int(value) > 0 else 1
 
 
@@ -73,21 +73,21 @@ def has_session(meta):
 
 
 def render(maj, projects, maintained):
-    table = ["| Domaine | Projet | Phase | Session Claude | Maj |", "|---|---|---|---|---|"]
+    table = ["| Domaine | Epic | Phase | Session Claude | Maj |", "|---|---|---|---|---|"]
     for domain, f, meta in projects:
         session = f"[rouvrir]({meta['session']})" if has_session(meta) else "—"
         table.append(f"| {domain} | {link(cell(f.stem), f)} | {meta['phase']} | {session} | {meta.get('maj', '—')} |")
     if not projects:
-        table.append("| — | Aucun projet en cours | — | — | — |")
+        table.append("| — | Aucun epic en cours | — | — | — |")
     if maintained:
-        table += ["", "## En maintenance", "", "| Domaine | Projet | Session Claude | Maj |", "|---|---|---|---|"]
+        table += ["", "## En maintenance", "", "| Domaine | Epic | Session Claude | Maj |", "|---|---|---|---|"]
         for domain, f, meta in maintained:
             table.append(f"| {domain} | {link(cell(f.stem), f)} | [rouvrir]({meta['session']}) | {meta.get('maj', '—')} |")
     return "\n".join([
         "---", "type: racine", f"maj: {maj}", "---", "# Sessions", "",
         "<!-- Généré par _memory_engine/bin/sessions.py (ouverture, grande étape, fermeture) : "
-        "ne pas modifier à la main. Une ligne par projet en collecte ou actif, avec sa phase et le lien de sa session Claude ; "
-        "les projets en maintenance à part. -->",
+        "ne pas modifier à la main. Une ligne par epic en collecte ou actif, avec sa phase et le lien de sa session Claude ; "
+        "les epics en maintenance à part. -->",
         "", *table, ""])
 
 
@@ -98,18 +98,18 @@ def check(projects):
         if meta["phase"] in ACTIVE:
             per_domain.setdefault(domain, []).append(f.stem)
         if not has_session(meta):
-            problems.append(f"{f.relative_to(ROOT)} : projet {meta['phase']} sans lien `session`")
+            problems.append(f"{f.relative_to(ROOT)} : epic {meta['phase']} sans lien `session`")
     for domain, names in per_domain.items():
         limit = max_active(domain)
         if len(names) > limit:
-            problems.append(f"domains/{domain} : {len(names)} projets actifs ({', '.join(names)}) ; "
+            problems.append(f"domains/{domain} : {len(names)} epics actifs ({', '.join(names)}) ; "
                             f"{'un seul attendu' if limit == 1 else f'{limit} au plus'}")
     for src in sorted((ROOT / "_memory_engine" / "agents").glob("*.md")):
         dst = ROOT / ".claude" / "agents" / src.name
         if not dst.is_file() or dst.read_text(encoding="utf-8") != src.read_text(encoding="utf-8"):
             problems.append(f"{dst.relative_to(ROOT)} : agent non déployé, copier {src.relative_to(ROOT)}")
     files = [ROOT / "README.md", SESSIONS, *(ROOT / "_memory_engine").rglob("*.md")]
-    for pattern in ("*/Readme.md", "*/References.md", "*/projects/*.md"):
+    for pattern in ("*/Readme.md", "*/References.md", "*/epics/*.md"):
         files += (ROOT / "domains").glob(pattern)
     for f in files:
         if not f.is_file():
@@ -137,7 +137,7 @@ def main():
         print("À corriger avant le commit :")
         print("\n".join(f"- {p}" for p in problems))
         return 1
-    print("Vérifications : projets actifs sous le plafond de chaque domaine, sessions renseignées, tableaux corrects")
+    print("Vérifications : epics actifs sous le plafond de chaque domaine, sessions renseignées, tableaux corrects")
     return 0
 
 

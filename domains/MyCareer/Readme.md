@@ -17,9 +17,9 @@ Apprentissages de 01-CV (2026-11-20) :
 2. **Une seule source** : un CV maître dans `docs/`, d'où se tirent les versions courtes ; les variantes recopiées dérivent.
 - Remarques annexes : demander une relecture extérieure avant de finir ; dater chaque chiffre.
 
-**Projets**
+**Epics**
 
-| Projet | Phase | Prochaine action | Maj |
+| Epic | Phase | Prochaine action | Maj |
 |---|---|---|---|
 | [[02-Objectifs2027]] | running | Écrire les critères mesurables des trois objectifs | 2026-12-11 |
 | [[01-CV]] | monitoring | — | 2026-11-20 |

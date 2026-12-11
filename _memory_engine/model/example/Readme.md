@@ -5,30 +5,30 @@ maj: 2026-11-15
 ---
 # Exemple
 
-%% Fiche domaine en trois parties : 1. État de l'art (lu au lancement d'un projet) ; 2. Manques et idées (pour choisir un incrément) ; 3. Bon à savoir (le minimum à ne pas ignorer, pas à lire). Cette forme est un prérequis du closing. Exemple réel : le Readme de MyMemoryEngine. %%
+%% Fiche domaine en trois parties : 1. État de l'art (lu au lancement d'un epic) ; 2. Manques et idées (pour choisir un incrément) ; 3. Bon à savoir (le minimum à ne pas ignorer, pas à lire). Cette forme est un prérequis du closing. Exemple réel : le Readme de MyMemoryEngine. %%
 
 ## Cadrage
-%% Facultatif : instructions de comportement pour Claude dans tout projet de ce domaine, appliquées avant le reste. Copie des instructions du projet Claude : en cas de changement, les deux textes sont mis à jour ensemble. Section retirée si le projet Claude n'a pas d'instruction de comportement. %%
+%% Facultatif : instructions de comportement pour Claude dans tout epic de ce domaine, appliquées avant le reste. Copie des instructions du projet Claude : en cas de changement, les deux textes sont mis à jour ensemble. Section retirée si le projet Claude n'a pas d'instruction de comportement. %%
 > Par exemple : poser des questions plutôt que livrer des réponses, signaler les angles morts.
 
 ## 1. État de l'art
 **Raison d'être** : ce que ce domaine m'apporte, en une phrase. Vérifiée à chaque closing.
 
-**Situation** : deux lignes au plus : ce que le dernier projet a apporté, ce qui est en cours.
+**Situation** : deux lignes au plus : ce que le dernier epic a apporté, ce qui est en cours.
 
-Apprentissages de Exemple de projet précédent (AAAA-MM-JJ) :
-1. **Titre court** (principal) : ce que le projet a appris sur son objectif ou sur le domaine ; préciser s'il révèle un problème, et s'il est accepté.
+Apprentissages de Exemple d'epic précédent (AAAA-MM-JJ) :
+1. **Titre court** (principal) : ce que l'epic a appris sur son objectif ou sur le domaine ; préciser s'il révèle un problème, et s'il est accepté.
 - Remarques annexes : pratiques de travail observées, sans lien direct avec l'objectif.
 
-**Projets**
+**Epics**
 
-| Projet | Phase | Prochaine action | Maj |
+| Epic | Phase | Prochaine action | Maj |
 |---|---|---|---|
-| [[Exemple de projet]] | running | Rédiger le plan en trois parties | 2026-11-14 |
-| [[Exemple de projet en attente]] | collecting | Lister les trois options | 2026-11-10 |
+| [[Exemple d'epic]] | running | Rédiger le plan en trois parties | 2026-11-14 |
+| [[Exemple d'epic en attente]] | collecting | Lister les trois options | 2026-11-10 |
 | [[Exemple d'idée]] | collecting | — | 2026-11-02 |
 
-**Next** : le projet suivant, en une ligne.
+**Next** : l'epic suivant, en une ligne.
 
 ## 2. Manques et idées
 **Manques** (laissés ouverts ; sévérité : haute, moyenne, basse)

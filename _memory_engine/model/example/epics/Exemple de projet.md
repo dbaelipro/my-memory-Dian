@@ -1,14 +1,14 @@
 ---
-type: projet
+type: epic
 domaine: "[[_memory_engine/model/example/Readme|Exemple]]"
 phase: running
 maj: 2026-11-14
 session: https://claude.ai/code/session_<id>
 ---
-# Exemple de projet
+# Exemple d'epic
 
 ## Objectif
-Le résultat visible qui marque la fin du projet, en une phrase.
+Le résultat visible qui marque la fin de l'epic, en une phrase.
 
 ## Critères de succès
 %% 2 à 4 critères vérifiables, posés à l'ouverture, vérifiés au closing sur une preuve. %%
@@ -16,7 +16,7 @@ Le résultat visible qui marque la fin du projet, en une phrase.
 - [ ] Chaque partie a sa source dans `References.md`.
 
 ## Cohérence
-%% Verdict du check de cohérence domaine ↔ projet au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. %%
+%% Verdict du check de cohérence domaine ↔ epic au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. %%
 —
 
 ## État
@@ -26,7 +26,7 @@ Où on en est, en trois lignes au plus. Réécrit à chaque clôture, jamais all
 Rédiger le plan en trois parties.
 
 ## Journal
-- 2026-11-14 — Projet créé, objectif posé.
+- 2026-11-14 — Epic créé, objectif posé.
 
 ## Documents
 - [[Exemple de document]]

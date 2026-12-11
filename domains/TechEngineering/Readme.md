@@ -10,11 +10,11 @@ maj: 2026-12-11
 ## 1. État de l'art
 **Raison d'être** : rester capable de juger une technologie par la pratique, pas par les articles.
 
-**Situation** : évaluation des agents de code en cours, sur un vrai petit projet.
+**Situation** : évaluation des agents de code en cours, sur un vrai petit epic.
 
-**Projets**
+**Epics**
 
-| Projet | Phase | Prochaine action | Maj |
+| Epic | Phase | Prochaine action | Maj |
 |---|---|---|---|
 | [[01-AgentsDeCode]] | running | Faire écrire les tests du module de facturation par l'agent | 2026-12-11 |
 | [[02-OpenTelemetry]] | collecting | — | 2026-12-06 |
@@ -26,7 +26,7 @@ maj: 2026-12-11
 
 | Manque | Sévérité |
 |---|---|
-| Pas de projet bac à sable commun : chaque apprentissage repart de zéro | Moyenne |
+| Pas d'epic bac à sable commun : chaque apprentissage repart de zéro | Moyenne |
 
 **Idées** (difficulté : faible, moyenne, forte ; incrément au format PDCA : Plan → Do → Check → Act)
 

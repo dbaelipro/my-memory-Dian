@@ -12,9 +12,9 @@ maj: 2026-12-11
 
 **Situation** : choix de la destination de l'été 2027 en cours, entre trois options.
 
-**Projets**
+**Epics**
 
-| Projet | Phase | Prochaine action | Maj |
+| Epic | Phase | Prochaine action | Maj |
 |---|---|---|---|
 | [[01-Ete2027]] | running | Noter les trois destinations sur le critère du budget | 2026-12-11 |
 

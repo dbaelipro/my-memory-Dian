@@ -1,5 +1,5 @@
 ---
-type: projet
+type: epic
 domaine: "[[domains/MyCareer/Readme|MyCareer]]"
 phase: running
 maj: 2026-12-11
@@ -24,7 +24,7 @@ Trois objectifs choisis ; critères à écrire.
 Écrire les critères mesurables des trois objectifs.
 
 ## Journal
-- 2026-12-04 — Projet lancé.
+- 2026-12-04 — Epic lancé.
 - 2026-12-11 — Trois objectifs choisis.
 
 ## Documents
