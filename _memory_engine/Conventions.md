@@ -15,7 +15,7 @@ maj: 2026-11-16
 - **La continuité est dans les fiches, pas dans les conversations.** Une conversation peut être abandonnée sans rien perdre.
 - **Pas d'inbox pour ce qui passe par Claude.** Une conversation range directement à sa place dans le domaine.
 - **Claude tient la mémoire.** Claude écrit `domains/` et le cadre en suivant le rituel ; il récupère toujours `main` avant d'écrire et de pousser.
-- **`linkedin/` est une source brute, à côté de `domains/`.** Seule la collecte LinkedIn y écrit : l'agent `linkedin-collect`, lancé depuis la conversation HOME, y dépose les posts enregistrés, classés par domaine. Hors de cette collecte, Claude ne le lit pas à l'ouverture et n'y écrit jamais. Les notes ne rejoignent pas encore les `docs/` des domaines. La collecte ne remonte pas avant mai 2026. Voir [[Extensions]].
+- **`linkedin/` est une source brute, à côté de `domains/`.** Seule la collecte LinkedIn y écrit : l'agent `linkedin-collect`, lancé depuis la conversation HOME, y dépose les posts enregistrés, classés par domaine. Hors de cette collecte, Claude ne le lit pas à l'ouverture et n'y écrit jamais. Les notes ne rejoignent pas encore les `docs/` des domaines. La collecte ne remonte pas avant la première collecte : elle part des posts enregistrés les plus récents. Voir [[Extensions]].
 
 ## Correspondances
 | Claude | Dépôt |

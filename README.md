@@ -48,7 +48,7 @@ Chacune s'ajoute quand le besoin se présente, dans n'importe quel ordre.
 | Option | Ce qu'elle apporte | Mise en place |
 |---|---|---|
 | **Google Drive pour les documents lourds** | PDF, documents confidentiels, fichiers partagés, sans les mettre dans Git | Voir ci-dessous |
-| **Collecte LinkedIn** | Vos posts enregistrés, classés par domaine dans `linkedin/` | Claude dans Chrome sur votre ordinateur, allumé pendant la collecte. Lancez l'agent `linkedin-collect` depuis la conversation HOME, puis adaptez ses règles de classement à vos domaines |
+| **Collecte LinkedIn** | Vos posts enregistrés, classés par domaine dans `linkedin/` | Voir ci-dessous |
 | **Skill de relecture** | Relire un talk ou un long contenu avec une grille, et préparer des retours pour l'auteur | Ajoutez le ZIP de `content-review` à votre compte |
 | **Lecture dans Obsidian** | Graphe, rétroliens, recherche | Ouvrez le dépôt cloné comme coffre Obsidian, avec le plugin Git |
 
@@ -61,6 +61,27 @@ Le dépôt ne garde que du Markdown. Ce qui est lourd, confidentiel ou partagé 
 3. **Liez, ne copiez pas** : un fichier Drive utilisé par un projet est lié depuis la section **Documents** de sa fiche, et le lien du dossier Drive du domaine va dans le **Bon à savoir** de son Readme.
 
 Claude ne lit pas le Drive à l'ouverture d'une conversation : il l'ouvre par le connecteur seulement quand un projet en a besoin. Rien du Drive n'est copié dans le dépôt.
+
+### Collecte LinkedIn
+
+Les posts que vous enregistrez sur LinkedIn arrivent dans `linkedin/<Domaine>/`, une note Markdown par post, classée par domaine. C'est une source brute : elle n'écrit jamais dans `domains/`.
+
+**Prérequis**
+- Un ordinateur allumé avec Chrome, l'extension **Claude dans Chrome** installée et connectée à votre compte Claude, et votre session LinkedIn ouverte dans ce Chrome.
+- La conversation HOME doit voir les outils de Claude dans Chrome : vérifiez-le en lui demandant d'ouvrir un onglet.
+
+**Installation**
+1. Adaptez les règles de classement de l'agent à vos domaines (section « Classement » de `_memory_engine/agents/linkedin-collect.md`, recopiée à l'identique dans `.claude/agents/`). Le prompt d'installation le fait pour vous si vous activez l'option.
+2. Dans HOME, demandez : « Lance la collecte LinkedIn ».
+
+**Fonctionnement**
+- L'agent `linkedin-collect` tourne sur Haiku, un modèle léger : la tâche est mécanique. Il lit la page de vos posts enregistrés, **en lecture seule**, puis importe par lots de 10 avec un commit par lot.
+- `_memory_engine/bin/linkedin.py` écrit les notes. Il refuse les doublons, et tout lot dont un texte recopié n'a pas la longueur relevée dans le navigateur.
+- Un post sans texte va dans `linkedin/ignores.md` et ne revient jamais. Un échec réseau (statut autre que 200) arrête la collecte sans rien écrire : relancez-la plus tard.
+- La **première collecte** ne prend que la première page de vos enregistrés. Les suivantes s'arrêtent dès qu'elles retrouvent dix posts déjà importés.
+- Entretien : `linkedin.py drop <id>` retire un post, `linkedin.py tidy` réaligne les notes déplacées d'un domaine à l'autre, `linkedin.py last` donne l'âge de la dernière collecte (revue hebdomadaire dans HOME).
+
+**Limites** : LinkedIn ne donne pas la date d'enregistrement, donc une note porte la date de publication du post. Rien ne tourne ordinateur éteint. Restez dans un usage personnel, conforme aux conditions de LinkedIn.
 
 ## Pour aller plus loin
 
