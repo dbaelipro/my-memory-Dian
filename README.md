@@ -27,6 +27,15 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 
 Jugez le système à la fin de votre premier projet, pas avant.
 
+### Vérifier votre installation
+
+- [ ] **Votre dépôt GitHub existe**, en privé, et l'application GitHub de Claude y est installée : Claude peut le lire et y pousser.
+- [ ] **Vous savez lire votre mémoire sans Claude** : sur GitHub (web ou mobile), ou dans Obsidian en ouvrant le dépôt cloné comme coffre, avec le plugin Git pour le tenir à jour.
+- [ ] **Un projet Claude par domaine**, au nom exact du dossier `domains/<Domaine>/` (sans espace ni accent).
+- [ ] **Une conversation par projet**, au nom exact de sa fiche (`01-MonProjet`), ouverte par `/memory-engine 01-MonProjet` : Claude ne voit pas le nom de la conversation, c'est cet argument qui fait le lien. Renommer l'un impose de renommer l'autre.
+- [ ] **Une conversation HOME**, hors domaine, pour le tableau de bord, avec son lien dans « Accès ».
+- [ ] **Le skill est installé** : `/memory-engine` est proposé quand vous tapez `/` dans une conversation.
+
 ### Prompt d'installation
 
 ```text
@@ -38,7 +47,7 @@ Pose-moi une seule question à la fois, en annonçant où on en est (point n/N),
 4. Demande-moi quelles options j'active : Google Drive, collecte LinkedIn, skill de relecture. Pour la collecte LinkedIn, réécris les règles de classement de l'agent pour mes domaines, dans _memory_engine/agents/ et à l'identique dans .claude/agents/.
 5. Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
 6. Fabrique un ZIP par skill (memory-engine, et content-review si je l'active), chaque dossier de skill à la racine de son ZIP, et donne-les-moi à télécharger.
-Termine par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, créer un projet Claude par domaine et ouvrir ma première conversation de projet. Ensuite, cette conversation HOME reste celle du tableau de bord.
+Termine en passant avec moi la liste « Vérifier votre installation » du README, point par point, puis par ce qui me reste à faire : ajouter les ZIP à mon compte Claude, créer un projet Claude par domaine et ouvrir ma première conversation de projet. Ensuite, cette conversation HOME reste celle du tableau de bord.
 ```
 
 ## Options
