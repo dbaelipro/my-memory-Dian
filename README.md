@@ -8,7 +8,7 @@ Une mémoire personnelle tenue par Claude, rangée par domaine, pour finir ses p
 >
 > Tout le système tient sur ces deux correspondances.
 
-Au début de chaque conversation, Claude charge la fiche au début, la met à jour à chaque étape et fait un commit. Le détail est dans le [Guide](_memory_engine/Guide.md).
+Au début de chaque conversation, Claude charge sa fiche, puis il la met à jour à chaque étape et fait un commit. Le détail est dans le [Guide](_memory_engine/Guide.md).
 
 ## Ce qu'il faut côté Claude
 
