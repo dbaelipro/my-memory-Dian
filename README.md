@@ -180,7 +180,7 @@ Pour faire évoluer le moteur : tester dans `_memory_engine/model/`, mettre à j
 
 ## Licence
 
-À définir.
+Apache 2.0, voir [LICENSE](LICENSE).
 
 ---
 
