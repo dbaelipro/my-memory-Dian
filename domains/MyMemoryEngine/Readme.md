@@ -34,6 +34,7 @@ maj: 2026-12-11
 
 | Idée | Difficulté | Incrément PDCA |
 |---|---|---|
+| Renommer « projet » en « epic » (`domains/X/epics/Y.md`) : « projet » désigne à la fois le projet Claude (le domaine) et la fiche | Moyenne | Choisir le vocabulaire → migrer moteur, skill, `sessions.py` et un domaine → `sessions.py` passe, skill réinstallé, une conversation reprise sans accroc → migrer tous les domaines, ou garder « projet » |
 | Rangement automatique (liens cassés, doublons, projets oubliés) | Moyenne | Lister les contrôles → script dans `_memory_engine/bin/` → zéro faux positif sur un domaine → l'ajouter à l'enregistrement |
 
 ## 3. Bon à savoir
