@@ -27,7 +27,9 @@ Faire écrire les tests du module de facturation par l'agent.
 ## Journal
 - 2026-11-27 — Epic lancé.
 - 2026-12-03 — Refactoring essayé.
-- 2026-12-11 — Migration de dépendance essayée.
+- 2026-12-11 — Migration de dépendance essayée ; source sur le critère d'arrêt consolidée (résumé, gras, surlignage), note de concept [[Tests d'abord, puis l'agent]].
 
 ## Documents
 - [[Agents de code - notes d'évaluation]]
+- [[Tests d'abord, puis l'agent]] (note de concept)
+- [[2026-11-20-donner-un-critere-d-arret-a-un-agent]] (source consolidée par cet epic)

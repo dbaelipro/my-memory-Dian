@@ -37,5 +37,6 @@ maj: 2026-12-11
 
 ## 3. Bon à savoir
 - Un sujet à la fois ; chaque apprentissage se termine par une note dans `docs/` qui dit quand utiliser la technologie, et quand ne pas l'utiliser.
-- Documents clés : [[Agents de code - notes d'évaluation]].
+- Documents clés : [[Agents de code - notes d'évaluation]], [[Tests d'abord, puis l'agent]] (note de concept).
+- Sources externes rangées dans `docs/biblio/`, consolidées seulement quand un epic s'en sert (méthode Building a Second Brain, skill `second-brain`).
 - Sources : [[domains/TechEngineering/docs/References|Références TechEngineering]].

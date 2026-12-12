@@ -1,5 +1,6 @@
 ---
 type: domaine
+carnet: https://claude.ai/code/session_<id>
 langue: fr
 maj: 2026-11-15
 ---

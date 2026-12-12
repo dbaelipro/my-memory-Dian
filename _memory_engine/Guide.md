@@ -13,6 +13,7 @@ Les conversations avec une IA produisent beaucoup de contexte, et presque tout s
 - Chaque **domaine** (une passion, une compétence, un sujet au long cours) a sa fiche : où on en est, ce qu'on a appris, ce qui manque, les idées.
 - Chaque **epic** a sa fiche : objectif, critères de succès, état, une seule prochaine action, un journal.
 - Chaque **conversation Claude** est reliée à un epic. Elle charge le minimum de contexte à l'ouverture, écrit sa synthèse à chaque grande étape, et peut être abandonnée sans rien perdre.
+- Les **sources externes** (articles, talks, posts) se rangent dans `docs/biblio/` du domaine où elles servent, selon Building a Second Brain : rien n'est résumé d'avance, un epic qui se sert d'une note y ajoute une couche (gras, surlignage, résumé), et une idée qui revient dans plusieurs sources devient une note de concept.
 - Un epic ne se ferme jamais sans **closing** : mesure du succès, apprentissages, manques, mise à jour de la fiche du domaine. C'est là que la mémoire se consolide.
 
 ## 2. Comment ça marche
@@ -58,7 +59,8 @@ Un domaine peut lire les autres, en lecture seule. Pour leur écrire, il ajoute 
 ### Ce que vous voyez
 
 - `HOME.md` : vos priorités, vos accès et les messages reçus, tenus par la conversation HOME. `README.md` décrit la mémoire.
-- `SESSIONS.md` : les epics en cours, avec un lien pour rouvrir la session Claude de chacun.
+- `SESSIONS.md` : les epics en cours, triés par `poids` (0 = le plus important), avec un lien pour rouvrir la session Claude de chacun, et les conversations Carnet des domaines.
+- `REVUE.md` : la revue hebdomadaire du samedi, si vous l'avez planifiée.
 - `domains/X/Readme.md` : la fiche d'un domaine, en trois parties (état de l'art, manques et idées, bon à savoir).
 
 ## 3. Structure du dépôt
@@ -66,25 +68,29 @@ Un domaine peut lire les autres, en lecture seule. Pour leur écrire, il ajoute 
 ```
 README.md                  description de la mémoire : ce qu'elle est, installation, premiers pas, options
 HOME.md                    tableau de bord de la conversation HOME : priorités, accès, limites, messages
-SESSIONS.md                epics en cours et lien de leur session Claude (généré)
+SESSIONS.md                epics en cours, triés par poids, et lien de leur session Claude (généré)
+REVUE.md                   revue hebdomadaire, réécrite chaque samedi par la tâche planifiée (option)
 CLAUDE.md                  contrat court, lu par Claude à chaque session
 _memory_engine/            le moteur : rien de votre contenu
   Conventions.md           les règles, source unique ; elles priment sur le skill
   Guide.md                 ce guide
   CHANGELOG.md             historique des versions du moteur
   skills/memory-engine/    source du skill principal, à installer sur votre compte Claude
+  skills/second-brain/     skill des sources : capture, rangement dans docs/biblio/, consolidation, recherche
   skills/content-review/   skill consommateur d'exemple : relecture de contenus avec une grille
   agents/                  agents (linkedin-collect), copiés dans .claude/agents/ pour Claude Code
   bin/sessions.py          génère SESSIONS.md et vérifie la mémoire
+  standards/               standards du moteur (standard-standard.md : écrire un standard)
   bin/linkedin*.{py,js}    scripts de la collecte LinkedIn
   model/example/           domaine d'exemple : modèle et espace de test
 domains/
   MyMemoryEngine/          le système lui-même : ses epics, ses retours d'usage, ses idées
   <Domaine>/
     Readme.md              fiche du domaine (seul fichier lu au démarrage)
-    epics/              une fiche par epic, rien d'autre
-    docs/                  tout le reste : notes, documents produits, imports bruts, et References.md (sources externes)
-linkedin/                  source brute : posts LinkedIn enregistrés, classés par domaine
+    epics/                 une fiche par epic, rien d'autre
+    docs/                  tout le reste : notes, notes de concept, documents produits, et References.md
+      biblio/              sources externes du domaine, une note par source
+linkedin/                  point de stockage des posts LinkedIn collectés, et registre.md ; rangés ensuite dans docs/biblio/
 ```
 
 Tout est en Markdown standard, avec les métadonnées dans le frontmatter YAML et des liens `[[Nom de la note]]`. Obsidian, GitHub web ou un futur site statique lisent le dépôt sans migration.
@@ -147,13 +153,14 @@ Trois rôles, pour étendre sans toucher au noyau :
 | Rôle | Ce qu'il fait | Où il écrit |
 |---|---|---|
 | Noyau | Claude, avec le skill : tient la mémoire | `domains/` et les fichiers racine, seul |
-| Source | Alimente la mémoire (posts enregistrés, articles, marque-pages) | Son propre dossier, à côté de `domains/`, jamais dedans |
+| Source | Alimente la mémoire (posts enregistrés, articles, marque-pages) | Son propre dossier, point de stockage à côté de `domains/` ; le rangement, lancé depuis HOME, le verse ensuite dans `docs/biblio/` |
 | Skill consommateur | Utilise la mémoire pour une tâche (revue, rédaction) | Rien, ou via le rituel de grande étape |
 
 Une source qui disparaît laisse la mémoire intacte. Une source peut tourner sur un agent à modèle léger, avec son prompt versionné dans le dépôt.
 
-Deux extensions sont livrées en exemple :
-- **La collecte LinkedIn** (source) : l'agent `linkedin-collect`, lancé depuis la conversation HOME, lit vos posts enregistrés par Claude dans Chrome (ordinateur allumé), les classe par domaine et les dépose dans `linkedin/`, une note par post. Ce qui est jeté est tracé dans `linkedin/ignores.md` pour ne jamais revenir.
+Trois extensions sont livrées en exemple :
+- **La collecte LinkedIn** (source) : l'agent `linkedin-collect`, lancé depuis la conversation HOME, lit vos posts enregistrés par Claude dans Chrome (ordinateur allumé), les classe par domaine et les dépose dans `linkedin/`, une note par post, et inscrit chaque post vu au registre `linkedin/registre.md` pour ne jamais le réimporter. Le rangement (`linkedin.py move <Domaine>`) les déplace ensuite dans `docs/biblio/`, où ils deviennent des sources comme les autres.
+- **Les sources** (skill `second-brain`) : capture et rangement d'un article, d'un talk, d'un Google Doc ou d'un PDF, consolidation progressive, recherche dans un domaine.
 - **La relecture de contenus** (skill consommateur) : `content-review` relit un talk ou un long contenu avec une grille par type et prépare des retours pour l'auteur.
 
 Pour faire évoluer le moteur : tester dans `_memory_engine/model/`, mettre à jour les Conventions, noter la version dans le CHANGELOG, puis réinstaller le skill.

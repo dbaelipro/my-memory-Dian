@@ -1,7 +1,7 @@
 ---
 type: systeme
-version: 1.0.1
-maj: 2026-11-16
+version: 1.1.0
+maj: 2026-12-12
 ---
 # Conventions
 
@@ -12,11 +12,12 @@ maj: 2026-11-16
 - **Chaque conversation est un incrément livré.** On peut s'arrêter après n'importe quelle session et l'état est propre.
 - **Finir avant d'ouvrir.** Un seul epic actif (`launching`, `running` ou `closing`) par domaine : le dernier lancé. Exception réservée aux domaines à accompagnements parallèles : le frontmatter de leur Readme déclare un plafond, `max_epics_actifs: 2`. Les autres sont en collecte, en suivi ou abandonnés.
 - **l'utilisateur valide chaque passage de phase.** Claude propose, l'utilisateur décide ; aucune phase ne change sans sa validation.
+- **Faire sans attendre ce qui est évident et réversible.** Quand Claude est suffisamment sûr, il agit puis résume ce qu'il a fait : création d'un domaine ou d'une fiche en `collecting`, documents de `docs/`, retours d'usage, messages, petites maintenances. Tout est dans Git, donc réversible. N'attendent la validation de l'utilisateur que les passages de phase, les choix qui changent son objectif et ce qui ne se défait pas (suppression, envoi hors du dépôt).
 - **La continuité est dans les fiches, pas dans les conversations.** Une conversation peut être abandonnée sans rien perdre.
 - **Ce qui n'entre jamais dans la mémoire** : secrets (mots de passe, clés, jetons), données internes d'un employeur ou d'un client, données personnelles de tiers. Le dépôt est privé, mais il est copié sur chaque appareil et dans chaque session Claude. Le confidentiel nécessaire va dans le Drive, lié et jamais copié.
 - **Pas d'inbox pour ce qui passe par Claude.** Une conversation range directement à sa place dans le domaine.
 - **Claude tient la mémoire.** Claude écrit `domains/` et le cadre en suivant le rituel ; il récupère toujours `main` avant d'écrire et de pousser.
-- **`linkedin/` est une source brute, à côté de `domains/`.** Seule la collecte LinkedIn y écrit : l'agent `linkedin-collect`, lancé depuis la conversation HOME, y dépose les posts enregistrés, classés par domaine. Hors de cette collecte, Claude ne le lit pas à l'ouverture et n'y écrit jamais. Les notes ne rejoignent pas encore les `docs/` des domaines. La collecte ne remonte pas avant la première collecte : elle part des posts enregistrés les plus récents. Voir le Guide, section « Étendre le système ».
+- **`linkedin/` est un point de stockage, à côté de `domains/`.** La collecte LinkedIn (agent `linkedin-collect`, lancé depuis la conversation HOME) y dépose les posts enregistrés, classés par domaine, et inscrit chacun au registre `linkedin/registre.md` : un post inscrit n'est jamais réimporté, même déplacé ou supprimé. Le HOME range ensuite un domaine, à la demande de l'utilisateur, dans `domains/<Domaine>/docs/biblio/` avec `_memory_engine/bin/linkedin.py move <Domaine>` (`pending` dit ce qui reste). Hors de la collecte et du rangement, Claude ne le lit pas à l'ouverture et n'y écrit pas ; on ne fait aucun lien vers `linkedin/`. La collecte ne remonte pas avant la première collecte : elle part des posts enregistrés les plus récents. Méthode : [[Méthode de rangement des sources]] ; voir aussi le Guide, section « Étendre le système ».
 
 ## Correspondances
 | Claude | Dépôt |
@@ -36,12 +37,14 @@ Une conversation ne traite qu'un seul epic. Si un epic se poursuit dans une nouv
 README.md                    racine : description de la mémoire, ce qu'elle est et comment elle marche
 HOME.md                      racine : tableau de bord de la conversation HOME (priorités, accès, limites, messages)
 SESSIONS.md                  racine : epics en cours et lien vers leur session Claude, généré par script
+REVUE.md                     racine : revue hebdomadaire, réécrite chaque samedi par la tâche planifiée
 CLAUDE.md                    contrat court, lu à chaque session
 _memory_engine/              le moteur : tout l'opérationnel, rien du contenu des domaines
   Conventions.md             règles, source unique
   CHANGELOG.md               historique des versions du moteur
   skills/memory-engine/      source du skill (SKILL.md, prompts/ des sous-commandes), à déployer sur le compte
   skills/content-review/  skill métier de relecture (SKILL.md, grilles dans checklists/), en inner-sourcing
+  skills/second-brain/    skill métier des sources de connaissance (Building a Second Brain), en inner-sourcing
   agents/                    source des agents (linkedin-collect), à déployer dans .claude/agents/
   bin/                       scripts des opérations régulières (sessions.py génère SESSIONS.md)
   model/example/             domaine de référence et espace de test
@@ -52,7 +55,7 @@ domains/
     epics/
     docs/
   MyMemoryEngine/            le système lui-même, premier domaine
-linkedin/                    posts LinkedIn par domaine, écrits par l'agent linkedin-collect
+linkedin/                    point de stockage des posts LinkedIn par domaine (agent linkedin-collect) et registre.md, rangés ensuite dans docs/biblio/
 .claude/agents/              agents déployés (copie de _memory_engine/agents/, emplacement imposé par Claude Code)
 ```
 
@@ -63,10 +66,11 @@ domains/<Domaine>/
   epics/                  un fichier par epic, rien d'autre
     <Conversation>.md
   docs/                      tous les autres documents, bruts ou générés, dont References.md (sources externes du domaine)
+    biblio/                  sources externes rangées (posts LinkedIn), consolidées progressivement
 ```
 Tout sauf la fiche est créé au premier besoin. Un domaine réduit à sa fiche est un état valide.
 
-La fiche domaine sert à l'utilisateur et à Claude pour lancer un epic et mesurer l'atteinte des objectifs. Frontmatter : `type: domaine`, `langue` (langue des documents écrits par Claude dans `docs/` : `fr` par défaut, `en`…), `maj`. En tête, une section **Cadrage** facultative : les instructions de comportement pour Claude dans tout epic du domaine, en copie des instructions du projet Claude (les deux textes changent ensemble) ; elle est lue et appliquée avant le reste. Puis trois parties :
+La fiche domaine sert à l'utilisateur et à Claude pour lancer un epic et mesurer l'atteinte des objectifs. Frontmatter : `type: domaine`, `carnet` (facultatif : lien de la **conversation Carnet** du domaine, conversation Claude hors epic où l'utilisateur pose ses questions et prend ses notes sans fiche ; listée dans [[SESSIONS]]), `langue` (langue des documents écrits par Claude dans `docs/` : `fr` par défaut, `en`…), `maj`. En tête, une section **Cadrage** facultative : les instructions de comportement pour Claude dans tout epic du domaine, en copie des instructions du projet Claude (les deux textes changent ensemble) ; elle est lue et appliquée avant le reste. Puis trois parties :
 1. **État de l'art** : raison d'être, situation, apprentissages par epic avec leurs remarques annexes (une revue facultative peut produire un document dans `docs/`), tableau des epics (phase, prochaine action), et une ligne **Next** pour l'epic suivant. C'est ce que le lancement présente.
 2. **Manques et idées** : manques du domaine avec leur sévérité (haute, moyenne, basse), laissés ouverts ; idées en une ligne chacune, avec leur difficulté (faible, moyenne, forte) et un incrément au format PDCA (Plan → Do → Check → Act).
 3. **Bon à savoir** : le minimum à ne pas ignorer (règles, limites, cadre, documents clés, lien vers `docs/References.md`) ; pas fait pour être lu.
@@ -77,7 +81,7 @@ En fin de Readme, une section **Messages** reçoit les messages des autres domai
 - **Lecture** : tout domaine peut lire les autres, en lecture seule ; Claude le dit en une ligne quand il le fait.
 - **Message** : HOME, un domaine ou un epic peut écrire à un autre domaine, et un domaine à HOME, par une ligne dans la section **Messages** en fin du Readme du destinataire (`HOME.md` pour HOME) : `- AAAA-MM-JJ — de X/Y : message`. Pas d'inbox ailleurs ; rien d'autre n'est modifié chez le destinataire.
 - **Lecture obligatoire** : à chaque reprise de conversation dans un epic du domaine (et dans HOME pour `HOME.md`), Claude lit la section Messages et présente chaque message ; l'utilisateur décide de ce qu'il devient (idée, manque, Bon à savoir, document, action de l'epic, ou rien) ; le message traité est retiré de la section.
-- **Rôles** : HOME s'occupe de l'équilibre et du focus global ; chaque domaine s'occupe de lui-même.
+- **Rôles** : HOME s'occupe de l'équilibre et du focus global ; chaque domaine s'occupe de lui-même. Une question sur l'ensemble du brain (priorités, activité, dispersion, équilibre entre domaines) relève de HOME et de la revue hebdomadaire : dans une conversation de domaine, Claude la renvoie à HOME en une ligne, avec le lien vers `REVUE.md`, et n'y répond sur place que si l'utilisateur insiste.
 
 Cette forme est un prérequis du closing : à la fin d'un closing, le Readme du domaine la respecte. Le modèle [[_memory_engine/model/example/Readme|Exemple]] sert de référence.
 
@@ -92,7 +96,8 @@ Cette forme est un prérequis du closing : à la fin d'un closing, le Readme du 
 - `docs/` accepte les documents tels quels, bruts (notes importées, articles, images) ou générés par Claude ; sous-dossiers permis.
 - **Écrire dans `docs/` sans validation de phase** : `docs/` est la mémoire du domaine. La validation de phase couvre la fiche epic et le Readme, pas `docs/`. Dès que la fiche existe (`collecting` ou après), Claude crée ou enrichit un document de `docs/` quand l'utilisateur le demande ou que le travail le produit, le commite et le signale en une ligne.
 - **Standards** : un standard est la meilleure façon connue de faire une tâche, au sens Lean. Il s'écrit en suivant [[standard-standard]] (`_memory_engine/standards/`), qui sert aussi de modèle : une page, le geste, un « bon » visible, un propriétaire, révisé par PDCA, sans les cas. Fichier `standard-<tâche>.md` dans `docs/` du domaine ; frontmatter `type: standard`, `proprietaire`, `revision` (pas `version`, réservée au système), `maj`.
-- **Import de contexte brut** : l'utilisateur peut déposer des fichiers dans `docs/` (plus tard, l'import LinkedIn aussi). Ce n'est pas une inbox : Claude les prend comme des documents du domaine, sans les trier ni les signaler.
+- **Import de contexte brut** : l'utilisateur peut déposer des fichiers dans `docs/`. Ce n'est pas une inbox : Claude les prend comme des documents du domaine, sans les trier ni les signaler.
+- **Bibliographie (`docs/biblio/`)** : les sources externes du domaine, rangées depuis un point de stockage (aujourd'hui `linkedin/`), texte source et URL intacts, un post dans un seul domaine. Méthode Building a Second Brain ([[Méthode de rangement des sources]]) : rien n'est résumé au rangement ; un epic qui se sert d'une note y ajoute une couche de consolidation progressive (gras, `<mark>`, résumé en tête séparé du texte source), et une note de concept dans `docs/` quand plusieurs sources se rejoignent. `References.md` renvoie à `docs/biblio/` sans lister ses notes.
 - Un document généré dans un epic est lié depuis la section **Documents** de la fiche epic.
 - Frontmatter recommandé pour les documents écrits par Claude : `type: doc`, `domaine`, `maj`, et `verifie: AAAA-MM-JJ` pour les faits qui vieillissent (matériel, prix, règles, versions). Les documents bruts restent tels quels.
 - Jamais de doublon : on enrichit un document existant plutôt que d'en créer un second sur le même sujet.
@@ -146,9 +151,9 @@ Pour qu'un site statique ou une application de lecture puisse s'ajouter plus tar
 - **Documents lourds dans Google Drive** : le dépôt ne garde que du markdown (et de petites images si besoin). Ce qui est lourd ou n'a pas sa place dans GitHub (PDF, documents « ne pas diffuser », raccourcis vers des fichiers partagés) vit dans le Drive partagé de la mémoire, au même chemin que dans le dépôt (`domains/<Domaine>/docs/`), et n'est jamais copié dans le dépôt. Chaque fichier Drive utilisé par un epic est lié depuis la section **Documents** de sa fiche ; le lien vers le dossier Drive du domaine va dans le **Bon à savoir** du Readme. Le Drive n'est pas lu au démarrage : Claude l'ouvre, par le connecteur Google Drive, seulement quand un epic en a besoin.
 
 ## Rangement
-- Pas de tâche planifiée en v5.0. [[SESSIONS]] est régénéré par chaque session, à chaque changement de phase et à chaque grande étape, avec `_memory_engine/bin/sessions.py` (jamais à la main).
+- Une seule tâche planifiée : la **revue hebdomadaire**, le samedi matin (ci-dessous). Pour le reste, [[SESSIONS]] est régénéré par chaque session, à chaque changement de phase et à chaque grande étape, avec `_memory_engine/bin/sessions.py` (jamais à la main).
 - **Revue de cohérence des domaines** (à la demande, sous-commande `/memory-engine revue-domaines`) : déroulé dans le prompt `_memory_engine/skills/memory-engine/prompts/revue-domaines.md` ; décisions notées dans `domains/MyMemoryEngine/docs/Cohérence des domaines.md`, créé à la première revue ; une fusion, un renommage ou une création de domaine devient une idée de MyMemoryEngine, jamais un epic.
-- **Revue hebdomadaire** (samedi matin, conversation HOME, à la demande) : `_memory_engine/bin/sessions.py`, puis signal de collecte LinkedIn en retard au-delà de sept jours (`_memory_engine/bin/linkedin.py last`).
+- **Revue hebdomadaire** (tâche planifiée du samedi matin, ou à la demande depuis HOME) : déroulé dans le prompt `_memory_engine/skills/memory-engine/prompts/revue-hebdomadaire.md`. Elle constate sans décider : messages encore en attente par domaine, résumés ; epics actifs dans l'ordre du poids ; avancées de la semaine d'après les commits ; activité comparée aux priorités ; dispersion ; signaux (`sessions.py`, collecte LinkedIn, notes LinkedIn à ranger, retours d'usage). Elle écrit `REVUE.md` à la racine, réécrit chaque semaine.
 - La mise au carré d'un domaine se fait à la demande, dans une conversation de ce domaine.
 - Le rangement automatique (liens cassés, doublons, epics sans mise à jour, documents à revérifier) est une piste de [[domains/MyMemoryEngine/Readme|MyMemoryEngine]].
 

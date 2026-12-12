@@ -6,8 +6,11 @@ Usage, depuis n'importe où :
   python3 _memory_engine/bin/linkedin.py write lot.json        écrit une note par post du lot, sans doublon
   python3 _memory_engine/bin/linkedin.py write lot.json --dry-run   montre ce qui serait écrit
   python3 _memory_engine/bin/linkedin.py drop <id> [raison]    supprime la note d'un post et l'ignore à l'avenir
-  python3 _memory_engine/bin/linkedin.py tidy                  aligne le champ `domaine` de chaque note sur son dossier
+  python3 _memory_engine/bin/linkedin.py tidy                  aligne `domaine` sur le dossier et harmonise l'ancien frontmatter (linkedin/ et docs/biblio/)
   python3 _memory_engine/bin/linkedin.py last                  date de la dernière collecte et jours écoulés (revue hebdomadaire)
+  python3 _memory_engine/bin/linkedin.py move <Domaine>        range les notes de linkedin/<Domaine>/ dans domains/<Domaine>/docs/biblio/ (git mv)
+  python3 _memory_engine/bin/linkedin.py pending               notes encore à ranger, par domaine
+  python3 _memory_engine/bin/linkedin.py register              complète le registre depuis les notes présentes (migration, sans effet si à jour)
 
 Le lot est une liste JSON produite par _memory_engine/bin/linkedin-browser.js, complétée par Claude :
   id       identifiant d'activité LinkedIn (chaîne de chiffres)
@@ -23,17 +26,22 @@ Les espaces du texte recopié sont normalisés comme dans le navigateur avant la
 comparaison des longueurs : un espace double ou insécable perdu à la recopie ne bloque
 plus rien. Un texte raccourci ou allongé fait toujours refuser le lot entier.
 
+Le registre linkedin/registre.md garde une ligne par post déjà vu, importé ou ignoré :
+c'est lui qui empêche un réimport, que la note soit encore dans linkedin/, déplacée dans
+un domaine (docs/biblio/) ou supprimée. Une ligne de registre ne s'efface jamais.
+
 Un post sans texte, ou une page d'inscription à LinkedIn enregistrée par erreur, n'est
-pas écrit : il rejoint linkedin/ignores.md et n'est plus jamais relevé. Seul un post de
+pas écrit : il est inscrit au registre comme ignoré et n'est plus jamais relevé. Seul un post de
 statut 200 peut être ignoré : un post sans texte dont le statut n'est pas 200 (429, mur
 de connexion, statut absent) est un échec réseau transitoire, et fait refuser le lot
 entier, à relancer plus tard.
 
 Une note va dans linkedin/<domaine>/AAAA-MM-JJ-<slug>.md. Un post dont l'identifiant
-figure déjà dans une note de linkedin/ ou dans ignores.md n'est jamais réécrit.
+figure au registre ou dans une note de linkedin/ n'est jamais réécrit.
 """
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 from datetime import datetime
@@ -43,12 +51,14 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 LINKEDIN = ROOT / "linkedin"
 DOMAINS = ROOT / "domains"
-IGNORES = LINKEDIN / "ignores.md"
-NOT_NOTES = {"README.md", "linkedin-links.md", "ignores.md"}
+REGISTRE = LINKEDIN / "registre.md"
+LEGACY_IGNORES = LINKEDIN / "ignores.md"   # avant la 5.2, fusionné dans le registre par `register`
+NOT_NOTES = {"README.md", "linkedin-links.md", "ignores.md", "registre.md"}
 FALLBACK = "Autres"
 ACTIVITY = re.compile(r"urn:li:[A-Za-z]+:(\d+)")
 ID_LINE = re.compile(r"^id:\s*\"?(\d+)\"?\s*$", re.M)
-IGNORED_LINE = re.compile(r"^- (\d+)\b", re.M)
+REGISTRE_LINE = re.compile(r"^- (\d+) — (\d{4}-\d{2}-\d{2}) — (importé|ignoré)\b", re.M)
+LEGACY_LINE = re.compile(r"^- (\d+) — (\d{4}-\d{2}-\d{2}) — (.*)$", re.M)
 DOMAIN_LINE = re.compile(r"^domaine:.*$", re.M)
 COMMENTS = re.compile(r"\s*\|\s*\d+\s+(commentaires?|comments?)(\s+(sur|on)\s+LinkedIn)?\s*$", re.I)
 COUNT_PART = re.compile(r"^\d+\s+(commentaires?|comments?)$", re.I)
@@ -84,29 +94,50 @@ def ids_of(note):
     return set(ACTIVITY.findall(head)) | set(ID_LINE.findall(head))
 
 
-def ignored_ids():
-    return set(IGNORED_LINE.findall(IGNORES.read_text(encoding="utf-8"))) if IGNORES.exists() else set()
+def registre():
+    """Lignes du registre : liste de (id, date, état)."""
+    if not REGISTRE.exists():
+        return []
+    return REGISTRE_LINE.findall(REGISTRE.read_text(encoding="utf-8"))
+
+
+def registered_ids():
+    return {line[0] for line in registre()}
+
+
+def legacy_ignored():
+    """Lignes de l'ancien linkedin/ignores.md, tant qu'il n'est pas fusionné."""
+    if not LEGACY_IGNORES.exists():
+        return []
+    return LEGACY_LINE.findall(LEGACY_IGNORES.read_text(encoding="utf-8"))
 
 
 def known_ids():
-    """Identifiants des notes de linkedin/ (ancien et nouveau format) et des posts ignorés."""
-    ids = ignored_ids()
+    """Identifiants du registre, des notes de linkedin/ et de l'ancien ignores.md."""
+    ids = registered_ids() | {line[0] for line in legacy_ignored()}
     for note in notes():
         ids |= ids_of(note)
     return ids
 
 
-def ignore(post_id, reason):
-    if post_id in ignored_ids():
+def register(post_id, state, detail, date=TODAY):
+    """Inscrit un post au registre (état « importé » ou « ignoré »), une seule fois par état."""
+    if (post_id, state) in {(i, e) for i, _, e in registre()}:
         return
-    if not IGNORES.exists():
-        IGNORES.write_text(
-            "---\ntype: linkedin-ignores\n---\n# Posts ignorés\n\n"
-            "Posts enregistrés sur LinkedIn mais jamais importés : sans texte, page "
-            "d'inscription, ou retirés par l'utilisateur. Tenu par `_memory_engine/bin/linkedin.py`.\n\n",
+    if not REGISTRE.exists():
+        REGISTRE.write_text(
+            "---\ntype: linkedin-registre\n---\n# Registre des posts LinkedIn\n\n"
+            "Une ligne par post enregistré sur LinkedIn et déjà vu par la collecte : importé "
+            "(chemin de la note à l'import) ou ignoré (raison). Un post inscrit ici n'est "
+            "jamais réimporté, même si sa note a été déplacée ou supprimée. Tenu par "
+            "`_memory_engine/bin/linkedin.py` : ne pas modifier à la main, ne jamais effacer une ligne.\n\n",
             encoding="utf-8")
-    with IGNORES.open("a", encoding="utf-8") as f:
-        f.write(f"- {post_id} — {TODAY} — {reason}\n")
+    with REGISTRE.open("a", encoding="utf-8") as f:
+        f.write(f"- {post_id} — {date} — {state} — {detail}\n")
+
+
+def ignore(post_id, reason):
+    register(post_id, "ignoré", reason)
 
 
 def allowed_domains():
@@ -221,6 +252,7 @@ def write(lot_path, dry_run):
         if not dry_run:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(body, encoding="utf-8")
+            register(post["id"], "importé", target.relative_to(ROOT).as_posix())
         known.add(post["id"])
         written.append(target.relative_to(ROOT).as_posix())
     verb = "À écrire" if dry_run else "Écrites"
@@ -232,8 +264,12 @@ def write(lot_path, dry_run):
     return 0
 
 
+def biblio_notes():
+    return [n for n in DOMAINS.glob("*/docs/biblio/**/*.md")]
+
+
 def drop(post_id, reason):
-    removed = [n for n in notes() if post_id in ids_of(n)]
+    removed = [n for n in notes() + biblio_notes() if post_id in ids_of(n)]
     for note in removed:
         note.unlink()
         print("Supprimée : " + note.relative_to(ROOT).as_posix())
@@ -242,21 +278,39 @@ def drop(post_id, reason):
     return 0
 
 
+OLD_SOURCE = re.compile(r"^source:\s*(https?://\S+)\s*$", re.M)
+
+
+def harmonize(head):
+    """Ancien format (URL dans `source:`, sans `id`) vers le format courant : source, id, url."""
+    m = OLD_SOURCE.search(head)
+    if not m:
+        return head
+    url = m.group(1)
+    found = ACTIVITY.findall(url)
+    lines = "source: linkedin\n" + (f'id: "{found[0]}"\n' if found else "") + f"url: {url}"
+    return head[:m.start()] + lines + head[m.end():]
+
+
 def tidy():
+    """Aligne `domaine` sur le dossier et harmonise l'ancien frontmatter, dans linkedin/ et docs/biblio/."""
     changed = 0
-    for note in notes():
-        folder = note.parent.name
+    for note in notes() + biblio_notes():
+        biblio = note.parent.name == "biblio" or "biblio" in note.parts
+        folder = note.relative_to(DOMAINS).parts[0] if biblio else note.parent.name
         text = note.read_text(encoding="utf-8")
         head = frontmatter(text)
-        if not head or note.parent == LINKEDIN:
+        if not head or note.parent == LINKEDIN or "type: linkedin-post" not in head:
             continue
+        head_before, head = head, harmonize(head)
+        text = text.replace(head_before, head, 1)
         if DOMAIN_LINE.search(head):
             new_head = DOMAIN_LINE.sub(f"domaine: {folder}", head, count=1)
         else:
             new_head = re.sub(r"^(tags:.*)$", f"domaine: {folder}\n\\1", head, count=1, flags=re.M)
             if new_head == head:
                 new_head = head + f"\ndomaine: {folder}"
-        if new_head != head:
+        if new_head != head_before:
             note.write_text(text.replace(head, new_head, 1), encoding="utf-8")
             changed += 1
     print(f"Notes mises à jour : {changed}")
@@ -264,7 +318,7 @@ def tidy():
 
 
 def last():
-    dates = []
+    dates = [date for _, date, state in registre() if state == "importé"]
     for note in notes():
         m = re.search(r"^saved:\s*(\d{4}-\d{2}-\d{2})\s*$", frontmatter(note.read_text(encoding="utf-8")), re.M)
         if m:
@@ -276,6 +330,69 @@ def last():
     days = (datetime.strptime(TODAY, "%Y-%m-%d") - datetime.strptime(latest, "%Y-%m-%d")).days
     late = " : en retard, lancer l'agent linkedin-collect" if days > 7 else ""
     print(f"Dernière collecte : {latest}, il y a {days} jour(s){late}.")
+    return 0
+
+
+def backfill():
+    """Migration : inscrit au registre les notes présentes et l'ancien ignores.md, puis le retire."""
+    added = 0
+    seen = registered_ids()
+    for note in sorted(notes() + biblio_notes()):
+        head = frontmatter(note.read_text(encoding="utf-8"))
+        saved = re.search(r"^saved:\s*(\d{4}-\d{2}-\d{2})\s*$", head, re.M)
+        for post_id in sorted(ids_of(note) - seen):
+            register(post_id, "importé", note.relative_to(ROOT).as_posix(), saved.group(1) if saved else TODAY)
+            seen.add(post_id)
+            added += 1
+    for post_id, date, reason in legacy_ignored():
+        if post_id not in seen:
+            register(post_id, "ignoré", reason, date)
+            seen.add(post_id)
+            added += 1
+    if LEGACY_IGNORES.exists():
+        LEGACY_IGNORES.unlink()
+        print("Ancien linkedin/ignores.md fusionné dans le registre et retiré.")
+    print(f"Lignes ajoutées au registre : {added} · posts au registre : {len(registered_ids())}")
+    return 0
+
+
+def move(domain):
+    """Range un domaine : linkedin/<Domaine>/*.md vers domains/<Domaine>/docs/biblio/, texte intact."""
+    source, target_dir = LINKEDIN / domain, DOMAINS / domain / "docs" / "biblio"
+    if not (DOMAINS / domain).is_dir():
+        print(f"Domaine inconnu : {domain}")
+        return 1
+    todo = sorted(n for n in source.glob("*.md") if n.name not in NOT_NOTES) if source.is_dir() else []
+    if not todo:
+        print(f"Rien à ranger dans linkedin/{domain}/.")
+        return 0
+    target_dir.mkdir(parents=True, exist_ok=True)
+    in_git = subprocess.run(["git", "-C", str(ROOT), "rev-parse"], capture_output=True).returncode == 0
+    for note in todo:
+        target = target_dir / note.name
+        if target.exists():
+            ids = sorted(ids_of(note))
+            target = target.with_name(f"{note.stem}-{(ids[0] if ids else 'x')[-6:]}.md")
+        if in_git and subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", str(note)],
+                                     capture_output=True).returncode == 0:
+            subprocess.run(["git", "-C", str(ROOT), "mv", str(note), str(target)], check=True)
+        else:
+            note.rename(target)
+    if source.is_dir() and not any(source.iterdir()):
+        source.rmdir()
+    print(f"Rangées : {len(todo)} notes de linkedin/{domain}/ vers domains/{domain}/docs/biblio/")
+    return tidy()
+
+
+def pending():
+    counts = {}
+    for note in notes():
+        if note.parent != LINKEDIN:
+            counts[note.parent.name] = counts.get(note.parent.name, 0) + 1
+    if not counts:
+        print("Rien à ranger : linkedin/ ne garde que le registre.")
+    for domain, count in sorted(counts.items(), key=lambda x: -x[1]):
+        print(f"{domain} : {count} note(s) à ranger")
     return 0
 
 
@@ -291,6 +408,12 @@ def main(argv):
         return tidy()
     if len(argv) >= 2 and argv[1] == "last":
         return last()
+    if len(argv) >= 3 and argv[1] == "move":
+        return move(argv[2])
+    if len(argv) >= 2 and argv[1] == "pending":
+        return pending()
+    if len(argv) >= 2 and argv[1] == "register":
+        return backfill()
     print(__doc__)
     return 2
 

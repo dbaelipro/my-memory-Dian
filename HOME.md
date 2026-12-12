@@ -31,6 +31,6 @@
 <!-- Messages reçus par HOME, une ligne chacun : `- AAAA-MM-JJ — de X/Y : message`. Claude les présente un par un à chaque reprise de HOME, et efface chacun une fois traité. Les cinq ci-dessous sont les messages de bienvenue : leur détail est dans la section « Premiers pas » de README.md. -->
 - 2026-12-11 — de MyMemoryEngine : Bienvenue 1/5, vos domaines, un à la fois : créer le premier, épingler son projet Claude, redire la règle des noms, puis demander s'il en faut un autre (ce message reste tant que vous en ajoutez).
 - 2026-12-11 — de MyMemoryEngine : Bienvenue 2/5, Google Drive (option) : connecteur, un dossier par domaine, lien dans le Bon à savoir, un document lu pour tester.
-- 2026-12-11 — de MyMemoryEngine : Bienvenue 3/5, collecte LinkedIn (option) : Claude dans Chrome, règles de classement pour vos domaines, première collecte.
+- 2026-12-11 — de MyMemoryEngine : Bienvenue 3/5, collecte LinkedIn (option) : Claude dans Chrome, règles de classement pour vos domaines, première collecte, puis rangement d'un domaine dans `docs/biblio/`.
 - 2026-12-11 — de MyMemoryEngine : Bienvenue 4/5, un message entre domaines : HOME écrit à un domaine, vous l'ouvrez et traitez le message.
-- 2026-12-11 — de MyMemoryEngine : Bienvenue 5/5, bilan : domaines, options, premier epic, une ou deux priorités.
+- 2026-12-11 — de MyMemoryEngine : Bienvenue 5/5, bilan : domaines, options, premier epic, une ou deux priorités, et la revue hebdomadaire planifiée (option).

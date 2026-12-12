@@ -1,6 +1,6 @@
 ---
 name: memory-engine
-description: Relie une conversation Claude à sa fiche epic dans la mémoire de l'utilisateur (dépôt <votre-compte>/<votre-memoire>) et la mène à travers les phases collecting, launching, running, closing et monitoring, avec validation de l'utilisateur à chaque passage ; mise au carré d'un domaine, conversation HOME.
+description: À utiliser dès le premier message de toute conversation dans un projet Claude de domaine de l'utilisateur, même sans /memory-engine. Relie la conversation à sa fiche dans la mémoire (dépôt <votre-compte>/<votre-memoire>) et la mène à travers les phases ; conversation Carnet, HOME, mise au carré.
 ---
 
 # Mémoire : conversation ↔ epic
@@ -12,7 +12,7 @@ Correspondances (noms exacts) :
 - conversation « Y » → `domains/X/epics/Y.md` ;
 - conversation « HOME » → fichiers racine (section 9).
 
-**`linkedin/` n'est touché que par la collecte LinkedIn** (section 9) : c'est un import à côté de `domains/`, tenu par l'agent `linkedin-collect`. Hors de cette collecte, ne le lis pas à l'ouverture, n'y écris rien, ne propose pas de le mettre au carré.
+**`linkedin/` n'est touché que par la collecte et le rangement LinkedIn** (section 9) : c'est un point de stockage à côté de `domains/`, rempli par l'agent `linkedin-collect`, avec son registre `linkedin/registre.md`. Hors de ces deux tâches, ne le lis pas à l'ouverture, n'y écris rien, ne propose pas de le mettre au carré, et ne fais aucun lien vers lui. Les notes rangées vivent dans `domains/X/docs/biblio/` : ce sont des documents du domaine ([[Méthode de rangement des sources]]).
 
 ## 0. Accès au dépôt
 1. Si le dépôt n'est pas déjà dans la session, ajoute-le (`<votre-compte>/<votre-memoire>`, accès en écriture), clone-le et enregistre-le comme racine.
@@ -25,10 +25,12 @@ Correspondances (noms exacts) :
 - Termine chaque message de commit par `Claude-Session: <lien>`.
 
 ## 1. Démarrer une conversation (`/memory-engine <epic>`)
-Rien n'est écrit dans le dépôt avant la validation de l'utilisateur. Ensuite, la validation de phase ne couvre que la fiche et le Readme : dès que la fiche existe, un document de `docs/` se crée ou s'enrichit sans attendre (demande de l'utilisateur ou produit du travail), se commite et se signale en une ligne.
+Sans la commande aussi : dès le premier message d'une conversation dans un projet Claude de domaine, ouvre le dépôt (section 0) avant de répondre sur le fond, sans attendre que l'utilisateur le demande.
+**Fais sans attendre ce qui est évident et réversible** (règle des Conventions) : quand tu es suffisamment sûr, agis puis résume ce que tu as fait ; seuls les passages de phase, les choix qui changent l'objectif de l'utilisateur et l'irréversible attendent sa validation. Ainsi, crée directement la fiche en `collecting` ou le domaine quand le nom est clair. La validation de phase ne couvre que la fiche et le Readme : dès que la fiche existe, un document de `docs/` se crée ou s'enrichit sans attendre (demande de l'utilisateur ou produit du travail), se commite et se signale en une ligne.
 - Si l'argument est `HOME`, c'est la conversation HOME : passe directement à la section 9, sans demander de domaine ni d'epic.
 - Si l'argument est une **sous-commande** (section 12, par exemple `revue-domaines`), exécute-la au lieu de démarrer un epic.
 - Epic Y : le nom passé après la commande ; à défaut, le nom de la conversation donné dans le premier message ; sinon, à demander. Claude ne voit pas le nom de la conversation.
+- **Conversation Carnet** : une conversation hors epic du domaine (questions, notes, sans fiche) est son Carnet. Note son lien dans le champ `carnet` du frontmatter du Readme s'il est vide ou a changé ; elle range ce qu'elle produit dans `docs/`, les idées et les messages, sans fiche epic.
 - Domaine X : le nom du projet Claude auquel la session est rattachée ; sinon, à demander. Confirme-le avec l'utilisateur.
 - Lis la section **Priorités** de `HOME.md`. Si Y n'est pas la priorité 1, ou figure dans « À ne pas travailler », dis-le en une ligne en citant la priorité 1, puis laisse l'utilisateur décider : c'est un avertissement, pas un blocage.
 - Lis la section **Cadrage** de `domains/X/Readme.md` si elle existe, et applique-la avant tout le reste, pendant toute la conversation.
@@ -115,12 +117,14 @@ La fiche reste dans `epics/` ; ne la déplace pas.
 ## 6. Monitoring (maintenance)
 Un epic terminé reste en `monitoring` et peut recevoir de petites évolutions.
 0. **Un sujet à la fois par domaine** : lis la `phase` des autres fiches du domaine. Si un epic est actif (`launching`, `running` ou `closing`), n'écris rien : préviens l'utilisateur d'un fort risque de conflit avec cet epic, nomme-le, et propose de reprendre la maintenance une fois qu'il est en `monitoring`. Seul le dépôt d'un retour d'usage reste permis.
-1. Propose la micro-évolution en une ou deux lignes.
-2. **Validation** : l'utilisateur la valide.
+1. Décris la micro-évolution en une ou deux lignes.
+2. **Validation** : si tu es suffisamment sûr et qu'elle est réversible, fais-la sans attendre et résume-la ; sinon, demande à l'utilisateur.
 3. Fais-la, ajoute une ligne de Journal « maintenance », enregistre avec le message `X/Y : maintenance`. Pas de closing ; la phase reste `monitoring` ; pour un epic de MyMemoryEngine, le système passe au correctif suivant (5.0 → 5.0.1) : `version` de Conventions et ligne du CHANGELOG ; les autres domaines n'ont pas de version.
 4. Si l'évolution touche plusieurs phases ou change le format d'une fiche ou d'un Readme, propose plutôt un nouvel epic (section 2).
 
 **Retours d'usage du système.** Tout epic de MyMemoryEngine peut faire évoluer le système : le skill, `_memory_engine/`, `_memory_engine/bin/` (un nouveau script y va, avec une ligne d'usage en tête) et `_memory_engine/agents/`. Le premier epic de MyMemoryEngine, en `monitoring`, en est le point de maintenance. Dans n'importe quelle conversation, quand l'utilisateur signale un problème du système ou que le skill bute (cas non prévu, règle contradictoire) : ajoute une ligne au tableau **Retours d'usage** de la partie 2 de `domains/MyMemoryEngine/Readme.md` (date, origine `X/Y`, retour en une ligne), enregistre avec le message `MyMemoryEngine : retour d'usage`, et dis-le en une ligne. Avec les messages (ci-dessous), c'est la seule écriture permise hors du domaine ; ne corrige pas le système depuis une conversation hors de MyMemoryEngine. Seule exception : un skill métier (`content-review`) reçoit les contributions de tout domaine, à la demande de l'utilisateur (inner-sourcing, règle 7 de « Faire évoluer le système » des Conventions). Dans cet epic de maintenance, traite les retours **un par un**, et ne présente à l'utilisateur que celui en cours. **Règle de taille** : un retour se traite en un ou deux commits du système au plus ; s'il en demande davantage, il sort du tableau en **idée** du Readme (difficulté et incrément PDCA), avec ses notes dans `docs/` si besoin, jamais en epic. Chaque retour traité devient correctif, manque ou idée, sort du tableau et passe au Journal.
+
+**Questions sur tout le brain.** Dans une conversation de domaine, une question sur l'ensemble du brain (priorités, activité, dispersion, équilibre entre domaines) se renvoie à HOME en une ligne, sans analyse, avec le lien vers `REVUE.md` ; n'y réponds sur place que si l'utilisateur insiste.
 
 **Messages entre domaines.** Tout domaine peut lire les autres, en lecture seule : dis-le en une ligne. Pour écrire à un autre domaine ou à HOME, ajoute une seule ligne à la section **Messages** en fin du Readme du destinataire (`HOME.md` pour HOME ; crée la section si elle manque) : `- AAAA-MM-JJ — de X/Y : message`. Ne modifie rien d'autre chez lui. Enregistre avec `X : message à <destinataire>` et dis-le en une ligne.
 
@@ -141,23 +145,21 @@ Sur demande seulement, dans une conversation du domaine. Jamais pour `linkedin/`
 
 ## 9. Conversation HOME (fichiers racine)
 Si le dépôt n'est pas encore installé (il reste des `<votre-compte>/<votre-memoire>`), HOME commence par l'installation : suis le « Prompt d'installation » de `README.md`.
-La conversation « HOME », hors domaine, est **très légère** : pas de question sur le domaine, pas de fiche epic. Elle fait trois choses, rien d'autre :
+La conversation « HOME », hors domaine, est **très légère** : pas de question sur le domaine, pas de fiche epic. Elle fait quatre choses, rien d'autre :
 - **contrôler l'ordre des epics** : lire `SESSIONS.md` et la ligne Next des Readme, signaler à l'utilisateur un domaine sans epic actif ou un ordre à revoir ; elle ne décide rien à la place des conversations d'epic ;
 - **collecter les posts LinkedIn**, à la demande de l'utilisateur ou quand la revue hebdomadaire (section 11) signale un retard : lancer l'agent `linkedin-collect` (source `_memory_engine/agents/linkedin-collect.md`, déployé dans `.claude/agents/`, modèle Haiku), qui relève par Claude dans Chrome les posts enregistrés pas encore importés, les écrit classés par domaine dans `linkedin/` et pousse un commit par lot ; vérifier son compte rendu. Tâche mécanique : HOME reste léger. Il faut l'ordinateur de l'utilisateur allumé, Chrome ouvert et l'extension Claude connectée ;
+- **ranger les notes LinkedIn d'un domaine**, à la demande de l'utilisateur, domaine par domaine : `python3 _memory_engine/bin/linkedin.py pending` dit ce qui reste, `python3 _memory_engine/bin/linkedin.py move <Domaine>` déplace les notes dans `domains/<Domaine>/docs/biblio/` (texte intact, rien n'est résumé) ; corriger les liens qui pointaient vers `linkedin/`, puis un commit `racine : <Domaine> rangé` ;
 - **vérifier régulièrement que le skill marche bien** : comparer le skill déployé à `_memory_engine/skills/memory-engine/SKILL.md`, relancer `python3 _memory_engine/bin/sessions.py`, et déposer chaque écart en retour d'usage (section 6).
-À chaque reprise, elle lit la section **Messages** en fin de `HOME.md` et la traite comme un domaine (section 1). Elle peut écrire un message à un domaine (section 6, « Messages entre domaines »). Pour le reste, elle n'écrit que les fichiers racine, plus les notes de `linkedin/` par l'agent de collecte : `HOME.md` (tableau de bord : priorités, accès, limites, messages ; lien de la session HOME), `SESSIONS.md` (par le script), et `README.md` (description de la mémoire) ou `CLAUDE.md` à la demande. Elle ne recopie aucune donnée des domaines ou des epics. Elle ne modifie jamais le système (skill, `_memory_engine/`, agents compris) : c'est le rôle des epics de MyMemoryEngine. Si la conversation HOME change, mets à jour son lien dans `HOME.md`.
+À chaque reprise, elle lit la section **Messages** en fin de `HOME.md` et la traite comme un domaine (section 1). Elle peut écrire un message à un domaine (section 6, « Messages entre domaines »). Pour le reste, elle n'écrit que les fichiers racine, plus les notes de `linkedin/` par l'agent de collecte et leur rangement dans `docs/biblio/` : `HOME.md` (tableau de bord : priorités, accès, limites, messages ; lien de la session HOME), `SESSIONS.md` (par le script), `REVUE.md` (par la revue hebdomadaire), et `README.md` (description de la mémoire) ou `CLAUDE.md` à la demande. Elle ne recopie aucune donnée des domaines ou des epics. Elle ne modifie jamais le système (skill, `_memory_engine/`, agents compris) : c'est le rôle des epics de MyMemoryEngine. Si la conversation HOME change, mets à jour son lien dans `HOME.md`.
 - `SESSIONS.md` liste les epics en `collecting`, `launching`, `running` et `closing`, puis ceux en `monitoring` (section « En maintenance »), avec le lien de leur session. Il est généré : ne l'écris jamais à la main, lance le script.
-- Pas de tâche planifiée : chaque session régénère `SESSIONS.md` en enregistrant.
+- Une seule tâche planifiée, la revue hebdomadaire (section 11) ; pour le reste, chaque session régénère `SESSIONS.md` en enregistrant.
 - Commits de HOME : `racine : <ce qui a changé>`. Une évolution des règles, du skill ou de `_memory_engine/bin/` se fait dans un epic de MyMemoryEngine : `systeme : <ce qui a changé>`.
 
 ## 10. Renommage
 Si le projet Claude ou la conversation change de nom, renomme le dossier ou la fiche à l'identique (`git mv`), corrige les liens qui y pointent, puis enregistre avec `X/Y : renommage`.
 
 ## 11. Revue hebdomadaire (samedi matin)
-Dans la conversation HOME, quand l'utilisateur la demande : pas de tâche planifiée.
-1. Lance `python3 _memory_engine/bin/sessions.py` (obligatoire).
-2. **Collecte LinkedIn** : `python3 _memory_engine/bin/linkedin.py last` donne la date de la dernière collecte. Au-delà de sept jours, propose à l'utilisateur de lancer l'agent `linkedin-collect` (section 9).
-3. Le reste de la revue (epics sans `maj` récente, prochaines actions par domaine, plafond de deux retours d'usage) est encore une idée du Readme de MyMemoryEngine.
+Une tâche planifiée la lance chaque samedi matin ; l'utilisateur peut aussi la demander dans la conversation HOME. Dans les deux cas, lis et suis `_memory_engine/skills/memory-engine/prompts/revue-hebdomadaire.md` : messages en attente par domaine, epics actifs dans l'ordre du poids, avancées de la semaine, signaux (`sessions.py` obligatoire, collecte LinkedIn au-delà de sept jours, notes LinkedIn à ranger, retours d'usage). Elle écrit `REVUE.md` à la racine et ne décide rien.
 
 ## 12. Sous-commandes
 Une sous-commande est une activité de revue, sans fiche epic. Son prompt vit dans le dépôt, dans `_memory_engine/skills/memory-engine/prompts/` : il se modifie par un commit, sans redéployer le skill. Pour l'exécuter : accès au dépôt (section 0), lis le prompt, suis-le. Si un epic de MyMemoryEngine est actif (`launching`, `running` ou `closing`), préviens d'un fort risque de conflit avant d'écrire.
@@ -168,7 +170,7 @@ Une sous-commande est une activité de revue, sans fiche epic. Son prompt vit da
 
 ## Règles
 - Les règles sont dans les Conventions (principes, nommage, documents, Drive) ; cette section ne rappelle que ce qui sert à chaque écriture. La conversation elle-même n'est jamais stockée.
-- Des fichiers bruts peuvent apparaître dans `docs/` (déposés par l'utilisateur ou, plus tard, par l'import LinkedIn) : ce sont des documents du domaine, pas une inbox ; ne les trie pas et ne les signale pas.
+- Des fichiers bruts peuvent apparaître dans `docs/` (déposés par l'utilisateur, ou notes LinkedIn rangées dans `docs/biblio/`) : ce sont des documents du domaine, pas une inbox ; ne les trie pas et ne les signale pas. Quand un epic se sert d'une note de `docs/biblio/`, ajoute-lui une couche de consolidation progressive ([[Méthode de rangement des sources]]).
 - Liens `[[Nom]]` sans chemin, sauf `Readme` et `References` des domaines : `[[domains/X/Readme|X]]`.
 - **Jamais de `|` dans une cellule de tableau** : dans une ligne de tableau, aucun lien à alias `[[chemin|texte]]` ; mets un lien Markdown standard, `[X](domains/X/Readme.md)` (espaces en `%20`), ou un lien `[[Nom]]` sans alias. Un `|` de texte s'écrit `\|`.
 - **Documents lourds** : dans le Drive partagé de la mémoire, jamais dans le dépôt (règle dans les Conventions). Lie chaque fichier Drive utilisé depuis la section **Documents** de la fiche. Ne lis pas le Drive au démarrage : ouvre-le par le connecteur Google Drive seulement quand l'epic en a besoin.
