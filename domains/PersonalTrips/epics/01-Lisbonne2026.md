@@ -2,6 +2,7 @@
 type: epic
 domaine: "[[domains/PersonalTrips/Readme|PersonalTrips]]"
 phase: monitoring
+poids: 950
 maj: 2026-05-20
 session: https://claude.ai/code/session_exemple07
 ---

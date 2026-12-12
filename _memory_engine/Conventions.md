@@ -1,6 +1,6 @@
 ---
 type: systeme
-version: 1.0.0
+version: 1.0.1
 maj: 2026-11-16
 ---
 # Conventions
@@ -45,6 +45,7 @@ _memory_engine/              le moteur : tout l'opérationnel, rien du contenu d
   agents/                    source des agents (linkedin-collect), à déployer dans .claude/agents/
   bin/                       scripts des opérations régulières (sessions.py génère SESSIONS.md)
   model/example/             domaine de référence et espace de test
+  standards/                 standards du moteur (standard-standard.md : écrire un standard)
 domains/
   <Domaine>/                 un par projet Claude
     Readme.md                fiche domaine
@@ -90,15 +91,16 @@ Cette forme est un prérequis du closing : à la fin d'un closing, le Readme du 
 - **Seuls les epics ont leur répertoire** (`epics/`) ; tout le reste du domaine va dans `docs/`.
 - `docs/` accepte les documents tels quels, bruts (notes importées, articles, images) ou générés par Claude ; sous-dossiers permis.
 - **Écrire dans `docs/` sans validation de phase** : `docs/` est la mémoire du domaine. La validation de phase couvre la fiche epic et le Readme, pas `docs/`. Dès que la fiche existe (`collecting` ou après), Claude crée ou enrichit un document de `docs/` quand l'utilisateur le demande ou que le travail le produit, le commite et le signale en une ligne.
+- **Standards** : un standard est la meilleure façon connue de faire une tâche, au sens Lean. Il s'écrit en suivant [[standard-standard]] (`_memory_engine/standards/`), qui sert aussi de modèle : une page, le geste, un « bon » visible, un propriétaire, révisé par PDCA, sans les cas. Fichier `standard-<tâche>.md` dans `docs/` du domaine ; frontmatter `type: standard`, `proprietaire`, `revision` (pas `version`, réservée au système), `maj`.
 - **Import de contexte brut** : l'utilisateur peut déposer des fichiers dans `docs/` (plus tard, l'import LinkedIn aussi). Ce n'est pas une inbox : Claude les prend comme des documents du domaine, sans les trier ni les signaler.
 - Un document généré dans un epic est lié depuis la section **Documents** de la fiche epic.
 - Frontmatter recommandé pour les documents écrits par Claude : `type: doc`, `domaine`, `maj`, et `verifie: AAAA-MM-JJ` pour les faits qui vieillissent (matériel, prix, règles, versions). Les documents bruts restent tels quels.
 - Jamais de doublon : on enrichit un document existant plutôt que d'en créer un second sur le même sujet.
 
 ## Fiche epic
-Sections fixes : **Objectif** (une phrase, résultat visible) · **Critères de succès** (2 à 4 critères vérifiables, posés au lancement, vérifiés au closing) · **État** (où on en est) · **Prochaine action** (une seule, physique, faisable en une session) · **Journal** (une ligne datée par conversation) · **Documents** (documents de `docs/` produits ou utilisés) · **Bilan** (ajouté à la session de closing : mesure du succès, issue, renvoi aux sections Apprentissages et Manques du Readme).
+Sections fixes, dans l'ordre du modèle (`_memory_engine/model/example/epics/Exemple d'epic.md`, qui fait foi) : **Objectif** (une phrase, résultat visible) · **Critères de succès** (2 à 4 critères vérifiables, posés au lancement, vérifiés au closing) · **Cohérence** (verdict du check de cohérence au lancement, une ligne par point tranché) · **État** (où on en est) · **Prochaine action** (une seule, physique, faisable en une session) · **Journal** (une ligne datée par conversation) · **Documents** (documents de `docs/` produits ou utilisés) · **Bilan** (ajouté à la session de closing : mesure du succès, issue, renvoi aux sections Apprentissages et Manques du Readme) · **Annexe : mémoire de la session** (ajoutée au closing, en fin de fiche : besoin, décisions et raisons, mise en œuvre, points ouverts). Une fiche peut ajouter ses propres sections (brief de collecte, décisions) entre État et Journal.
 
-Frontmatter : `type: epic`, `domaine`, `phase`, `version` (seulement pour un epic de MyMemoryEngine : version du système visée), `langue` (seulement si les livrables de l'epic ne sont pas dans la langue du domaine), `maj: AAAA-MM-JJ`, `session` (lien pour rouvrir la dernière session Claude qui a porté l'epic, `https://claude.ai/code/session_…` ; vide tant qu'aucune session ne l'a ouvert).
+Frontmatter : `type: epic`, `domaine`, `phase`, `poids` (rang de l'epic parmi tous ceux du brain, entier de 0 à 1000, 0 = le plus important, à la façon du rank de Jira : on laisse de l'espace, 100, 200, 300…, pour insérer un epic entre deux ; obligatoire en collecte et en phase active, [[SESSIONS]] est trié dessus), `version` (seulement pour un epic de MyMemoryEngine : version du système visée), `langue` (seulement si les livrables de l'epic ne sont pas dans la langue du domaine), `maj: AAAA-MM-JJ`, `session` (lien pour rouvrir la dernière session Claude qui a porté l'epic, `https://claude.ai/code/session_…` ; vide tant qu'aucune session ne l'a ouvert).
 
 La session se retrouve de trois façons : `session` dans la fiche, [[SESSIONS]] pour les epics en cours, et la ligne `Claude-Session:` en fin de chaque message de commit.
 
@@ -114,7 +116,7 @@ Chaque phase se termine par une validation obligatoire de l'utilisateur.
 | `monitoring` | Epic terminé ; petites évolutions de maintenance sur demande | Chaque micro-évolution avant son commit |
 | `abandonne` | Hors cycle : arrêt décidé, raison notée au Journal | Décision de l'utilisateur |
 
-- Un seul epic actif par domaine (`launching`, `running` ou `closing`), ou `max_epics_actifs` si le Readme le déclare. Plusieurs epics peuvent être en `collecting` ou en `monitoring`.
+- Epics actifs : voir le principe « Finir avant d'ouvrir ». Plusieurs epics peuvent être en `collecting` ou en `monitoring`. Sur tout le brain, il n'y a pas de plafond fort : c'est l'ordre des epics entre eux (`poids`) qui compte ; `_memory_engine/bin/sessions.py` alerte, sans bloquer, au-delà de cinq epics actifs.
 - Un closing interrompu par un manque de l'epic revient en `running` ; un epic mis en attente revient en `collecting`.
 - [[SESSIONS]] liste les epics en `collecting`, `launching`, `running` et `closing`, puis, à part, ceux en `monitoring` (section « En maintenance »).
 
@@ -136,7 +138,8 @@ Le déroulé est dans le skill, source unique de la procédure : `_memory_engine
 ## Format ouvert
 Pour qu'un site statique ou une application de lecture puisse s'ajouter plus tard sans migration :
 - Markdown standard, une note par fichier, extension `.md`.
-- Métadonnées uniquement dans le frontmatter YAML (`type`, `domaine`, `phase`, `version`, `langue`, `maj`, `verifie`, `session`).
+- Métadonnées uniquement dans le frontmatter YAML (`type`, `domaine`, `phase`, `version`, `langue`, `maj`, `verifie`, `session`, `poids`, `tags` ; pour un standard, `proprietaire` et `revision`).
+- `tags` : facultatif, pour les documents de `docs/` seulement (pas les fiches ni les Readme, déjà classés par phase et domaine) ; liste YAML de mots en minuscules (`tags: [lean, organisation]`), lue par Obsidian et par un futur site statique ; chaque domaine choisit ses tags, sans vocabulaire commun imposé.
 - Liens entre notes en `[[Nom de la note]]`, sans chemin ; les noms de fichiers sont donc uniques dans tout le dépôt. Exception : `Readme.md` et `References.md`, présents dans chaque domaine, se lient par leur chemin : `[[domains/X/Readme|X]]`. Le `README.md` de la racine se cite en clair ou par un lien Markdown standard.
 - **Jamais de `|` dans une cellule de tableau** : la barre coupe la colonne et rend le tableau illisible. Dans une ligne de tableau, pas de lien à alias `[[chemin|texte]]` : écrire un lien Markdown standard, `[X](domains/X/Readme.md)` (chemin relatif au fichier, espaces en `%20`). Un `|` de texte s'écrit `\|`. Le script `_memory_engine/bin/sessions.py` le vérifie.
 - Pas de syntaxe propre à un outil (requêtes de plugin, blocs spéciaux) dans le contenu.
@@ -144,7 +147,7 @@ Pour qu'un site statique ou une application de lecture puisse s'ajouter plus tar
 
 ## Rangement
 - Pas de tâche planifiée en v5.0. [[SESSIONS]] est régénéré par chaque session, à chaque changement de phase et à chaque grande étape, avec `_memory_engine/bin/sessions.py` (jamais à la main).
-- **Revue de cohérence des domaines** (à la demande, sous-commande `/memory-engine revue-domaines`) : prompt externe `_memory_engine/skills/memory-engine/prompts/revue-domaines.md`, modifiable sans redéployer le skill ; constats et propositions présentés un par un, décisions notées dans `domains/MyMemoryEngine/docs/Cohérence des domaines.md`, créé à la première revue ; une raison d'être validée est posée au prochain lancement ou closing du domaine ; une fusion, un renommage ou une création de domaine devient une idée de MyMemoryEngine, jamais un epic.
+- **Revue de cohérence des domaines** (à la demande, sous-commande `/memory-engine revue-domaines`) : déroulé dans le prompt `_memory_engine/skills/memory-engine/prompts/revue-domaines.md` ; décisions notées dans `domains/MyMemoryEngine/docs/Cohérence des domaines.md`, créé à la première revue ; une fusion, un renommage ou une création de domaine devient une idée de MyMemoryEngine, jamais un epic.
 - **Revue hebdomadaire** (samedi matin, conversation HOME, à la demande) : `_memory_engine/bin/sessions.py`, puis signal de collecte LinkedIn en retard au-delà de sept jours (`_memory_engine/bin/linkedin.py last`).
 - La mise au carré d'un domaine se fait à la demande, dans une conversation de ce domaine.
 - Le rangement automatique (liens cassés, doublons, epics sans mise à jour, documents à revérifier) est une piste de [[domains/MyMemoryEngine/Readme|MyMemoryEngine]].

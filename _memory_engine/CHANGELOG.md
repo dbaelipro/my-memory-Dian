@@ -1,6 +1,6 @@
 ---
 type: systeme
-maj: 2026-12-11
+maj: 2026-12-12
 ---
 # CHANGELOG
 
@@ -8,6 +8,7 @@ maj: 2026-12-11
 
 | Version | Date | Changement |
 |---|---|---|
+| 1.0.1 | 2026-12-12 | Synchronisé sur le moteur source 5.1.20 : `poids` de 0 à 1000 sur chaque epic et tri de `SESSIONS.md` dessus, alerte au-delà de cinq epics actifs, standards (`_memory_engine/standards/standard-standard.md`), `tags` facultatifs sur les documents ; correctif : `sessions.py` lit bien `epics/` (SESSIONS.md restait vide) |
 | 1.0.0 | 2026-12-11 | Modèle initial : moteur, skill `memory-engine` avec sa sous-commande `revue-domaines`, messages entre domaines, section Cadrage, messages de bienvenue dans HOME, collecte LinkedIn, skill `content-review`, trois domaines d'exemple |
 
 ## Journal

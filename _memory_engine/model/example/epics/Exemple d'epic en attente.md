@@ -2,6 +2,7 @@
 type: epic
 domaine: "[[_memory_engine/model/example/Readme|Exemple]]"
 phase: collecting
+poids: 500
 maj: 2026-11-10
 session: 
 ---

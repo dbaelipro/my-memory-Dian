@@ -2,6 +2,7 @@
 type: epic
 domaine: "[[_memory_engine/model/example/Readme|Exemple]]"
 phase: running
+poids: 100
 maj: 2026-11-14
 session: https://claude.ai/code/session_<id>
 ---

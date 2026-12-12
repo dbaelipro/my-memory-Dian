@@ -33,9 +33,9 @@ Rien n'est écrit dans le dépôt avant la validation de l'utilisateur. Ensuite,
 - Lis la section **Priorités** de `HOME.md`. Si Y n'est pas la priorité 1, ou figure dans « À ne pas travailler », dis-le en une ligne en citant la priorité 1, puis laisse l'utilisateur décider : c'est un avertissement, pas un blocage.
 - Lis la section **Cadrage** de `domains/X/Readme.md` si elle existe, et applique-la avant tout le reste, pendant toute la conversation.
 - Lis la partie **1. État de l'art** de `domains/X/Readme.md` et le frontmatter des fiches de `domains/X/epics/`.
-- **Messages** (obligatoire à chaque reprise) : lis la section **Messages** en fin de `domains/X/Readme.md`. S'il y en a, présente-les un par un ; l'utilisateur décide de ce que chacun devient (idée, manque, Bon à savoir, document, action de l'epic, ou rien) ; retire le message traité et enregistre avec `X : messages traités`.
   - Readme absent → propose de créer le domaine à partir de `_memory_engine/model/example/Readme.md` et demande la **langue des documents** du domaine (`langue`, `fr` par défaut). Un nom de domaine s'écrit sans espace ni accent (`ProductManagement`) : si le nom du projet Claude en a, propose d'abord de renommer le projet Claude. Demande aussi si le projet Claude a des instructions de comportement à recopier dans la section **Cadrage**.
   - Domaine hors format v5 (entrées autres que `Readme.md`, `epics/` et `docs/`) → signale-le et propose la mise au carré (section 8), jamais d'office.
+- **Messages** (obligatoire à chaque reprise) : lis la section **Messages** en fin de `domains/X/Readme.md`. S'il y en a, présente-les un par un ; l'utilisateur décide de ce que chacun devient (idée, manque, Bon à savoir, document, action de l'epic, ou rien) ; retire le message traité et enregistre avec `X : messages traités`.
 - Lis la `phase` de la fiche Y et propose de poursuivre cette phase :
 
 | Phase de Y | Ce que tu proposes |
@@ -53,7 +53,7 @@ Chaque passage de phase demande une **validation explicite de l'utilisateur**. �
 
 ## 2. Collecting (collecte)
 But : réunir le contexte avant de lancer, sans rien modifier d'autre dans le dépôt.
-1. Crée la fiche Y à partir du modèle, `phase: collecting`, avec l'objectif provisoire en une phrase.
+1. Crée la fiche Y à partir du modèle, `phase: collecting`, avec l'objectif provisoire en une phrase et un `poids` (0 = le plus important, jusqu'à 1000) : lis `SESSIONS.md`, propose une valeur entre deux epics existants et fais-la valider par l'utilisateur.
 2. Réunis le contexte (documents du domaine, état existant, contraintes) et rédige dans la fiche un **brief** : ce qu'on sait, ce qui manque, les **questions de lancement**.
 3. Enregistre avec le message `X/Y : collecte`.
 4. **Validation** : l'utilisateur juge le brief complet et demande le lancement → section 3.
@@ -68,7 +68,7 @@ Présente d'abord le contexte en un bloc (point 1), puis pose les questions **un
 3. **Y fait-il partie des idées du domaine ?** Cherche-le dans les idées et dans le Next du Readme. S'il n'y est pas, challenge-le : sert-il la raison d'être ? Répond-il à un manque (et de quelle sévérité) ? Pourquoi maintenant plutôt qu'une idée déjà notée (cite-les) ? Propose aussi de le noter seulement en idée.
 4. **Objectif et critères de succès** : l'objectif en une phrase et 2 à 4 critères vérifiables (chacun doit se prouver par un commit, un fichier, un lien ou un test).
 5. **Version du système visée (epic de MyMemoryEngine seulement)** : correctif, mineur ou v6 selon « Faire évoluer le système » des Conventions ; propose ta lecture. Les domaines n'ont pas de version. **Langue des livrables** : celle du domaine (`langue` du Readme), sauf exception à déclarer dans la fiche.
-6. **Prochaine action** : une seule, faisable en une session.
+6. **Prochaine action** : une seule, faisable en une session. Confirme aussi le `poids` de l'epic (son rang dans `SESSIONS.md`).
 
 **Check de cohérence domaine ↔ epic** (inspiré de `grill-me`, Matt Pocock), une fois les réponses reçues et avant la validation. Interroge l'utilisateur **une question à la fois**, en annonçant où on en est (« point 2/6 ») : commence par les points dont les prérequis sont déjà tranchés, et pars de chaque réponse pour la question suivante. Points à confronter, en citant le Readme :
 - **raison d'être** : l'epic la sert-il, ou la déplace-t-il ?
@@ -90,7 +90,7 @@ Si l'utilisateur choisit de noter Y en idée plutôt que de le lancer : ajoute-l
 ## 4. Running (grande étape)
 Déclencheurs : décision prise, résultat obtenu, changement de prochaine action. N'attends pas la fin de la conversation.
 1. Fiche epic : réécris **État** (court), **Prochaine action** (une seule), ajoute une ligne datée au **Journal**, mets à jour `maj` et `session`, complète **Documents**.
-2. Range ce qui est durable dans `domains/X/docs/` : enrichis un document existant plutôt que d'en créer un second.
+2. Range ce qui est durable dans `domains/X/docs/` : enrichis un document existant plutôt que d'en créer un second. Un **standard** (meilleure façon connue de faire une tâche) s'écrit en suivant `_memory_engine/standards/standard-standard.md` : `standard-<tâche>.md`, une page, révisé par PDCA.
 3. Readme : mets à jour la ligne de l'epic (phase, prochaine action, date).
 4. Enregistre (section 7) avec le message `X/Y : <ce qui a changé>`.
 5. Dis en une ligne ce qui a été enregistré.
@@ -108,7 +108,7 @@ Aucun epic ne se ferme sans closing. Phase `closing` dès son début. C'est une 
    - **2. Manques et idées** : manques du domaine avec sévérité ; idées en une ligne avec difficulté (faible, moyenne, forte) et incrément PDCA (Plan → Do → Check → Act) ;
    - **3. Bon à savoir** : règles et limites à ne pas ignorer, cadre, documents clés, lien vers `docs/References.md` ;
    - un apprentissage sur le système de mémoire va dans le Readme de MyMemoryEngine ; le durable va dans `docs/`.
-6. **Rangement** : section **Bilan** de la fiche (mesure du succès, issue remplie à l'étape 7, renvoi au Readme) ; annexe « Mémoire de la session » en fin de fiche (synthèse compactée : besoin, décisions et raisons, mise en œuvre, points ouverts) ; copie de la fiche et du Readme dans les fichiers du projet Claude (outil Projects : `epics/Y.md`, `X/Readme.md`).
+6. **Rangement** : section **Bilan** de la fiche (mesure du succès, issue remplie à l'étape 7, renvoi au Readme) ; section « Annexe : mémoire de la session » en fin de fiche (synthèse compactée : besoin, décisions et raisons, mise en œuvre, points ouverts) ; copie de la fiche et du Readme dans les fichiers du projet Claude (outil Projects : `epics/Y.md`, `X/Readme.md`).
 7. **Décision de clôture**, en toute dernière question : `monitoring` (terminé), `abandonne` (pourquoi ?) ou `collecting` (mis en attente). Tant qu'elle n'est pas prise, l'epic n'est pas clos. Ensuite : `phase` à l'issue choisie ; si `monitoring` et epic de MyMemoryEngine, le système prend la version de l'epic (`version` de Conventions et ligne du CHANGELOG) ; **Prochaine action** vidée ; ligne de Journal « closing » ; enregistre avec le message `X/Y : fermeture` ; demande à l'utilisateur d'archiver la conversation dans Claude (tu ne peux pas le faire toi-même), en lui donnant son nom et son lien.
 La fiche reste dans `epics/` ; ne la déplace pas.
 
@@ -120,12 +120,12 @@ Un epic terminé reste en `monitoring` et peut recevoir de petites évolutions.
 3. Fais-la, ajoute une ligne de Journal « maintenance », enregistre avec le message `X/Y : maintenance`. Pas de closing ; la phase reste `monitoring` ; pour un epic de MyMemoryEngine, le système passe au correctif suivant (5.0 → 5.0.1) : `version` de Conventions et ligne du CHANGELOG ; les autres domaines n'ont pas de version.
 4. Si l'évolution touche plusieurs phases ou change le format d'une fiche ou d'un Readme, propose plutôt un nouvel epic (section 2).
 
-**Retours d'usage du système.** Tout epic de MyMemoryEngine peut faire évoluer le système : le skill, `_memory_engine/`, `_memory_engine/bin/` (un nouveau script y va, avec une ligne d'usage en tête) et `_memory_engine/agents/`. Le premier epic de MyMemoryEngine, en `monitoring`, en est le point de maintenance. Dans n'importe quelle conversation, quand l'utilisateur signale un problème du système ou que le skill bute (cas non prévu, règle contradictoire) : ajoute une ligne au tableau **Retours d'usage** de la partie 2 de `domains/MyMemoryEngine/Readme.md` (date, origine `X/Y`, retour en une ligne), enregistre avec le message `MyMemoryEngine : retour d'usage`, et dis-le en une ligne. Avec les messages (ci-dessous), c'est la seule écriture permise hors du domaine ; ne corrige pas le système depuis une conversation hors de MyMemoryEngine. Seule exception : un skill métier (`content-review`) reçoit les contributions de tout domaine, à la demande de l'utilisateur (inner-sourcing, règle 7 de « Faire évoluer le système » des Conventions).
+**Retours d'usage du système.** Tout epic de MyMemoryEngine peut faire évoluer le système : le skill, `_memory_engine/`, `_memory_engine/bin/` (un nouveau script y va, avec une ligne d'usage en tête) et `_memory_engine/agents/`. Le premier epic de MyMemoryEngine, en `monitoring`, en est le point de maintenance. Dans n'importe quelle conversation, quand l'utilisateur signale un problème du système ou que le skill bute (cas non prévu, règle contradictoire) : ajoute une ligne au tableau **Retours d'usage** de la partie 2 de `domains/MyMemoryEngine/Readme.md` (date, origine `X/Y`, retour en une ligne), enregistre avec le message `MyMemoryEngine : retour d'usage`, et dis-le en une ligne. Avec les messages (ci-dessous), c'est la seule écriture permise hors du domaine ; ne corrige pas le système depuis une conversation hors de MyMemoryEngine. Seule exception : un skill métier (`content-review`) reçoit les contributions de tout domaine, à la demande de l'utilisateur (inner-sourcing, règle 7 de « Faire évoluer le système » des Conventions). Dans cet epic de maintenance, traite les retours **un par un**, et ne présente à l'utilisateur que celui en cours. **Règle de taille** : un retour se traite en un ou deux commits du système au plus ; s'il en demande davantage, il sort du tableau en **idée** du Readme (difficulté et incrément PDCA), avec ses notes dans `docs/` si besoin, jamais en epic. Chaque retour traité devient correctif, manque ou idée, sort du tableau et passe au Journal.
 
-**Messages entre domaines.** Tout domaine peut lire les autres, en lecture seule : dis-le en une ligne. Pour écrire à un autre domaine ou à HOME, ajoute une seule ligne à la section **Messages** en fin du Readme du destinataire (`HOME.md` pour HOME ; crée la section si elle manque) : `- AAAA-MM-JJ — de X/Y : message`. Ne modifie rien d'autre chez lui. Enregistre avec `X : message à <destinataire>` et dis-le en une ligne. Dans cet epic de maintenance, traite les retours **un par un**, et ne présente à l'utilisateur que celui en cours. **Règle de taille** : un retour se traite en un ou deux commits du système au plus ; s'il en demande davantage, il sort du tableau en **idée** du Readme (difficulté et incrément PDCA), avec ses notes dans `docs/` si besoin, jamais en epic. Chaque retour traité devient correctif, manque ou idée, sort du tableau et passe au Journal.
+**Messages entre domaines.** Tout domaine peut lire les autres, en lecture seule : dis-le en une ligne. Pour écrire à un autre domaine ou à HOME, ajoute une seule ligne à la section **Messages** en fin du Readme du destinataire (`HOME.md` pour HOME ; crée la section si elle manque) : `- AAAA-MM-JJ — de X/Y : message`. Ne modifie rien d'autre chez lui. Enregistre avec `X : message à <destinataire>` et dis-le en une ligne.
 
 ## 7. Enregistrer
-1. Lance `python3 _memory_engine/bin/sessions.py` : il régénère `SESSIONS.md` et vérifie la mémoire (un seul epic actif par domaine, ou `max_epics_actifs` du Readme, `session` renseignée pour les epics en collecte ou actifs, aucun lien à alias dans un tableau). S'il signale un problème, corrige-le avant le commit.
+1. Lance `python3 _memory_engine/bin/sessions.py` : il régénère `SESSIONS.md` et vérifie la mémoire (un seul epic actif par domaine, ou `max_epics_actifs` du Readme, `session` et `poids` renseignés pour les epics en collecte ou actifs, alerte au-delà de cinq epics actifs, aucun lien à alias dans un tableau). S'il signale un problème, corrige-le avant le commit.
 2. Relis chaque tableau écrit ou modifié.
 3. `git pull --ff-only origin main` ; si l'historique a divergé, rejoue tes commits par-dessus (`git rebase origin/main`), sans écraser ce qui a été poussé.
 4. Un commit sur `main`, terminé par `Claude-Session: <lien>`. Jamais de branche.
@@ -134,7 +134,7 @@ Un epic terminé reste en `monitoring` et peut recevoir de petites évolutions.
 ## 8. Mettre un domaine au carré (format v5)
 Sur demande seulement, dans une conversation du domaine. Jamais pour `linkedin/`.
 1. Inventorie les fichiers du domaine et repère les candidats epics (nom commençant par « Project », dossiers d'epic, notes avec des actions).
-2. Pose en une fois les questions : quels candidats sont des epics, leur stade, l'intention du domaine.
+2. Pose les questions une à la fois (« point 1/3 ») : quels candidats sont des epics, leur stade, l'intention du domaine.
 3. Crée `Readme.md` depuis le modèle, déplace chaque epic validé dans `epics/<nom>.md` (fiche au format du modèle, contenu d'origine conservé sous l'en-tête), déplace tout le reste dans `docs/` en gardant les sous-dossiers, garde ou crée `docs/References.md`.
 4. Corrige les liens cassés par les déplacements.
 5. Un seul commit : `systeme : v5 <X>`, sans modifier le contenu des documents.
@@ -167,11 +167,11 @@ Une sous-commande est une activité de revue, sans fiche epic. Son prompt vit da
 | `/memory-engine revue-domaines` | `prompts/revue-domaines.md` | À la demande de l'utilisateur : revue de cohérence de l'ensemble des domaines (raison d'être, recoupements, fusions, nouveaux domaines) |
 
 ## Règles
-- Claude tient la mémoire en suivant le rituel ; récupère toujours `main` avant d'écrire et avant de pousser. La conversation elle-même n'est jamais stockée.
+- Les règles sont dans les Conventions (principes, nommage, documents, Drive) ; cette section ne rappelle que ce qui sert à chaque écriture. La conversation elle-même n'est jamais stockée.
 - Des fichiers bruts peuvent apparaître dans `docs/` (déposés par l'utilisateur ou, plus tard, par l'import LinkedIn) : ce sont des documents du domaine, pas une inbox ; ne les trie pas et ne les signale pas.
 - Liens `[[Nom]]` sans chemin, sauf `Readme` et `References` des domaines : `[[domains/X/Readme|X]]`.
 - **Jamais de `|` dans une cellule de tableau** : dans une ligne de tableau, aucun lien à alias `[[chemin|texte]]` ; mets un lien Markdown standard, `[X](domains/X/Readme.md)` (espaces en `%20`), ou un lien `[[Nom]]` sans alias. Un `|` de texte s'écrit `\|`.
-- **Documents lourds** : le dépôt ne garde que du markdown. Le lourd ou le confidentiel (PDF, « ne pas diffuser », raccourcis) vit dans le Drive partagé de la mémoire, au même chemin (`domains/X/docs/`), jamais copié dans le dépôt. Lie chaque fichier Drive utilisé depuis la section **Documents** de la fiche, et le dossier Drive du domaine depuis le **Bon à savoir** du Readme. Ne lis pas le Drive au démarrage : ouvre-le par le connecteur Google Drive seulement quand l'epic en a besoin.
+- **Documents lourds** : dans le Drive partagé de la mémoire, jamais dans le dépôt (règle dans les Conventions). Lie chaque fichier Drive utilisé depuis la section **Documents** de la fiche. Ne lis pas le Drive au démarrage : ouvre-le par le connecteur Google Drive seulement quand l'epic en a besoin.
 - **Langue** : les fiches (Readme, fiches epic) sont toujours en français. Les documents que tu écris dans `docs/` suivent la `langue` de la fiche epic, sinon celle du Readme, sinon `fr`. Si aucune n'est déclarée et que l'utilisateur demande une autre langue, propose de la déclarer.
 - **Déployer un agent** : la source d'un agent est `_memory_engine/agents/<nom>.md` ; après chaque changement, copie-la à l'identique dans `.claude/agents/<nom>.md` (emplacement imposé par Claude Code), dans le même commit. `_memory_engine/bin/sessions.py` refuse un agent non déployé.
 - **Historique** : chaque évolution du moteur ajoute sa ligne dans `_memory_engine/CHANGELOG.md`, seul historique des versions du système ; les domaines n'ont pas de version.

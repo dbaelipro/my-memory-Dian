@@ -3,7 +3,8 @@
 
 Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
 
-- SESSIONS.md : une ligne par epic en collecte ou actif, avec sa phase et le lien de sa session Claude ;
+- SESSIONS.md : une ligne par epic en collecte ou actif, triée par `poids` (0 = le plus important, jusqu'à 1000),
+  avec sa phase et le lien de sa session Claude ;
   puis, dans « En maintenance », les epics en monitoring qui ont un lien de session.
   Le fichier n'est réécrit (et `maj` changé) que si son contenu change.
 - Vérifications (code retour 1 si l'une échoue) :
@@ -11,8 +12,9 @@ Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
     (la barre verticale coupe la colonne) ;
   - un seul epic actif (launching, running, closing) par domaine, sauf plafond déclaré par
     `max_epics_actifs: N` dans le frontmatter du Readme du domaine ;
-  - chaque epic listé a un lien `session` ;
+  - chaque epic listé a un lien `session` et un `poids` entier de 0 à 1000 ;
   - chaque agent de `_memory_engine/agents/` est déployé à l'identique dans `.claude/agents/`.
+- Alerte, sans bloquer : plus de MAX_ACTIVE_ALERT epics actifs sur tout le brain.
 Le dossier `linkedin/` n'est jamais lu.
 """
 import re
@@ -27,6 +29,8 @@ SESSIONS = ROOT / "SESSIONS.md"
 LISTED = ["collecting", "launching", "running", "closing"]
 MAINTENANCE = "monitoring"
 ACTIVE = {"launching", "running", "closing"}
+MAX_ACTIVE_ALERT = 5
+NO_WEIGHT = 10_000
 PIPED_LINK = re.compile(r"\[\[[^\]\n]*(?<!\\)\|[^\]\n]*\]\]")
 
 
@@ -50,15 +54,20 @@ def open_projects(phases=LISTED):
     """Epics des phases données, par domaine : (domaine, fiche, frontmatter)."""
     out = []
     for domain in sorted((ROOT / "domains").iterdir(), key=lambda p: p.name.lower()):
-        if not (domain / "projects").is_dir():
+        if not (domain / "epics").is_dir():
             continue
         for f in sorted(domain.glob("epics/*.md"), key=lambda p: p.name.lower()):
             meta = frontmatter(f.read_text(encoding="utf-8"))
             if meta.get("phase") in phases:
                 out.append((domain.name, f, meta))
-    order = ["launching", "running", "closing", "collecting", MAINTENANCE]
-    out.sort(key=lambda p: (p[0].lower(), order.index(p[2]["phase"]), p[1].name.lower()))
+    out.sort(key=lambda p: (weight(p[2]), p[0].lower(), p[1].name.lower()))
     return out
+
+
+def weight(meta):
+    """`poids` de l'epic (0 = le plus important) ; absent ou invalide : en fin de liste."""
+    value = meta.get("poids", "")
+    return int(value) if value.isdigit() and int(value) <= 1000 else NO_WEIGHT
 
 
 def max_active(domain):
@@ -73,12 +82,13 @@ def has_session(meta):
 
 
 def render(maj, projects, maintained):
-    table = ["| Domaine | Epic | Phase | Session Claude | Maj |", "|---|---|---|---|---|"]
+    table = ["| Poids | Domaine | Epic | Phase | Session Claude | Maj |", "|---|---|---|---|---|---|"]
     for domain, f, meta in projects:
         session = f"[rouvrir]({meta['session']})" if has_session(meta) else "—"
-        table.append(f"| {domain} | {link(cell(f.stem), f)} | {meta['phase']} | {session} | {meta.get('maj', '—')} |")
+        poids = meta.get("poids") or "—"
+        table.append(f"| {poids} | {domain} | {link(cell(f.stem), f)} | {meta['phase']} | {session} | {meta.get('maj', '—')} |")
     if not projects:
-        table.append("| — | Aucun epic en cours | — | — | — |")
+        table.append("| — | — | Aucun epic en cours | — | — | — |")
     if maintained:
         table += ["", "## En maintenance", "", "| Domaine | Epic | Session Claude | Maj |", "|---|---|---|---|"]
         for domain, f, meta in maintained:
@@ -86,7 +96,7 @@ def render(maj, projects, maintained):
     return "\n".join([
         "---", "type: racine", f"maj: {maj}", "---", "# Sessions", "",
         "<!-- Généré par _memory_engine/bin/sessions.py (ouverture, grande étape, fermeture) : "
-        "ne pas modifier à la main. Une ligne par epic en collecte ou actif, avec sa phase et le lien de sa session Claude ; "
+        "ne pas modifier à la main. Une ligne par epic en collecte ou actif, triée par poids (0 = le plus important), avec sa phase et le lien de sa session Claude ; "
         "les epics en maintenance à part. -->",
         "", *table, ""])
 
@@ -99,6 +109,8 @@ def check(projects):
             per_domain.setdefault(domain, []).append(f.stem)
         if not has_session(meta):
             problems.append(f"{f.relative_to(ROOT)} : epic {meta['phase']} sans lien `session`")
+        if weight(meta) == NO_WEIGHT:
+            problems.append(f"{f.relative_to(ROOT)} : `poids` absent ou invalide (entier de 0 à 1000, 0 = le plus important)")
     for domain, names in per_domain.items():
         limit = max_active(domain)
         if len(names) > limit:
@@ -132,12 +144,15 @@ def main():
     else:
         SESSIONS.write_text(render(today, projects, maintained), encoding="utf-8")
         print("SESSIONS.md : mis à jour")
+    active = [f"{d}/{f.stem}" for d, f, meta in projects if meta["phase"] in ACTIVE]
+    if len(active) > MAX_ACTIVE_ALERT:
+        print(f"Alerte : {len(active)} epics actifs sur tout le brain (plus de {MAX_ACTIVE_ALERT}) : {', '.join(active)}")
     problems = check(projects)
     if problems:
         print("À corriger avant le commit :")
         print("\n".join(f"- {p}" for p in problems))
         return 1
-    print("Vérifications : epics actifs sous le plafond de chaque domaine, sessions renseignées, tableaux corrects")
+    print("Vérifications : epics actifs sous le plafond de chaque domaine, sessions et poids renseignés, tableaux corrects")
     return 0
 
 

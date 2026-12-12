@@ -2,6 +2,7 @@
 type: epic
 domaine: "[[domains/MyCareer/Readme|MyCareer]]"
 phase: collecting
+poids: 500
 maj: 2026-12-10
 session: https://claude.ai/code/session_exemple06
 ---

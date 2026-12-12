@@ -2,6 +2,7 @@
 type: epic
 domaine: "[[domains/TechEngineering/Readme|TechEngineering]]"
 phase: running
+poids: 200
 maj: 2026-12-11
 session: https://claude.ai/code/session_exemple03
 ---
