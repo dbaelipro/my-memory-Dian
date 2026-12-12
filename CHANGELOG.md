@@ -1,0 +1,38 @@
+# Notes de version
+
+Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilisent. Le détail version par version, correctifs compris, est dans [`_memory_engine/CHANGELOG.md`](_memory_engine/CHANGELOG.md). Pour mettre votre mémoire à jour, voir [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur).
+
+## 1.1 — Le second cerveau (2026-12-12)
+
+Version 1.1.0. La mémoire ne suit plus seulement vos epics : elle garde aussi ce que vous apprenez des autres.
+
+**Nouveautés**
+- **Vos sources, rangées par domaine.** Un article, un talk, un Google Doc ou un post qui vous apprend quelque chose se range dans `domains/<Domaine>/docs/biblio/`, une note par source, sans résumé à la capture. C'est la méthode Building a Second Brain (Tiago Forte) : GTD pour les epics, le second cerveau pour les connaissances.
+- **Consolidation progressive.** Quand un epic se sert d'une note, Claude y ajoute une couche, une seule à la fois : gras, puis surlignage, puis résumé avec vos mots. Une idée qui revient dans plusieurs sources devient une note de concept dans `docs/`.
+- **Nouveau skill `second-brain`** : capture, rangement, consolidation et recherche dans un domaine. La méthode complète est dans `domains/MyMemoryEngine/docs/Méthode de rangement des sources.md`.
+- **Collecte LinkedIn en deux temps.** La collecte dépose les posts dans `linkedin/`, un point de stockage. Ensuite, depuis HOME, vous rangez un domaine à la fois dans son `docs/biblio/`. Le registre `linkedin/registre.md` garantit qu'un post vu n'est jamais réimporté.
+- **Revue hebdomadaire planifiée (option).** Chaque samedi, une tâche Claude Code écrit `REVUE.md` : messages en attente, epics actifs, avancées de la semaine, dispersion, signaux.
+- **Conversation Home d'un domaine (option).** Une conversation hors epic pour les questions et les notes sans fiche, avec son lien dans le champ `home` du Readme. Elle est distincte de HOME, l'accueil de toute la mémoire.
+- **Poids des epics.** Chaque epic porte un `poids` de 0 à 1000 (0 = le plus important). `SESSIONS.md` est trié dessus, et une alerte se déclenche au-delà de cinq epics actifs.
+- **Standards.** `_memory_engine/standards/standard-standard.md` explique comment écrire la meilleure façon connue de faire une tâche.
+- Claude fait sans attendre ce qui est évident et réversible, puis le résume. Seuls les passages de phase et les choix qui changent votre objectif attendent votre accord.
+
+**Pour passer de 1.0 à 1.1**
+- Lancez le prompt [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur) dans HOME.
+- Ajoutez le skill `second-brain` à votre compte, et réinstallez `memory-engine`, qui a changé.
+- Donnez un `poids` à chacun de vos epics en cours ou en collecte : `sessions.py` le demande.
+- Si vous utilisez la collecte LinkedIn, lancez `python3 _memory_engine/bin/linkedin.py register` une fois : l'ancien `linkedin/ignores.md` est alors fusionné dans le registre.
+
+**Exemples** : TechEngineering montre une source consolidée, une source brute et la note de concept qui les relie.
+
+## 1.0 — Le modèle initial (2026-12-11)
+
+Versions 1.0.0 et 1.0.1. La première version publique.
+
+- **Un domaine par projet Claude, un epic par conversation.** Chaque epic a sa fiche, avec un objectif, des critères de succès, une seule prochaine action et un journal. Il passe par les phases `collecting`, `launching`, `running`, `closing` et `monitoring`, chacune validée par vous.
+- **Un closing obligatoire** : mesure du succès, apprentissages, manques. C'est là que le Readme du domaine se consolide.
+- **La conversation HOME** : le tableau de bord (`HOME.md`) avec vos priorités, vos accès et les messages reçus. Elle installe le système, puis veille au focus d'ensemble.
+- **Des messages entre domaines**, par la section Messages des Readme et de `HOME.md`.
+- **L'installation par un prompt**, puis cinq messages de bienvenue dans HOME : domaines, Google Drive, LinkedIn, message entre domaines, bilan.
+- **Des options** : Google Drive pour les documents lourds, collecte LinkedIn par Claude dans Chrome, skill de relecture `content-review`, lecture dans Obsidian.
+- **Trois domaines d'exemple fictifs** : MyCareer, TechEngineering et PersonalTrips.

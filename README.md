@@ -81,7 +81,7 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 
 ```text
 Cette conversation est HOME. Installe MyMemoryEngine dans ce dépôt vide, sans rien me demander :
-1. Clone https://github.com/dbaelipro/my-memory-Dian à côté, et copie son contenu dans ce dépôt, sauf .git/, LICENSE et les domaines d'exemple (domains/MyCareer, domains/TechEngineering, domains/PersonalTrips).
+1. Clone https://github.com/dbaelipro/my-memory-Dian à côté, et copie son contenu dans ce dépôt, sauf .git/, LICENSE, CHANGELOG.md (les notes de version du modèle) et les domaines d'exemple (domains/MyCareer, domains/TechEngineering, domains/PersonalTrips).
 2. Remplace partout <votre-compte>/<votre-memoire> par le nom complet de ce dépôt (propriétaire/nom), puis <votre-memoire> seul par son nom.
 3. Dans HOME.md, vide les priorités d'exemple et la ligne « À ne pas travailler », et mets le lien de cette session dans « Accès ». Dans README.md, retire la ligne des domaines d'exemple de « Pour aller plus loin ». Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
 4. Fabrique un ZIP par skill : _memory_engine/skills/memory-engine/ (en memory-engine/ à la racine du ZIP) et _memory_engine/skills/second-brain/ (en second-brain/), et donne-les-moi à télécharger.
@@ -173,7 +173,7 @@ Une tâche planifiée Claude Code relit la mémoire chaque samedi matin et écri
 Le modèle évolue. Votre copie, elle, ne bouge pas toute seule. Pour récupérer une nouvelle version, collez ce prompt dans HOME :
 
 ```text
-Mets à jour le moteur de ma mémoire depuis le modèle https://github.com/dbaelipro/my-memory-Dian. Clone-le à côté, compare sa version (_memory_engine/CHANGELOG.md) à la mienne, puis présente-moi les différences de _memory_engine/, .claude/agents/ et CLAUDE.md, une par une. Garde mes adaptations : le nom de mon dépôt, mes règles de classement LinkedIn, et tout ce que mes epics de MyMemoryEngine ont changé. Ne touche jamais à domains/, HOME.md, SESSIONS.md ni linkedin/. Une fois mes choix faits, lance python3 _memory_engine/bin/sessions.py, fais un commit « systeme : mise à jour du moteur v<N> » et pousse. Si un skill a changé, fabrique son ZIP pour que je le réinstalle.
+Mets à jour le moteur de ma mémoire depuis le modèle https://github.com/dbaelipro/my-memory-Dian. Clone-le à côté, compare sa version (_memory_engine/CHANGELOG.md) à la mienne, lis ses notes de version (CHANGELOG.md à la racine du modèle) et suis leurs étapes de passage, puis présente-moi les différences de _memory_engine/, .claude/agents/ et CLAUDE.md, une par une. Garde mes adaptations : le nom de mon dépôt, mes règles de classement LinkedIn, et tout ce que mes epics de MyMemoryEngine ont changé. Ne touche jamais à domains/, HOME.md, SESSIONS.md ni linkedin/. Une fois mes choix faits, lance python3 _memory_engine/bin/sessions.py, fais un commit « systeme : mise à jour du moteur v<N> » et pousse. Si un skill a changé, fabrique son ZIP pour que je le réinstalle.
 ```
 
 ## Tester et faire un retour
@@ -186,6 +186,7 @@ Notez au fil de l'eau chaque endroit où vous hésitez, attendez ou devinez, pui
 
 - [Guide](_memory_engine/Guide.md) : comment ça marche, structure, architecture, extensions, limites.
 - [Conventions](_memory_engine/Conventions.md) : les règles, qui priment sur le skill.
+- [Notes de version](https://github.com/dbaelipro/my-memory-Dian/blob/main/CHANGELOG.md) : les grandes étapes du modèle et comment passer de l'une à l'autre.
 - Les domaines d'exemple, absents de votre copie : [MyCareer](domains/MyCareer/Readme.md), [TechEngineering](https://github.com/dbaelipro/my-memory-Dian/blob/main/domains/TechEngineering/Readme.md), [PersonalTrips](domains/PersonalTrips/Readme.md), et le [tableau de bord HOME](HOME.md) qui va avec.
 
 ## Licence
