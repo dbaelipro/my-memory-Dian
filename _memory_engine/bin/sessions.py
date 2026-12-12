@@ -6,7 +6,7 @@ Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
 - SESSIONS.md : une ligne par epic en collecte ou actif, triée par `poids` (0 = le plus important, jusqu'à 1000),
   avec sa phase et le lien de sa session Claude ;
   puis, dans « En maintenance », les epics en monitoring qui ont un lien de session ;
-  puis, dans « Carnets des domaines », le lien `carnet` du Readme de chaque domaine qui en a un.
+  puis, dans « Conversations Home », le lien `home` du Readme de chaque domaine qui en a un.
   Le fichier n'est réécrit (et `maj` changé) que si son contenu change.
 - Vérifications (code retour 1 si l'une échoue) :
   - aucune ligne de tableau ne contient un lien à alias `[[chemin|texte]]`
@@ -83,10 +83,10 @@ def has_session(meta):
 
 
 def homes():
-    """Carnets des domaines : (domaine, Readme, lien), d'après le champ `carnet` du Readme."""
+    """Conversations Home des domaines : (domaine, Readme, lien), d'après le champ `home` du Readme."""
     out = []
     for readme in sorted((ROOT / "domains").glob("*/Readme.md"), key=lambda p: p.parent.name.lower()):
-        url = frontmatter(readme.read_text(encoding="utf-8")).get("carnet", "")
+        url = frontmatter(readme.read_text(encoding="utf-8")).get("home", "")
         if url.startswith("https://"):
             out.append((readme.parent.name, readme, url))
     return out
@@ -106,7 +106,7 @@ def render(maj, projects, maintained):
             table.append(f"| {domain} | {link(cell(f.stem), f)} | [rouvrir]({meta['session']}) | {meta.get('maj', '—')} |")
     home_rows = homes()
     if home_rows:
-        table += ["", "## Carnets des domaines", "", "| Domaine | Session Claude |", "|---|---|"]
+        table += ["", "## Conversations Home", "", "| Domaine | Session Claude |", "|---|---|"]
         for domain, readme, url in home_rows:
             table.append(f"| {link(domain, readme)} | [rouvrir]({url}) |")
     return "\n".join([

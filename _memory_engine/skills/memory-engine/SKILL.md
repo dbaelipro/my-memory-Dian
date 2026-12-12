@@ -1,6 +1,6 @@
 ---
 name: memory-engine
-description: À utiliser dès le premier message de toute conversation dans un projet Claude de domaine de l'utilisateur, même sans /memory-engine. Relie la conversation à sa fiche dans la mémoire (dépôt <votre-compte>/<votre-memoire>) et la mène à travers les phases ; conversation Carnet, HOME, mise au carré.
+description: À utiliser dès le premier message de toute conversation dans un projet Claude de domaine de l'utilisateur, même sans /memory-engine. Relie la conversation à sa fiche dans la mémoire (dépôt <votre-compte>/<votre-memoire>) et la mène à travers les phases ; conversation Home, HOME, mise au carré.
 ---
 
 # Mémoire : conversation ↔ epic
@@ -30,7 +30,7 @@ Sans la commande aussi : dès le premier message d'une conversation dans un proj
 - Si l'argument est `HOME`, c'est la conversation HOME : passe directement à la section 9, sans demander de domaine ni d'epic.
 - Si l'argument est une **sous-commande** (section 12, par exemple `revue-domaines`), exécute-la au lieu de démarrer un epic.
 - Epic Y : le nom passé après la commande ; à défaut, le nom de la conversation donné dans le premier message ; sinon, à demander. Claude ne voit pas le nom de la conversation.
-- **Conversation Carnet** : une conversation hors epic du domaine (questions, notes, sans fiche) est son Carnet. Note son lien dans le champ `carnet` du frontmatter du Readme s'il est vide ou a changé ; elle range ce qu'elle produit dans `docs/`, les idées et les messages, sans fiche epic.
+- **Conversation Home** : une conversation hors epic du domaine (questions, notes, sans fiche) est sa Home. Note son lien dans le champ `home` du frontmatter du Readme s'il est vide ou a changé ; elle range ce qu'elle produit dans `docs/`, les idées et les messages, sans fiche epic.
 - Domaine X : le nom du projet Claude auquel la session est rattachée ; sinon, à demander. Confirme-le avec l'utilisateur.
 - Lis la section **Priorités** de `HOME.md`. Si Y n'est pas la priorité 1, ou figure dans « À ne pas travailler », dis-le en une ligne en citant la priorité 1, puis laisse l'utilisateur décider : c'est un avertissement, pas un blocage.
 - Lis la section **Cadrage** de `domains/X/Readme.md` si elle existe, et applique-la avant tout le reste, pendant toute la conversation.

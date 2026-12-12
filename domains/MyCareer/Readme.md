@@ -1,6 +1,6 @@
 ---
 type: domaine
-carnet: https://claude.ai/code/session_exemple08
+home: https://claude.ai/code/session_exemple08
 langue: fr
 maj: 2026-12-11
 ---

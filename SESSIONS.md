@@ -21,7 +21,7 @@ maj: 2026-12-12
 | MyCareer | [01-CV](domains/MyCareer/epics/01-CV.md) | [rouvrir](https://claude.ai/code/session_exemple01) | 2026-11-20 |
 | PersonalTrips | [01-Lisbonne2026](domains/PersonalTrips/epics/01-Lisbonne2026.md) | [rouvrir](https://claude.ai/code/session_exemple07) | 2026-05-20 |
 
-## Carnets des domaines
+## Conversations Home
 
 | Domaine | Session Claude |
 |---|---|

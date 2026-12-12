@@ -27,7 +27,7 @@ flowchart LR
 > - **1 projet Claude = 1 domaine** : le dossier `domains/X/`, au même nom exact.
 > - **1 conversation Claude = 1 epic du domaine** : sa fiche `domains/X/epics/Y.md`, au même nom exact. Un epic est un travail avec un objectif, des critères de succès et une fin.
 >
-> - En option, **1 conversation Carnet par domaine**, hors epic, pour les questions et les notes sans fiche : son lien va dans le champ `carnet` du Readme du domaine.
+> - En option, **1 conversation Home par domaine**, hors epic, pour les questions et les notes sans fiche : son lien va dans le champ `home` du Readme du domaine. À ne pas confondre avec **HOME**, la conversation d'accueil de toute la mémoire.
 >
 > Tout le système tient sur ces correspondances.
 

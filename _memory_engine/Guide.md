@@ -59,7 +59,7 @@ Un domaine peut lire les autres, en lecture seule. Pour leur écrire, il ajoute 
 ### Ce que vous voyez
 
 - `HOME.md` : vos priorités, vos accès et les messages reçus, tenus par la conversation HOME. `README.md` décrit la mémoire.
-- `SESSIONS.md` : les epics en cours, triés par `poids` (0 = le plus important), avec un lien pour rouvrir la session Claude de chacun, et les conversations Carnet des domaines.
+- `SESSIONS.md` : les epics en cours, triés par `poids` (0 = le plus important), avec un lien pour rouvrir la session Claude de chacun, et les conversations Home des domaines.
 - `REVUE.md` : la revue hebdomadaire du samedi, si vous l'avez planifiée.
 - `domains/X/Readme.md` : la fiche d'un domaine, en trois parties (état de l'art, manques et idées, bon à savoir).
 
