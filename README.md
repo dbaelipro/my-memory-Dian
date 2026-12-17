@@ -94,8 +94,8 @@ Pas de secrets (mots de passe, clés, jetons), pas de données internes d'un emp
 |---|---|---|
 | Claude Code (web, ordinateur ou mobile) | Oui | Inclus dans les abonnements Claude payants |
 | Application GitHub de Claude, sur votre dépôt | Oui | [github.com/apps/claude](https://github.com/apps/claude) |
-| Skill `memory-engine` | Oui | claude.ai, **Plugins**, **Add**, **Upload** (ou **Customize**, **Skills**, **+**, **Upload a skill**) : le ZIP que fabrique le prompt d'installation |
-| Skill `second-brain` | Recommandé | Comme `memory-engine`, avec le second ZIP que fabrique le prompt d'installation |
+| Skill `memory-engine` | Oui | claude.ai, **Plugins**, **Add**, **Upload** (ou **Customize**, **Skills**, **+**, **Upload a skill**) : le ZIP que fabrique Claude à l'installation |
+| Skill `second-brain` | Recommandé | Comme `memory-engine`, avec le second ZIP |
 | Connecteur Google Drive | Option Drive | Réglages de Claude, connecteurs |
 | Claude dans Chrome (extension) | Option collecte LinkedIn | Chrome Web Store, sur l'ordinateur qui fait la collecte |
 | Skill `personal-monitoring` | Option veille | Comme `memory-engine` : au plus trois sujets par jour, d'après vos projets en cours |
@@ -105,22 +105,16 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 
 ## Installation minimale
 
-1. **Créez un dépôt GitHub vide et privé** pour votre mémoire (par exemple `ma-memoire`), sans README ni licence. Ne clonez ni ne forkez ce modèle : Claude y copie ce qu'il faut à l'étape 3, sans les areas d'exemple.
-2. **Installez l'application GitHub de Claude** sur ce dépôt.
-3. **Ouvrez la conversation Main** : une session Claude Code nommée `Main`, avec votre dépôt attaché ([claude.ai/code](https://claude.ai/code)). Collez-y le prompt d'installation ci-dessous.
-4. **Ajoutez les ZIP des skills** que Claude vous donne à votre compte Claude (tableau ci-dessus).
-5. **Revenez dans Main** et tapez `/memory-engine Main` : la suite se fait par les premiers pas ci-dessous.
-
-### Prompt d'installation
+1. **Créez un dépôt GitHub vide et privé** pour votre mémoire (par exemple `ma-memoire`), sans README ni licence, et **installez-y l'application GitHub de Claude**. Ne clonez ni ne forkez ce modèle : Claude y copie ce qu'il faut, sans les areas d'exemple.
+2. **Ouvrez la conversation Main** : une session Claude Code nommée `Main`, avec votre dépôt attaché ([claude.ai/code](https://claude.ai/code)). Collez-y cette seule ligne :
 
 ```text
-Cette conversation est Main. Installe MyMemoryEngine dans ce dépôt vide, sans rien me demander :
-1. Clone https://github.com/dbaelipro/my-memory-Dian à côté, et copie son contenu dans ce dépôt, sauf .git/, LICENSE, CHANGELOG.md (les notes de version du modèle) et les areas d'exemple (areas/MyCareer, areas/TechEngineering, areas/PersonalTrips).
-2. Remplace partout <votre-compte>/<votre-memoire> par le nom complet de ce dépôt (propriétaire/nom), puis <votre-memoire> seul par son nom. Dans _memory_engine/settings.md, ajuste la langue si besoin.
-3. Dans MAIN.md, vide les priorités d'exemple, la ligne « À ne pas travailler » et l'Inbox d'exemple, et mets le lien de cette session dans « Accès ». Dans README.md, retire la ligne des areas d'exemple de « Pour aller plus loin ». Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
-4. Fabrique un ZIP par skill : _memory_engine/skills/memory-engine/ (en memory-engine/ à la racine du ZIP) et _memory_engine/skills/second-brain/ (en second-brain/), et donne-les-moi à télécharger.
-Termine en me disant d'ajouter ces ZIP à mon compte Claude, puis de revenir ici taper /memory-engine Main.
+Clone https://github.com/dbaelipro/my-memory-dian à côté et suis son INSTALL.md.
 ```
+
+3. **Suivez ce que Claude vous dit à la fin** : ajouter les deux ZIP de skills à votre compte, puis revenir dans Main taper `/memory-engine Main`.
+
+Tout ce que Claude fait est écrit dans [INSTALL.md](INSTALL.md) : copie du modèle, personnalisation, nettoyage des exemples, premier commit et fabrication des ZIP.
 
 ## Premiers pas
 
@@ -150,7 +144,7 @@ Un article, un talk, un Google Doc ou un post qui vous apprend quelque chose est
 - **Notes de concept** : quand une idée revient dans au moins deux sources, Claude propose une note de concept dans `docs/`, avec vos mots et un lien vers chaque source.
 - **Chercher** : « que sait cette area sur X ? » ; Claude cherche dans le dépôt cloné, d'abord dans l'area, puis dans les autres.
 
-Exemple dans TechEngineering : une [source consolidée](https://github.com/dbaelipro/my-memory-Dian/blob/main/areas/TechEngineering/docs/resources/2026-11-20-donner-un-critere-d-arret-a-un-agent.md), une [source brute](https://github.com/dbaelipro/my-memory-Dian/blob/main/areas/TechEngineering/docs/resources/2026-12-02-ecrire-les-tests-avant-de-deleguer.md) et la [note de concept](https://github.com/dbaelipro/my-memory-Dian/blob/main/areas/TechEngineering/docs/Tests%20d'abord%2C%20puis%20l'agent.md) qui les relie. La méthode complète : [Source filing method](areas/MyMemoryEngine/docs/Source%20filing%20method.md) ; la pratique : [standard-second-brain-practice](areas/MyMemoryEngine/docs/standards/standard-second-brain-practice.md) et [standard-gtd-practice](areas/MyMemoryEngine/docs/standards/standard-gtd-practice.md).
+Exemple dans TechEngineering : une [source consolidée](https://github.com/dbaelipro/my-memory-dian/blob/main/areas/TechEngineering/docs/resources/2026-11-20-donner-un-critere-d-arret-a-un-agent.md), une [source brute](https://github.com/dbaelipro/my-memory-dian/blob/main/areas/TechEngineering/docs/resources/2026-12-02-ecrire-les-tests-avant-de-deleguer.md) et la [note de concept](https://github.com/dbaelipro/my-memory-dian/blob/main/areas/TechEngineering/docs/Tests%20d'abord%2C%20puis%20l'agent.md) qui les relie. La méthode complète : [Source filing method](areas/MyMemoryEngine/docs/Source%20filing%20method.md) ; la pratique : [standard-second-brain-practice](areas/MyMemoryEngine/docs/standards/standard-second-brain-practice.md) et [standard-gtd-practice](areas/MyMemoryEngine/docs/standards/standard-gtd-practice.md).
 
 ## Options
 
@@ -209,21 +203,21 @@ La revue de GTD, en deux temps :
 Le modèle évolue. Votre copie, elle, ne bouge pas toute seule. Pour récupérer une nouvelle version, collez ce prompt dans Main :
 
 ```text
-Mets à jour le moteur de ma mémoire depuis le modèle https://github.com/dbaelipro/my-memory-Dian. Clone-le à côté, compare sa version (_memory_engine/CHANGELOG.md) à la mienne, lis ses notes de version (CHANGELOG.md à la racine du modèle) et suis leurs étapes de passage, puis présente-moi les différences de _memory_engine/, .claude/agents/ et CLAUDE.md, une par une. Garde mes adaptations : le nom de mon dépôt, mes règles de classement LinkedIn, et tout ce que mes projets de MyMemoryEngine ont changé. Ne touche jamais au contenu de areas/, ni à MAIN.md, SESSIONS.md ou sources/, sauf pour suivre une étape de passage des notes de version. Une fois mes choix faits, lance python3 _memory_engine/bin/sessions.py, fais un commit « systeme : mise à jour du moteur v<N> » et pousse. Si un skill a changé, fabrique son ZIP pour que je le réinstalle.
+Mets à jour le moteur de ma mémoire depuis le modèle https://github.com/dbaelipro/my-memory-dian. Clone-le à côté, compare sa version (_memory_engine/CHANGELOG.md) à la mienne, lis ses notes de version (CHANGELOG.md à la racine du modèle) et suis leurs étapes de passage, puis présente-moi les différences de _memory_engine/, .claude/agents/ et CLAUDE.md, une par une. Garde mes adaptations : le nom de mon dépôt, mes règles de classement LinkedIn, et tout ce que mes projets de MyMemoryEngine ont changé. Ne touche jamais au contenu de areas/, ni à MAIN.md, SESSIONS.md ou sources/, sauf pour suivre une étape de passage des notes de version. Une fois mes choix faits, lance python3 _memory_engine/bin/sessions.py, fais un commit « systeme : mise à jour du moteur v<N> » et pousse. Si un skill a changé, fabrique son ZIP pour que je le réinstalle.
 ```
 
 ## Tester et faire un retour
 
 Le premier test est réussi si une personne qui découvre le dépôt va, **sans aide**, d'un compte Claude vierge à son premier projet en `running`, en moins de 30 minutes, et sait ensuite retrouver la conversation Main et rouvrir son projet.
 
-Notez au fil de l'eau chaque endroit où vous hésitez, attendez ou devinez, puis ouvrez une [issue](https://github.com/dbaelipro/my-memory-Dian/issues) : ce qui était clair, ce qui ne l'était pas, ce qui a bloqué.
+Notez au fil de l'eau chaque endroit où vous hésitez, attendez ou devinez, puis ouvrez une [issue](https://github.com/dbaelipro/my-memory-dian/issues) : ce qui était clair, ce qui ne l'était pas, ce qui a bloqué.
 
 ## Pour aller plus loin
 
 - [Guide](_memory_engine/Guide.md) : comment ça marche, structure, architecture, extensions, limites.
 - [Conventions](_memory_engine/Conventions.md) : les règles, qui priment sur le skill.
-- [Notes de version](https://github.com/dbaelipro/my-memory-Dian/blob/main/CHANGELOG.md) : les grandes étapes du modèle et comment passer de l'une à l'autre.
-- Les areas d'exemple, absentes de votre copie : [MyCareer](areas/MyCareer/Readme.md), [TechEngineering](https://github.com/dbaelipro/my-memory-Dian/blob/main/areas/TechEngineering/Readme.md), [PersonalTrips](areas/PersonalTrips/Readme.md), et le [tableau de bord Main](MAIN.md) qui va avec.
+- [Notes de version](https://github.com/dbaelipro/my-memory-dian/blob/main/CHANGELOG.md) : les grandes étapes du modèle et comment passer de l'une à l'autre.
+- Les areas d'exemple, absentes de votre copie : [MyCareer](areas/MyCareer/Readme.md), [TechEngineering](https://github.com/dbaelipro/my-memory-dian/blob/main/areas/TechEngineering/Readme.md), [PersonalTrips](areas/PersonalTrips/Readme.md), et le [tableau de bord Main](MAIN.md) qui va avec.
 
 ## Licence
 

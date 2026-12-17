@@ -151,7 +151,7 @@ Sur demande seulement, dans une conversation de l'area. Jamais pour `sources/lin
 5. Un seul commit : `systeme : v5 <X>`, sans modifier le contenu des documents.
 
 ## 9. Conversation Main (fichiers racine)
-Si le dépôt n'est pas encore installé (il reste des `<votre-compte>/<votre-memoire>`), Main commence par l'installation : suis le « Prompt d'installation » de `README.md`.
+Si le dépôt n'est pas encore installé (il reste des `<votre-compte>/<votre-memoire>`), Main commence par l'installation : clone https://github.com/dbaelipro/my-memory-dian à côté et suis son `INSTALL.md`.
 La conversation « Main », hors area, est **très légère** : pas de question sur l'area, pas de fiche projet. Elle fait cinq choses, rien d'autre :
 - **contrôler l'ordre des projets** : lire `SESSIONS.md` et la ligne Next des Readme, signaler à l'utilisateur une area sans projet actif ou un ordre à revoir ; elle ne décide rien à la place des conversations de projet ;
 - **collecter les posts LinkedIn**, à la demande de l'utilisateur ou quand la revue hebdomadaire (section 11) signale un retard : lancer l'agent `linkedin-collect` (source `_memory_engine/agents/linkedin-collect.md`, déployé dans `.claude/agents/`, modèle Haiku), qui relève par Claude dans Chrome les posts enregistrés pas encore importés, les écrit directement dans `areas/<Area>/docs/resources/` et pousse un commit par lot ; vérifier son compte rendu. Tâche mécanique : Main reste léger. Il faut l'ordinateur de l'utilisateur allumé, Chrome ouvert et l'extension Claude connectée ;
