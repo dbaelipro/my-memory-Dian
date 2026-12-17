@@ -5,7 +5,7 @@ description: À utiliser dès que l'utilisateur manipule une source de connaissa
 
 # Second cerveau : manipuler les sources
 
-**Version du moteur : 6.0.22.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.23.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 %% v0 (moteur 5.2). Méthode de référence : `areas/MyMemoryEngine/docs/Source filing method.md`, qui prime sur ce skill. Skill métier en inner-sourcing : toute area peut l'améliorer, à la demande de l'utilisateur. %%
 

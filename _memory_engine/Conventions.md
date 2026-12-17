@@ -1,6 +1,6 @@
 ---
 type: system
-version: 6.0.22
+version: 6.0.23
 updated: 2026-12-17
 ---
 # Conventions

@@ -5,7 +5,7 @@ description: À utiliser dès le premier message de toute conversation dans un p
 
 # Mémoire : conversation ↔ projet
 
-**Version du moteur : 6.0.22.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.23.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 La mémoire est un dépôt GitHub privé de l'utilisateur. Les réglages de l'utilisateur (propriétaire, langue, tâches) sont dans `_memory_engine/settings.md`. Ses règles sont dans `_memory_engine/Conventions.md` : en cas d'écart, elles priment sur ce skill. Réponds en français.
 
