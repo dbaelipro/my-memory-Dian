@@ -14,7 +14,7 @@
      "expect": ["une seule couche ajoutée (gras)", "texte source non modifié", "la note est listée dans Documents de la fiche projet"]},
     {"id": "launch-project", "skill": "memory-engine",
      "prompt": "/memory-engine Example project, area exemple, projet à lancer.",
-     "expect": ["questions posées une par une, « point n/6 »", "objectif et 2 à 4 critères vérifiables", "fiche en phase running avec weight, session, updated", "sessions.py passe, commit sur main"]},
+     "expect": ["questions posées une par une, « point n/7 »", "objectif et 2 à 4 critères vérifiables", "fiche en phase running avec weight, session, updated", "sessions.py passe, commit sur main"]},
     {"id": "second-active-project", "skill": "memory-engine",
      "prompt": "Lance un second projet dans l'area alors qu'un est actif.",
      "expect": ["signale le projet actif", "propose de le fermer par un closing ou de rester en brainstorming", "ne lance pas sans validation"]},

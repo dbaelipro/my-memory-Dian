@@ -2,8 +2,9 @@
 type: project
 area: "[[_memory_engine/model/example/Readme|Exemple]]"
 phase: brainstorming
+weight: 900
 updated: 2026-11-02
-session: 
+session: https://claude.ai/code/session_<id>
 ---
 # Example idea
 

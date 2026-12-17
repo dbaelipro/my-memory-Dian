@@ -4,7 +4,7 @@ area: "[[_memory_engine/model/example/Readme|Exemple]]"
 phase: brainstorming
 weight: 500
 updated: 2026-11-10
-session: 
+session: https://claude.ai/code/session_<id>
 ---
 # Example pending project
 

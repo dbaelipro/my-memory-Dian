@@ -25,7 +25,7 @@ Apprentissages de Example project précédent (AAAA-MM-JJ) :
 
 | Projet | Phase | Prochaine action | Maj |
 |---|---|---|---|
-| [[Example project]] | running | Rédiger le plan en trois parties | 2026-11-14 |
+| [[Example project]] | organizing | Rédiger le plan en trois parties | 2026-11-14 |
 | [[Example pending project]] | brainstorming | Lister les trois options | 2026-11-10 |
 | [[Example idea]] | brainstorming | — | 2026-11-02 |
 

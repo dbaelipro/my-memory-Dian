@@ -5,7 +5,7 @@ description: À utiliser pour la veille quotidienne de l'utilisateur (tâche pla
 
 # Veille personnelle
 
-**Version du moteur : 6.0.24.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.26.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 %% v0 (moteur 6.0.8). Remplace la procédure provisoire de la tâche « Veille quotidienne ». %%
 

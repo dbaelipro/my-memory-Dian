@@ -5,7 +5,7 @@ description: À utiliser dès que l'utilisateur manipule une source de connaissa
 
 # Second cerveau : manipuler les sources
 
-**Version du moteur : 6.0.24.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.26.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 %% v0 (moteur 5.2). Méthode de référence : `areas/MyMemoryEngine/docs/Source filing method.md`, qui prime sur ce skill. Skill métier en inner-sourcing : toute area peut l'améliorer, à la demande de l'utilisateur. %%
 
@@ -25,12 +25,12 @@ Building a Second Brain (Tiago Forte), seule méthode des connaissances ; GTD re
 3. **Doublon** (étape 3/5) : cherche l'URL dans `areas/*/docs/resources/` (et, pour LinkedIn, `python3 _memory_engine/bin/linkedin.py known`). Si elle y est, dis où, et passe directement à « Quand un projet se sert d'une source ».
 4. **Écrire** (étape 4/5), selon le type :
    - **Post LinkedIn** : ne l'écris pas à la main. Dis à l'utilisateur de l'enregistrer sur LinkedIn : la collecte (agent `linkedin-collect`) le prendra et le rangera directement dans `docs/resources/` de l'area.
-   - **Page web, article, newsletter** : lis la page ; écris `areas/X/docs/resources/AAAA-MM-JJ-<slug>.md` avec le texte de l'article (ou des extraits si la page ne se lit pas en entier, en le disant).
+   - **Page web, article, newsletter** : lis la page ; écris `areas/X/docs/resources/AAAA-MM-JJ-<slug>.md` avec le texte de l'article (ou des extraits si la page ne se lit pas en entier, en le disant). Si la page est illisible (accès payant, contenu chargé par script), n'écris rien : dis-le et demande le texte, ou une autre source.
    - **Google Doc, Sheet, Slides** : lis-le par le connecteur Google Drive ; ne recopie jamais son contenu dans le dépôt ; écris une fiche dans `docs/resources/` : lien, ce que c'est, pourquoi on le garde.
    - **PDF, livre, document lourd ou « ne pas diffuser »** : il vit dans le Drive partagé (`areas/<Area>/docs/`) ; fiche dans `docs/resources/` avec le lien Drive et les références (auteur, année, pages utiles).
    - **Vidéo, podcast, talk** : fiche avec le lien, la durée, et la transcription ou les notes si on les a.
-   Frontmatter : `type: source`, `source` (web, gdoc, drive, video…), `url`, `title`, `author`, `date` (publication), `saved` (aujourd'hui), `area`. Puis le titre, une ligne « Source : <url> », et le contenu ou la fiche.
-5. **Enregistrer** (étape 5/5) : commit selon `memory-engine` (`X : source <titre court>`, ou dans le message de la grande étape du projet), et une ligne à l'utilisateur : où la source est rangée.
+   Frontmatter : `type: source`, `source` (web, gdoc, drive, video…), `url`, `title`, `author`, `date` (publication), `saved` (aujourd'hui), `area` (lien `"[[areas/X/Readme|X]]"`). Puis le titre, une ligne « Source : <url> », et le contenu ou la fiche.
+5. **Enregistrer** (étape 5/5) : un seul commit selon `memory-engine` (`X : source <titre court>`, ou dans le message de la grande étape du projet) avec la note ; `SESSIONS.md` n'en fait partie que si `sessions.py` l'a modifié ; une ligne à l'utilisateur : où la source est rangée.
 
 Pas de résumé à la capture, sauf si le projet en cours s'en sert tout de suite.
 

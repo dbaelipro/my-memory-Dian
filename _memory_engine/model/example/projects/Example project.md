@@ -1,7 +1,7 @@
 ---
 type: project
 area: "[[_memory_engine/model/example/Readme|Exemple]]"
-phase: running
+phase: organizing
 weight: 100
 updated: 2026-11-14
 session: https://claude.ai/code/session_<id>

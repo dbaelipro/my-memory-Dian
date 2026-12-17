@@ -4,7 +4,7 @@ Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilise
 
 ## 6.0 — Le vocabulaire des méthodes (2026-12-17)
 
-Versions 6.0.0, 6.0.21, 6.0.22 et 6.0.24. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
+Versions 6.0.0, 6.0.21, 6.0.22, 6.0.24 et 6.0.26. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
 
 **Nouveautés**
 - **Areas, projets, Main.** Une area par projet Claude (`areas/<Area>/`), un projet par conversation (`areas/<Area>/projects/`), et la conversation **Main** pour le tableau de bord `MAIN.md`. Les mots « domaine », « epic » et HOME disparaissent.
@@ -32,6 +32,10 @@ Versions 6.0.0, 6.0.21, 6.0.22 et 6.0.24. La démo prend le vocabulaire de GTD e
 **6.0.24 — des skills cohérents et une installation en une ligne**
 - Les skills suivent la 6.0 : la priorité 1 se lit dans l'ordre des `weight`, la ligne « À ne pas travailler » de `MAIN.md` disparaît, et `docs/archives/` compte dans les Archives de PARA.
 - L'installation tient en une ligne à coller dans Main ; tout ce que Claude fait est dans `INSTALL.md`.
+
+**6.0.26 — une suite de test en un prompt**
+- `_memory_engine/tests/test_suite.md` rejoue tous les scénarios, chacun dans son fil et sa copie jetable, sans rien pousser, puis rassemble les écarts.
+- Le modèle d'exemple passe `sessions.py`, et les skills sont précisés sur les écarts trouvés.
 
 **Pour passer de 1.1 à 6.0**
 - Lancez le prompt [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur) dans votre conversation HOME, puis renommez-la **Main**.
