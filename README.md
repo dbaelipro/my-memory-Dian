@@ -1,8 +1,22 @@
 # MyMemoryEngine
 
-Une mémoire personnelle tenue par Claude, rangée par area, pour finir ses projets un par un. Un dépôt GitHub privé en Markdown, des règles écrites dans le dépôt, un skill Claude qui les applique : pas de serveur, pas de base de données.
+Une mémoire personnelle que Claude tient à votre place, pour finir vos projets un par un au lieu de les laisser s'éparpiller.
 
-**Pourquoi** : chaque conversation avec une IA produit du contexte, des décisions et des apprentissages, et presque tout s'évapore à la conversation suivante. Les sujets s'éparpillent, les travaux restent ouverts. Ici, la continuité vit dans des fichiers versionnés que Claude lit et tient à jour, pas dans les conversations : on peut en abandonner une sans rien perdre, et on finit ce qu'on commence.
+## Le problème
+
+Vous travaillez avec Claude sur plusieurs sujets : votre carrière, un outil technique, un voyage. Chaque conversation produit du contexte, des décisions et des apprentissages. Puis la conversation s'allonge, vous en ouvrez une nouvelle, et presque tout est à réexpliquer. Les sujets se mélangent, les travaux restent ouverts, et rien ne dit lequel avancer aujourd'hui.
+
+## L'idée en cinq principes
+
+1. **La mémoire est un dépôt, pas une conversation.** Tout ce qui compte vit dans un dépôt GitHub privé, en fichiers Markdown versionnés. Claude les lit au début de chaque conversation et les met à jour par un commit à chaque étape. Une conversation devient jetable : on peut la quitter sans rien perdre.
+2. **Tout est rangé par area.** Une area est un domaine durable de votre vie (`MyCareer`, `TechEngineering`, `PersonalTrips`). Elle contient des projets, des documents et des sources. Un projet, lui, a un objectif, des critères de succès et une fin.
+3. **Une conversation, un projet.** Chaque projet a une fiche (`areas/X/projects/Y.md`) qui dit où il en est et quelle est sa prochaine action. Ouvrir la conversation du projet, c'est reprendre exactement là où vous vous étiez arrêté.
+4. **Le focus est une règle, pas un effort.** Un seul projet actif par area, une seule prochaine action par projet, une revue chaque semaine. La conversation **Main** est le tableau de bord : elle montre les priorités et vous dit quoi faire ensuite.
+5. **Les règles sont dans le dépôt.** Les [Conventions](_memory_engine/Conventions.md) et des standards d'une page décrivent chaque geste ; un skill Claude les applique. Pour changer le comportement de Claude, on modifie un fichier et on fait un commit. Pas de serveur, pas de base de données.
+
+Ces principes viennent de deux méthodes connues : GTD pour les projets et Building a Second Brain pour les connaissances (détail plus bas).
+
+## Comment ça s'articule
 
 ```mermaid
 flowchart LR
@@ -31,7 +45,7 @@ flowchart LR
 >
 > Tout le système tient sur ces correspondances.
 
-Au début de chaque conversation, Claude charge sa fiche, puis il la met à jour à chaque étape et fait un commit.
+## Les deux méthodes
 
 Le vocabulaire est celui de deux méthodes connues, une par usage :
 - **GTD** (David Allen) pour les projets : une seule prochaine action, un projet actif par area, une revue chaque semaine. Les phases d'un projet suivent son Natural Planning Model : `brainstorming`, `organizing`, `running`, `closing`, puis `monitoring` (terminé) ou `cancelled`. Un projet bloqué par quelqu'un porte `waiting_for`.
