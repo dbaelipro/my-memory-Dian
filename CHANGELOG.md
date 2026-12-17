@@ -2,6 +2,31 @@
 
 Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilisent. Le détail version par version, correctifs compris, est dans [`_memory_engine/CHANGELOG.md`](_memory_engine/CHANGELOG.md). Pour mettre votre mémoire à jour, voir [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur).
 
+## 6.0 — Le vocabulaire des méthodes (2026-12-17)
+
+Version 6.0.0. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
+
+**Nouveautés**
+- **Areas, projets, Main.** Une area par projet Claude (`areas/<Area>/`), un projet par conversation (`areas/<Area>/projects/`), et la conversation **Main** pour le tableau de bord `MAIN.md`. Les mots « domaine », « epic » et HOME disparaissent.
+- **Une Inbox dans `MAIN.md`** pour ce qui n'a pas encore d'area, vidée à chaque revue ; une section **Projets continus** pour ce qui a un rythme sans fin prévue.
+- **Phases du Natural Planning Model** (GTD) : `brainstorming`, `organizing`, `running`, `closing`, puis `monitoring` ou `cancelled`.
+- **En attente** : `waiting_for` et `waiting_since` sur une fiche projet, colonne « En attente » dans `SESSIONS.md`, relance par la revue après sept jours.
+- **Tout en anglais dans l'arborescence** : dossiers, fichiers du système, champs et valeurs du frontmatter (`updated`, `weight`, `type: project`). Le contenu reste dans votre langue.
+- **PARA complet par area** : `docs/resources/` (ex-`docs/biblio/`), `docs/standards/`, `docs/archives/`. `References.md` disparaît : chaque source est une fiche.
+- **Collecte LinkedIn directe** : les posts vont directement dans `docs/resources/` de leur area ; `sources/linkedin/` ne garde que le registre et les posts sans area.
+- **Revue hebdomadaire en deux temps** : préparation seule le samedi, puis cérémonie avec vous dans Main (`/memory-engine revue`).
+- **Veille quotidienne (option)** : skill `personal-monitoring`, au plus trois sujets par jour d'après vos projets en cours.
+- **Pratiques de référence** : `standard-gtd-practice` et `standard-second-brain-practice`, avec un Gap analysis à remplir pour votre propre pratique.
+- Chaque skill porte la version du moteur ; `sessions.py` signale un skill périmé.
+
+**Pour passer de 1.1 à 6.0**
+- Lancez le prompt [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur) dans votre conversation HOME, puis renommez-la **Main**.
+- Renommez : `domains/` en `areas/`, chaque `epics/` en `projects/`, chaque `docs/biblio/` en `docs/resources/`, `HOME.md` en `MAIN.md` (ajoutez-y une section Inbox), `linkedin/` en `sources/linkedin/` et `registre.md` en `registry.md`. Supprimez les `References.md` après avoir fait une fiche de `docs/resources/` pour chaque source qui compte.
+- Frontmatter : `maj` → `updated`, `poids` → `weight`, `langue` → `language`, `verifie` → `verified`, `domaine` → `area`, `max_epics_actifs` → `max_active_projects` ; `type: domaine` → `area`, `type: epic` → `project`, `type: racine` → `root` ; phases `collecting` → `brainstorming`, `launching` → `organizing`, `abandonne` → `cancelled`.
+- Réinstallez tous les skills, et ajoutez `personal-monitoring` si vous voulez la veille. Lancez `python3 _memory_engine/bin/sessions.py` : il signale ce qui reste.
+
+**Exemples** : PersonalTrips montre un projet en attente (`waiting_for`), MyCareer un standard d'area, TechEngineering une archive.
+
 ## 1.1 — Le second cerveau (2026-12-12)
 
 Version 1.1.0. La mémoire ne suit plus seulement vos epics : elle garde aussi ce que vous apprenez des autres.

@@ -7,7 +7,7 @@ Un livre blanc est une **synthèse de l'état de l'art** sur un sujet d'actualit
 ## Cadre d'analyse : l'A3 (Lean)
 - **Phase 1, définir le problème** : clarté du contexte, objectifs, observations, causes possibles ou hypothèses.
 - **Phase 2, étudier** : études, mesures et apprentissages autour du problème, pour en tirer un axe d'évolution.
-- Si le contenu traite un domaine plutôt qu'un problème précis, l'analogie tient sous forme d'hypothèses ou d'idées liées au sujet.
+- Si le contenu traite une area plutôt qu'un problème précis, l'analogie tient sous forme d'hypothèses ou d'idées liées au sujet.
 
 ## Critères
 | # | Critère | Question du relecteur | Signal d'alerte |
@@ -18,7 +18,7 @@ Un livre blanc est une **synthèse de l'état de l'art** sur un sujet d'actualit
 | 4 | Contexte, observations, causes | Le contexte est-il clair, les observations distinguées des causes possibles, les hypothèses dites hypothèses ? | Symptômes et causes mélangés, affirmations sans observation |
 | 5 | Études d'hypothèses | Quelques hypothèses sont-elles étudiées, avec explications, apprentissages et échecs ? | Un cas unique généralisé, aucun échec raconté |
 | 6 | Preuves et chiffres | Taille, durée, groupe témoin ? Chiffres de l'auteur séparés des études tierces ? Limites dites ? | Un gain sans témoin, des chiffres propriétaires non signalés |
-| 7 | L'apport au domaine | Qu'apporte ce document que l'état de l'art n'avait pas (synthèse, architecture, exemple) ? | Un recueil de recettes |
+| 7 | L'apport à l'area | Qu'apporte ce document que l'état de l'art n'avait pas (synthèse, architecture, exemple) ? | Un recueil de recettes |
 | 8 | Pour aller plus loin | L'apprentissage est-il clair ? Études possibles, version légère, point de départ ? | Un modèle complet sans marche d'entrée |
 | 9 | Bonus : références | Sources claires, datées, vérifiables ? | Des citations vagues ou invérifiables |
 | 10 | Bonus : pas de réinvention | Les théories reprises sont-elles attribuées ? | Un concept connu rebaptisé |
@@ -49,7 +49,7 @@ Un livre blanc est une **synthèse de l'état de l'art** sur un sujet d'actualit
 - [ ] Propositions classées de la plus rentable à la moins rentable ; ce qui fait la qualité dit.
 
 **Rendre**
-- [ ] Document de relecture dans `docs/` du domaine (version relue, grille, propositions classées), avec le lien Drive des fichiers lourds.
+- [ ] Document de relecture dans `docs/` de l'area (version relue, grille, propositions classées), avec le lien Drive des fichiers lourds.
 - [ ] Brouillon de message à l'auteur, dans la forme qu'il demande (souvent une réponse à son mail, en vrac : page ou chapitre, ce qui coince, pourquoi).
 - [ ] Les remarques sont celles de l'utilisateur : il retire, ajoute et envoie.
 

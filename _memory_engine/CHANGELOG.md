@@ -1,6 +1,6 @@
 ---
-type: systeme
-maj: 2026-12-12
+type: system
+updated: 2026-12-17
 ---
 # CHANGELOG
 
@@ -8,7 +8,8 @@ maj: 2026-12-12
 
 | Version | Date | Changement |
 |---|---|---|
-| 1.1.0 | 2026-12-12 | Synchronisé sur le moteur source 5.2 : méthode Building a Second Brain pour les sources (skill `second-brain`, `docs/biblio/`, consolidation progressive, notes de concept, [[Méthode de rangement des sources]]) ; collecte LinkedIn en point de stockage avec registre `linkedin/registre.md` et rangement par domaine (`linkedin.py move`, `pending`) ; revue hebdomadaire planifiée (`REVUE.md`) ; conversation Home facultative par domaine (champ `home`), distincte de HOME ; faire sans attendre ce qui est évident et réversible ; exemples de sources et de note de concept dans TechEngineering |
+| 6.0.0 | 2026-12-17 | Synchronisé sur le moteur source 6.0.16, et la numérotation de la démo rejoint celle du moteur. Vocabulaire des méthodes : « domaine » devient **area** (`areas/`), « epic » redevient **projet** (`projects/`), HOME devient **Main** (`MAIN.md`, avec une Inbox et des projets continus) ; phases du Natural Planning Model de GTD (`brainstorming`, `organizing`, `running`, `closing`, `monitoring`, `cancelled`) ; `waiting_for` et `waiting_since` ; arborescence, champs et valeurs du frontmatter en anglais ; `docs/biblio/` devient `docs/resources/`, `References.md` disparaît, `docs/standards/` et `docs/archives/` par area ; `linkedin/` devient `sources/linkedin/` (registre `registry.md`) et la collecte range directement dans `docs/resources/` ; revue hebdomadaire en deux temps (préparation, puis cérémonie `/memory-engine revue`) ; skill `personal-monitoring` (veille) ; version du moteur dans chaque skill, vérifiée par `sessions.py` ; pratiques de référence GTD et Second Brain (`areas/MyMemoryEngine/docs/standards/`, Gap analysis à remplir) ; scénarios de test (`_memory_engine/tests/`) |
+| 1.1.0 | 2026-12-12 | Synchronisé sur le moteur source 5.2 : méthode Building a Second Brain pour les sources (skill `second-brain`, `docs/biblio/`, consolidation progressive, notes de concept, [[Source filing method]]) ; collecte LinkedIn en point de stockage avec registre `linkedin/registre.md` et rangement par domaine (`linkedin.py move`, `pending`) ; revue hebdomadaire planifiée (`REVUE.md`) ; conversation Home facultative par domaine (champ `home`), distincte de HOME ; faire sans attendre ce qui est évident et réversible ; exemples de sources et de note de concept dans TechEngineering |
 | 1.0.1 | 2026-12-12 | Synchronisé sur le moteur source 5.1.20 : `poids` de 0 à 1000 sur chaque epic et tri de `SESSIONS.md` dessus, alerte au-delà de cinq epics actifs, standards (`_memory_engine/standards/standard-standard.md`), `tags` facultatifs sur les documents ; correctif : `sessions.py` lit bien `epics/` (SESSIONS.md restait vide) |
 | 1.0.0 | 2026-12-11 | Modèle initial : moteur, skill `memory-engine` avec sa sous-commande `revue-domaines`, messages entre domaines, section Cadrage, messages de bienvenue dans HOME, collecte LinkedIn, skill `content-review`, trois domaines d'exemple |
 

@@ -3,20 +3,22 @@
 
 Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
 
-- SESSIONS.md : une ligne par epic en collecte ou actif, triée par `poids` (0 = le plus important, jusqu'à 1000),
+- SESSIONS.md : une ligne par projet en collecte ou actif, triée par `weight` (0 = le plus important, jusqu'à 1000),
   avec sa phase et le lien de sa session Claude ;
-  puis, dans « En maintenance », les epics en monitoring qui ont un lien de session ;
-  puis, dans « Conversations Home », le lien `home` du Readme de chaque domaine qui en a un.
-  Le fichier n'est réécrit (et `maj` changé) que si son contenu change.
+  puis, dans « En maintenance », les projets en monitoring qui ont un lien de session ;
+  puis, dans « Conversations Home », le lien `home` du Readme de chaque area qui en a un.
+  Le fichier n'est réécrit (et `updated` changé) que si son contenu change.
 - Vérifications (code retour 1 si l'une échoue) :
   - aucune ligne de tableau ne contient un lien à alias `[[chemin|texte]]`
     (la barre verticale coupe la colonne) ;
-  - un seul epic actif (launching, running, closing) par domaine, sauf plafond déclaré par
-    `max_epics_actifs: N` dans le frontmatter du Readme du domaine ;
-  - chaque epic listé a un lien `session` et un `poids` entier de 0 à 1000 ;
-  - chaque agent de `_memory_engine/agents/` est déployé à l'identique dans `.claude/agents/`.
-- Alerte, sans bloquer : plus de MAX_ACTIVE_ALERT epics actifs sur tout le brain.
-Le dossier `linkedin/` n'est jamais lu.
+  - un seul projet actif (organizing, running, closing) par area, sauf plafond déclaré par
+    `max_active_projects: N` dans le frontmatter du Readme de l'area ;
+  - chaque projet listé a un lien `session` et un `weight` entier de 0 à 1000 ;
+  - chaque agent de `_memory_engine/agents/` est déployé à l'identique dans `.claude/agents/` ;
+  - `waiting_for` (qui, quoi) exige `waiting_since` ; SESSIONS.md l'affiche dans la colonne « En attente » ;
+  - chaque skill porte la version du moteur des Conventions (ligne « Version du moteur »).
+- Alerte, sans bloquer : plus de MAX_ACTIVE_ALERT projets actifs sur tout le brain.
+Le dossier `sources/linkedin/` n'est jamais lu.
 """
 import re
 import sys
@@ -27,9 +29,9 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 SESSIONS = ROOT / "SESSIONS.md"
-LISTED = ["collecting", "launching", "running", "closing"]
+LISTED = ["brainstorming", "organizing", "running", "closing"]
 MAINTENANCE = "monitoring"
-ACTIVE = {"launching", "running", "closing"}
+ACTIVE = {"organizing", "running", "closing"}
 MAX_ACTIVE_ALERT = 5
 NO_WEIGHT = 10_000
 PIPED_LINK = re.compile(r"\[\[[^\]\n]*(?<!\\)\|[^\]\n]*\]\]")
@@ -52,29 +54,29 @@ def link(label, path):
 
 
 def open_projects(phases=LISTED):
-    """Epics des phases données, par domaine : (domaine, fiche, frontmatter)."""
+    """Projets des phases données, par area : (area, fiche, frontmatter)."""
     out = []
-    for domain in sorted((ROOT / "domains").iterdir(), key=lambda p: p.name.lower()):
-        if not (domain / "epics").is_dir():
+    for area in sorted((ROOT / "areas").iterdir(), key=lambda p: p.name.lower()):
+        if not (area / "projects").is_dir():
             continue
-        for f in sorted(domain.glob("epics/*.md"), key=lambda p: p.name.lower()):
+        for f in sorted(area.glob("projects/*.md"), key=lambda p: p.name.lower()):
             meta = frontmatter(f.read_text(encoding="utf-8"))
             if meta.get("phase") in phases:
-                out.append((domain.name, f, meta))
+                out.append((area.name, f, meta))
     out.sort(key=lambda p: (weight(p[2]), p[0].lower(), p[1].name.lower()))
     return out
 
 
 def weight(meta):
-    """`poids` de l'epic (0 = le plus important) ; absent ou invalide : en fin de liste."""
-    value = meta.get("poids", "")
+    """`weight` du projet (0 = le plus important) ; absent ou invalide : en fin de liste."""
+    value = meta.get("weight", "")
     return int(value) if value.isdigit() and int(value) <= 1000 else NO_WEIGHT
 
 
-def max_active(domain):
-    """Plafond d'epics actifs du domaine : `max_epics_actifs` de son Readme, 1 par défaut."""
-    readme = ROOT / "domains" / domain / "Readme.md"
-    value = frontmatter(readme.read_text(encoding="utf-8")).get("max_epics_actifs", "1") if readme.is_file() else "1"
+def max_active(area):
+    """Plafond de projets actifs de l'area : `max_active_projects` de son Readme, 1 par défaut."""
+    readme = ROOT / "areas" / area / "Readme.md"
+    value = frontmatter(readme.read_text(encoding="utf-8")).get("max_active_projects", "1") if readme.is_file() else "1"
     return int(value) if value.isdigit() and int(value) > 0 else 1
 
 
@@ -83,9 +85,9 @@ def has_session(meta):
 
 
 def homes():
-    """Conversations Home des domaines : (domaine, Readme, lien), d'après le champ `home` du Readme."""
+    """Conversations Home des areas : (area, Readme, lien), d'après le champ `home` du Readme."""
     out = []
-    for readme in sorted((ROOT / "domains").glob("*/Readme.md"), key=lambda p: p.parent.name.lower()):
+    for readme in sorted((ROOT / "areas").glob("*/Readme.md"), key=lambda p: p.parent.name.lower()):
         url = frontmatter(readme.read_text(encoding="utf-8")).get("home", "")
         if url.startswith("https://"):
             out.append((readme.parent.name, readme, url))
@@ -93,52 +95,60 @@ def homes():
 
 
 def render(maj, projects, maintained):
-    table = ["| Poids | Domaine | Epic | Phase | Session Claude | Maj |", "|---|---|---|---|---|---|"]
-    for domain, f, meta in projects:
+    table = ["| Poids | Area | Projet | Phase | En attente | Session Claude | Maj |", "|---|---|---|---|---|---|---|"]
+    for area, f, meta in projects:
         session = f"[rouvrir]({meta['session']})" if has_session(meta) else "—"
-        poids = meta.get("poids") or "—"
-        table.append(f"| {poids} | {domain} | {link(cell(f.stem), f)} | {meta['phase']} | {session} | {meta.get('maj', '—')} |")
+        weight = meta.get("weight") or "—"
+        waiting = f"{cell(meta['waiting_for'])} (depuis {meta.get('waiting_since', '?')})" if meta.get("waiting_for") else "—"
+        table.append(f"| {weight} | {area} | {link(cell(f.stem), f)} | {meta['phase']} | {waiting} | {session} | {meta.get('updated', '—')} |")
     if not projects:
-        table.append("| — | — | Aucun epic en cours | — | — | — |")
+        table.append("| — | — | Aucun projet en cours | — | — | — | — |")
     if maintained:
-        table += ["", "## En maintenance", "", "| Domaine | Epic | Session Claude | Maj |", "|---|---|---|---|"]
-        for domain, f, meta in maintained:
-            table.append(f"| {domain} | {link(cell(f.stem), f)} | [rouvrir]({meta['session']}) | {meta.get('maj', '—')} |")
+        table += ["", "## En maintenance", "", "| Area | Projet | Session Claude | Maj |", "|---|---|---|---|"]
+        for area, f, meta in maintained:
+            table.append(f"| {area} | {link(cell(f.stem), f)} | [rouvrir]({meta['session']}) | {meta.get('updated', '—')} |")
     home_rows = homes()
     if home_rows:
-        table += ["", "## Conversations Home", "", "| Domaine | Session Claude |", "|---|---|"]
-        for domain, readme, url in home_rows:
-            table.append(f"| {link(domain, readme)} | [rouvrir]({url}) |")
+        table += ["", "## Conversations Home", "", "| Area | Session Claude |", "|---|---|"]
+        for area, readme, url in home_rows:
+            table.append(f"| {link(area, readme)} | [rouvrir]({url}) |")
     return "\n".join([
-        "---", "type: racine", f"maj: {maj}", "---", "# Sessions", "",
+        "---", "type: root", f"updated: {maj}", "---", "# Sessions", "",
         "<!-- Généré par _memory_engine/bin/sessions.py (ouverture, grande étape, fermeture) : "
-        "ne pas modifier à la main. Une ligne par epic en collecte ou actif, triée par poids (0 = le plus important), avec sa phase et le lien de sa session Claude ; "
-        "les epics en maintenance à part. -->",
+        "ne pas modifier à la main. Une ligne par projet en collecte ou actif, triée par poids (0 = le plus important), avec sa phase et le lien de sa session Claude ; "
+        "les projets en maintenance à part. -->",
         "", *table, ""])
 
 
 def check(projects):
     problems = []
-    per_domain = {}
-    for domain, f, meta in projects:
+    per_area = {}
+    for area, f, meta in projects:
+        if meta.get("waiting_for") and not meta.get("waiting_since"):
+            problems.append(f"{f.relative_to(ROOT)} : `waiting_for` sans `waiting_since` (AAAA-MM-JJ)")
         if meta["phase"] in ACTIVE:
-            per_domain.setdefault(domain, []).append(f.stem)
+            per_area.setdefault(area, []).append(f.stem)
         if not has_session(meta):
-            problems.append(f"{f.relative_to(ROOT)} : epic {meta['phase']} sans lien `session`")
+            problems.append(f"{f.relative_to(ROOT)} : projet {meta['phase']} sans lien `session`")
         if weight(meta) == NO_WEIGHT:
-            problems.append(f"{f.relative_to(ROOT)} : `poids` absent ou invalide (entier de 0 à 1000, 0 = le plus important)")
-    for domain, names in per_domain.items():
-        limit = max_active(domain)
+            problems.append(f"{f.relative_to(ROOT)} : `weight` absent ou invalide (entier de 0 à 1000, 0 = le plus important)")
+    for area, names in per_area.items():
+        limit = max_active(area)
         if len(names) > limit:
-            problems.append(f"domains/{domain} : {len(names)} epics actifs ({', '.join(names)}) ; "
+            problems.append(f"areas/{area} : {len(names)} projets actifs ({', '.join(names)}) ; "
                             f"{'un seul attendu' if limit == 1 else f'{limit} au plus'}")
+    engine = re.search(r"(?m)^version:\s*(\S+)", (ROOT / "_memory_engine" / "Conventions.md").read_text(encoding="utf-8"))
+    for sk in sorted((ROOT / "_memory_engine" / "skills").glob("*/SKILL.md")):
+        m = re.search(r"Version du moteur : ([0-9]+(?:\.[0-9]+)*)", sk.read_text(encoding="utf-8"))
+        if not m or (engine and m.group(1) != engine.group(1)):
+            problems.append(f"{sk.relative_to(ROOT)} : version du moteur {m.group(1) if m else 'absente'}, Conventions {engine.group(1) if engine else '?'}")
     for src in sorted((ROOT / "_memory_engine" / "agents").glob("*.md")):
         dst = ROOT / ".claude" / "agents" / src.name
         if not dst.is_file() or dst.read_text(encoding="utf-8") != src.read_text(encoding="utf-8"):
             problems.append(f"{dst.relative_to(ROOT)} : agent non déployé, copier {src.relative_to(ROOT)}")
-    files = [ROOT / "README.md", ROOT / "HOME.md", SESSIONS, *(ROOT / "_memory_engine").rglob("*.md")]
-    for pattern in ("*/Readme.md", "*/docs/References.md", "*/epics/*.md"):
-        files += (ROOT / "domains").glob(pattern)
+    files = [ROOT / "README.md", ROOT / "MAIN.md", SESSIONS, *(ROOT / "_memory_engine").rglob("*.md")]
+    for pattern in ("*/Readme.md", "*/projects/*.md"):
+        files += (ROOT / "areas").glob(pattern)
     for f in files:
         if not f.is_file():
             continue
@@ -154,7 +164,7 @@ def main():
     projects = open_projects()
     maintained = [p for p in open_projects([MAINTENANCE]) if has_session(p[2])]
     old = SESSIONS.read_text(encoding="utf-8") if SESSIONS.exists() else ""
-    old_maj = frontmatter(old).get("maj", today)
+    old_maj = frontmatter(old).get("updated", today)
     if render(old_maj, projects, maintained) == old:
         print("SESSIONS.md : inchangé")
     else:
@@ -162,13 +172,13 @@ def main():
         print("SESSIONS.md : mis à jour")
     active = [f"{d}/{f.stem}" for d, f, meta in projects if meta["phase"] in ACTIVE]
     if len(active) > MAX_ACTIVE_ALERT:
-        print(f"Alerte : {len(active)} epics actifs sur tout le brain (plus de {MAX_ACTIVE_ALERT}) : {', '.join(active)}")
+        print(f"Alerte : {len(active)} projets actifs sur tout le brain (plus de {MAX_ACTIVE_ALERT}) : {', '.join(active)}")
     problems = check(projects)
     if problems:
         print("À corriger avant le commit :")
         print("\n".join(f"- {p}" for p in problems))
         return 1
-    print("Vérifications : epics actifs sous le plafond de chaque domaine, sessions et poids renseignés, tableaux corrects")
+    print("Vérifications : projets actifs sous le plafond de chaque area, sessions et poids renseignés, tableaux corrects")
     return 0
 
 
