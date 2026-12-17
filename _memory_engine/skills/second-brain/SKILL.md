@@ -5,9 +5,9 @@ description: À utiliser dès que l'utilisateur manipule une source de connaissa
 
 # Second cerveau : manipuler les sources
 
-**Version du moteur : 6.0.21.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.22.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
-%% v0. Méthode de référence : `areas/MyMemoryEngine/docs/Source filing method.md`, qui prime sur ce skill. Skill métier en inner-sourcing : toute area peut l'améliorer, à la demande de l'utilisateur. %%
+%% v0 (moteur 5.2). Méthode de référence : `areas/MyMemoryEngine/docs/Source filing method.md`, qui prime sur ce skill. Skill métier en inner-sourcing : toute area peut l'améliorer, à la demande de l'utilisateur. %%
 
 Réponds en français. Ce skill complète `memory-engine` (dépôt, fiches, enregistrement) : il ne remplace aucune de ses règles. Avant d'écrire, ouvre le dépôt comme le fait `memory-engine` et lis la méthode de référence.
 
@@ -43,7 +43,7 @@ Ajoute **une couche**, sur la note elle-même, sans jamais modifier le texte sou
 Une couche à la fois, celle dont le projet a besoin. Ajoute la note dans la section **Documents** de la fiche projet.
 
 ## Quand plusieurs sources se rejoignent (note de concept)
-Une **note de concept** va dans `docs/` (pas dans `resources/`) : une idée, avec les mots de l'utilisateur, et une ligne par source (titre, auteur, lien vers la note de `docs/resources/`). Propose-la quand une idée revient dans au moins deux sources, ou quand l'utilisateur demande de regrouper (TechEngineering d'abord). Un document existant sur le même concept s'enrichit, il ne se double pas.
+Une **note de concept** va dans `docs/` (pas dans `resources/`) : une idée, avec les mots de l'utilisateur, et une ligne par source (titre, auteur, lien vers la note de `docs/resources/`). Propose-la quand une idée revient dans au moins deux sources, ou quand l'utilisateur demande de regrouper. Un document existant sur le même concept s'enrichit, il ne se double pas.
 
 ## Chercher dans une area
 Quand l'utilisateur cherche ce que sa mémoire sait sur un sujet :

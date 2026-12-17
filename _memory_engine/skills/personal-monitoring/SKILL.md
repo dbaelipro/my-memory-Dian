@@ -5,9 +5,9 @@ description: À utiliser pour la veille quotidienne de l'utilisateur (tâche pla
 
 # Veille personnelle
 
-**Version du moteur : 6.0.21.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.22.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
-%% v0. %%
+%% v0 (moteur 6.0.8). Remplace la procédure provisoire de la tâche « Veille quotidienne ». %%
 
 Réponds en français. Ce skill complète `memory-engine` (dépôt, règles) sans en remplacer aucune. Il **lit** le dépôt et le web, et n'écrit rien dans le dépôt : le résultat est un message.
 

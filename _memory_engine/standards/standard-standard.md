@@ -7,7 +7,7 @@ updated: 2026-12-11
 ---
 # Standard : écrire un standard
 
-%% Premier standard du moteur, à éprouver à l'usage. Il s'applique à lui-même : une page, un propriétaire, une révision. Règle d'emploi : [[standard-documents]] (Conventions : [[Conventions]]). %%
+%% Premier standard du moteur (définition validée par l'utilisateur, à éprouver à l'usage). Il s'applique à lui-même : une page, un propriétaire, une révision. Règle d'emploi : [[standard-documents]] (Conventions : [[Conventions]]). %%
 
 ## Objectif
 Écrire la meilleure façon connue aujourd'hui de faire une tâche, pour que chacun la refasse pareil, voie un écart et l'améliore (base du kaizen).
@@ -31,4 +31,4 @@ updated: 2026-12-11
 Ce fichier : une page, un objectif, des étapes ordonnées, des points clés avec leur raison, un « bon » visible, un propriétaire et une révision, aucun cas mélangé.
 
 ## Cas
-- Un exemple de standard d'area : `areas/MyCareer/docs/standards/standard-preparer-un-entretien-annuel.md`.
+- [[standard-documents]], [[standard-engine]].

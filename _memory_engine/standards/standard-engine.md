@@ -2,7 +2,7 @@
 type: standard
 owner: user
 method: software
-revision: 1
+revision: 2
 updated: 2026-12-17
 ---
 # Standard : faire évoluer le système et sa version (développement)
@@ -23,7 +23,7 @@ Qu'une évolution du moteur soit testée, versionnée, historisée et déployée
 8. **Seul le système porte une version** (pas les areas). Un projet de MyMemoryEngine propose la version visée au lancement ; à son passage en `monitoring`, le système la prend ; une maintenance incrémente le correctif.
 
 ## Points clés
-- **Tout changement est commité dans le dépôt**, sur `main`, jamais de branche : le dépôt est la seule source de vérité du moteur, rien ne se change ailleurs (ni dans un skill déployé seul, ni dans un fichier local). Raison : un changement non commité n'existe pas, et l'historique git est le journal du moteur.
+- **Tout changement est commité dans le dépôt**, sur `main` : le dépôt est la seule source de vérité du moteur, rien ne se change ailleurs (ni dans un skill déployé seul, ni dans un fichier local). Raison : un changement non commité n'existe pas, et l'historique git est le journal du moteur. Si la plateforme impose une branche de travail à un fil, le changement n'est fini qu'une fois repris sur `main` (récupérer `main`, fusionner, pousser) avant la fin du fil, et le fil le dit.
 - **Le moteur est réservé aux projets de MyMemoryEngine** (skill `memory-engine`, Conventions, `bin/`, `agents/`, `model/`). Raison : une seule main sur les règles.
 - **Gel du système** : pendant un gel, on utilise la mémoire sans l'améliorer.
 

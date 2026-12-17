@@ -11,10 +11,6 @@
 
 **Areas en sommeil** (aucun projet ; sujet suivant à définir au réveil, dans leur Readme) : aucun.
 
-## Projets continus
-<!-- Sans fin prévue, mais avec un rythme : ils ne prennent pas de rang dans les priorités. La date du prochain rendez-vous vit dans la fiche du projet. -->
-- Aucun pour l'instant.
-
 ## Inbox
 <!-- Ce qui n'est pas encore rangé dans une area : ni area ni projet. Chaque ligne a un sort (une area, un projet, une idée, ou rien) et sort de la liste quand il est décidé ; la cérémonie du samedi la vide jusqu'à zéro. Ce n'est pas un sas pour ce qui passe par Claude : une conversation range directement dans son area. -->
 - Un sujet qui vous intéresse et qui n'a pas encore d'area, en une ligne.

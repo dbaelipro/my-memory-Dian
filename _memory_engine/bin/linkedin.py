@@ -127,7 +127,7 @@ def register(post_id, state, detail, date=TODAY):
         return
     if not REGISTRE.exists():
         REGISTRE.write_text(
-            "---\ntype: linkedin-registre\n---\n# Registre des posts LinkedIn\n\n"
+            "---\ntype: linkedin-registry\n---\n# Registre des posts LinkedIn\n\n"
             "Une ligne par post enregistré sur LinkedIn et déjà vu par la collecte : importé "
             "(chemin de la note à l'import) ou ignoré (raison). Un post inscrit ici n'est "
             "jamais réimporté, même si sa note a été déplacée ou supprimée. Tenu par "

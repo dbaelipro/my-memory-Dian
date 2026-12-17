@@ -16,7 +16,9 @@ Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
   - chaque projet listé a un lien `session` et un `weight` entier de 0 à 1000 ;
   - chaque agent de `_memory_engine/agents/` est déployé à l'identique dans `.claude/agents/` ;
   - `waiting_for` (qui, quoi) exige `waiting_since` ; SESSIONS.md l'affiche dans la colonne « En attente » ;
-  - chaque skill porte la version du moteur des Conventions (ligne « Version du moteur »).
+  - chaque skill porte la version du moteur des Conventions (ligne « Version du moteur ») ;
+  - le `type` du frontmatter est de la liste TYPES et la `phase` d'une fiche de la liste PHASES ;
+  - alerte, sans bloquer : un nom de projet qui n'est pas de la forme `NN-MotsAccolés`.
 - Alerte, sans bloquer : plus de MAX_ACTIVE_ALERT projets actifs sur tout le brain.
 Le dossier `sources/linkedin/` n'est jamais lu.
 """
@@ -33,6 +35,9 @@ LISTED = ["brainstorming", "organizing", "running", "closing"]
 MAINTENANCE = "monitoring"
 ACTIVE = {"organizing", "running", "closing"}
 MAX_ACTIVE_ALERT = 5
+PHASES = {"brainstorming", "organizing", "running", "closing", "monitoring", "cancelled"}
+TYPES = {"area", "project", "doc", "standard", "source", "linkedin-post", "linkedin-registry", "system", "root"}
+PROJECT_NAME = re.compile(r"^\d{2}-[A-Za-zÀ-ÿ0-9\-]+$")
 NO_WEIGHT = 10_000
 PIPED_LINK = re.compile(r"\[\[[^\]\n]*(?<!\\)\|[^\]\n]*\]\]")
 
@@ -124,6 +129,8 @@ def check(projects):
     problems = []
     per_area = {}
     for area, f, meta in projects:
+        if meta["phase"] not in PHASES:
+            problems.append(f"{f.relative_to(ROOT)} : phase `{meta['phase']}` inconnue")
         if meta.get("waiting_for") and not meta.get("waiting_since"):
             problems.append(f"{f.relative_to(ROOT)} : `waiting_for` sans `waiting_since` (AAAA-MM-JJ)")
         if meta["phase"] in ACTIVE:
@@ -149,9 +156,13 @@ def check(projects):
     files = [ROOT / "README.md", ROOT / "MAIN.md", SESSIONS, *(ROOT / "_memory_engine").rglob("*.md")]
     for pattern in ("*/Readme.md", "*/projects/*.md"):
         files += (ROOT / "areas").glob(pattern)
-    for f in files:
+    docs = [f for area in (ROOT / "areas").iterdir() for f in area.rglob("*.md")]
+    for f in {*files, *docs}:
         if not f.is_file():
             continue
+        kind = frontmatter(f.read_text(encoding="utf-8")).get("type")
+        if kind and kind not in TYPES:
+            problems.append(f"{f.relative_to(ROOT)} : type `{kind}` inconnu (types : {', '.join(sorted(TYPES))})")
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if line.lstrip().startswith("|") and PIPED_LINK.search(line):
                 problems.append(f"{f.relative_to(ROOT)}:{n} : lien à alias dans une ligne de tableau "
@@ -173,6 +184,9 @@ def main():
     active = [f"{d}/{f.stem}" for d, f, meta in projects if meta["phase"] in ACTIVE]
     if len(active) > MAX_ACTIVE_ALERT:
         print(f"Alerte : {len(active)} projets actifs sur tout le brain (plus de {MAX_ACTIVE_ALERT}) : {', '.join(active)}")
+    for area, f, meta in open_projects(PHASES):
+        if not PROJECT_NAME.match(f.stem):
+            print(f"Alerte : nom de projet hors forme NN-MotsAccolés : {area}/{f.stem}")
     problems = check(projects)
     if problems:
         print("À corriger avant le commit :")

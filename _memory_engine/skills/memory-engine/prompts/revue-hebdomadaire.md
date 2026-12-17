@@ -5,7 +5,7 @@ updated: 2026-12-17
 ---
 # Revue hebdomadaire
 
-%% Prompt de la tâche planifiée du samedi matin. Il vit dans le dépôt : il se modifie par un commit, sans toucher à la tâche planifiée ni redéployer le skill. Se lance aussi à la main depuis la conversation Main. %%
+%% Prompt de la tâche planifiée du samedi matin, décidée par l'utilisateur. Il vit dans le dépôt : il se modifie par un commit, sans toucher à la tâche planifiée ni redéployer le skill. Se lance aussi à la main depuis la conversation Main. %%
 
 Tu fais la revue hebdomadaire de la mémoire de l'utilisateur, en **deux temps** (la revue de GTD est une cérémonie qu'il fait lui-même, avec toi) :
 - **Préparation** (seul, le samedi à 8 h 40) : les étapes 1 à 9 ci-dessous, qui constatent et résument ; tu ne décides rien et tu ne traites aucun message à la place d'une area. Tu écris `REVUE.md`, puis tu ajoutes une ligne à la section Messages de `MAIN.md` : `- AAAA-MM-JJ — revue hebdomadaire prête : lance /memory-engine revue dans Main`. Le fil « Revue hebdomadaire » reçoit le compte rendu de la préparation.

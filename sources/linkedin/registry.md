@@ -1,5 +1,5 @@
 ---
-type: linkedin-registre
+type: linkedin-registry
 ---
 # Registre des posts LinkedIn
 
