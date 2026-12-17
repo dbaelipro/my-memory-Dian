@@ -7,8 +7,6 @@
 2. [PersonalTrips / 02-Ete2027](areas/PersonalTrips/projects/02-Ete2027.md) — Japon à confirmer, vols à réserver avant le 31 janvier.
 3. [TechEngineering / 01-AgentsDeCode](areas/TechEngineering/projects/01-AgentsDeCode.md) — une tâche par semaine.
 
-**À ne pas travailler tant que les priorités ne sont pas réglées** : [TechEngineering / 02-OpenTelemetry](areas/TechEngineering/projects/02-OpenTelemetry.md).
-
 **Areas en sommeil** (aucun projet ; sujet suivant à définir au réveil, dans leur Readme) : aucun.
 
 ## Inbox

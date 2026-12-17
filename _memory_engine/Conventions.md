@@ -1,6 +1,6 @@
 ---
 type: system
-version: 6.0.23
+version: 6.0.24
 updated: 2026-12-17
 ---
 # Conventions
@@ -36,7 +36,7 @@ Chaque geste du système a son standard, une page, avec son « bon » visible et
 - **Réglages** : tout ce qui est propre à l'utilisateur (propriétaire, dépôt, langue, tâches planifiées, pratique) est dans `_memory_engine/settings.md`, seul fichier à remplacer pour un autre utilisateur. **Le moteur ne nomme jamais l'utilisateur** : il dit « l'utilisateur », ce qui rend la démo simple à mettre à jour (copie du moteur sans adaptation, hors `settings.md`).
 - **Skills** : `memory-engine` déroule le rituel (démarrage, phases, closing, Main, revue hebdomadaire) ; `second-brain` manipule les sources ; `personal-monitoring` fait la veille ; chacun applique les standards ci-dessus et porte la version du moteur.
 - **Tâches planifiées** : la **revue hebdomadaire** du samedi (préparation seule, puis cérémonie dans Main avec `/memory-engine revue`, prompt `prompts/revue-hebdomadaire.md`) et la **veille quotidienne** (skill `personal-monitoring`). `SESSIONS.md` est régénéré par chaque session avec `_memory_engine/bin/sessions.py`, jamais à la main.
-- **Revue de cohérence des areas** (à la demande, `/memory-engine revue-areas`) : prompt `prompts/revue-areas.md`, décisions dans `areas/MyMemoryEngine/docs/Cohérence des areas.md`, créé à la première revue.
+- **Revue de cohérence des areas** (à la demande, `/memory-engine revue-areas`) : prompt `prompts/revue-areas.md`, décisions dans `areas/MyMemoryEngine/docs/Areas coherence.md`, créé à la première revue.
 - **Contrôle** : `sessions.py` vérifie la mémoire (types et phases connus, un seul projet actif par area, `session` et `weight`, `waiting_since`, agents et skills à la version du moteur, liens à alias dans les tableaux).
 - **Mise au carré** d'une area : à la demande, dans une conversation de cette area.
 - **Agent de collecte** `linkedin-collect` : lancé depuis Main, source dans `_memory_engine/agents/`, déployé dans `.claude/agents/`.

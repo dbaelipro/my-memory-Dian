@@ -21,11 +21,11 @@ Zettelkasten n'est pas retenu : pas de second vocabulaire.
 | Projects | Fiches de `areas/X/projects/` en phase active |
 | Areas | Areas (`areas/X/`) |
 | Resources | `areas/X/docs/resources/` : sources externes de l'area (LinkedIn d'abord) |
-| Archives | Fiches en `monitoring` ou `cancelled` ; Drive partagé pour ce qui sort d'une area |
+| Archives | Fiches en `monitoring` ou `cancelled`, `docs/archives/` ; Drive partagé pour ce qui sort d'une area |
 
 ## CODE : le flux d'une source
-1. **Capture** : pour LinkedIn, l'utilisateur enregistre un post ; la collecte (agent `linkedin-collect`, depuis Main) l'écrit dans `sources/linkedin/`, point de stockage, avec son URL, et l'inscrit au registre `sources/linkedin/registry.md` : il n'est jamais réimporté.
-2. **Organize** : pour LinkedIn, lancé depuis Main, area par area, le rangement déplace la note dans `docs/resources/` de son area, telle quelle (texte source et URL). Un post, une area. Pas de résumé à ce stade. Les autres sources sont rangées dès la capture (voir ci-dessous).
+1. **Capture** : pour LinkedIn, l'utilisateur enregistre un post ; la collecte (agent `linkedin-collect`, depuis Main) l'écrit directement dans `docs/resources/` de son area (depuis 6.0.7), avec son URL, et l'inscrit au registre `sources/linkedin/registry.md` : il n'est jamais réimporté.
+2. **Organize** : la note est déjà à sa place, telle quelle (texte source et URL) ; seules d'anciennes notes restées dans `sources/linkedin/` se rangent depuis Main (`linkedin.py move <Area>`). Un post, une area. Pas de résumé à ce stade. Les autres sources sont rangées dès la capture (voir ci-dessous).
 3. **Distill** : quand un projet utilise une note, il ajoute une couche de consolidation progressive.
 4. **Express** : ce que produisent les projets (documents de `docs/`, livrables) ; si une source change l'orientation de l'area, le Readme est mis à jour.
 
@@ -34,7 +34,7 @@ Une **source** est un contenu écrit par quelqu'un d'autre, gardé pour ce qu'il
 
 | Source | Capture | Où vit le contenu | Note dans `docs/resources/` |
 |---|---|---|---|
-| Post LinkedIn | l'utilisateur enregistre le post ; collecte par l'agent `linkedin-collect` depuis Main | `sources/linkedin/` (point de stockage), puis `docs/resources/` au rangement | La note elle-même, texte source intact |
+| Post LinkedIn | l'utilisateur enregistre le post ; collecte par l'agent `linkedin-collect` depuis Main | `docs/resources/` de l'area, écrit par la collecte | La note elle-même, texte source intact |
 | Page web, article, newsletter (Substack…) | l'utilisateur donne l'URL dans une conversation de l'area | Dans la note : texte de l'article, ou extraits si la page ne se lit pas en entier | Une note par page |
 | Google Doc, Sheet, Slides | Lien donné par l'utilisateur ; lu par le connecteur Google Drive | Dans le Drive, jamais copié dans le dépôt | Fiche : lien, ce que c'est, pourquoi on le garde ; les couches s'ajoutent sur la fiche |
 | PDF, livre, document lourd ou « ne pas diffuser » | Fichier déposé dans le Drive partagé, au chemin `areas/<Area>/docs/` | Dans le Drive | Fiche : lien Drive, références (auteur, année, pages utiles) |

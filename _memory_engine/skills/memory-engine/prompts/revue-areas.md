@@ -26,7 +26,7 @@ Tu fais la revue de cohérence de l'ensemble des areas de la mémoire de l'utili
 4. **Présentation** : le tableau d'état, puis les constats **un par un**, du plus important au moins important. Pour chacun, la proposition et la question de décision. N'enchaîne sur le suivant qu'après la réponse de l'utilisateur.
 
 ## Ce que tu écris
-- Mets à jour l'état relevé et les décisions dans `areas/MyMemoryEngine/docs/Cohérence des areas.md` (date de la revue, une ligne par décision).
+- Mets à jour l'état relevé et les décisions dans `areas/MyMemoryEngine/docs/Areas coherence.md` (date de la revue, une ligne par décision).
 - Une **raison d'être** validée par l'utilisateur : ne l'écris pas dans le Readme de l'area depuis la revue. Note-la dans le document ci-dessus ; elle sera posée au prochain lancement ou closing de l'area (le skill vérifie la raison d'être à ces deux moments).
 - Une **fusion, un renommage ou une création d'area** validés : jamais en projet. Ajoute une idée au Readme de MyMemoryEngine (difficulté et incrément PDCA) ; si ce n'est qu'un renommage de dossier, c'est un retour d'usage.
 - Rien d'autre : aucun autre fichier d'area, aucun fichier racine.

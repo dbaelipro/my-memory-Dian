@@ -8,6 +8,7 @@ updated: 2026-12-17
 
 | Version | Date | Changement |
 |---|---|---|
+| 6.0.24 | 2026-12-17 | Synchronisé sur le moteur source 6.0.24 : skills alignés sur la 6.0 (priorité 1 selon le `weight`, « À ne pas travailler » retiré de `MAIN.md`, version « majeur », règle de branche de `standard-engine`, commit `X : mise au carré`, `docs/archives/` dans les Archives PARA) ; installation en une ligne avec `INSTALL.md` |
 | 6.0.23 | 2026-12-17 | Synchronisé sur le moteur source 6.0.23 : le skill `memory-engine` ne cite plus les projets continus dans `MAIN.md` |
 | 6.0.22 | 2026-12-17 | Synchronisé sur le moteur source 6.0.22 : notes d'origine neutres, vocabulaire unique (area, Main, Home) avec glossaire, types du frontmatter unifiés et contrôlés par `sessions.py` avec les phases, règles de version et de branche précisées, projets continus supprimés (section retirée de `MAIN.md`) |
 | 6.0.21 | 2026-12-17 | Synchronisé sur le moteur source 6.0.21, dont la démo prend désormais le numéro. Moteur neutre : tout ce qui est propre à l'utilisateur est dans `_memory_engine/settings.md` ; les Conventions orchestrent six standards du moteur (`standard-conversation-ritual`, `standard-repository-structure`, `standard-documents`, `standard-project-lifecycle`, `standard-standard`, `standard-engine`), chacun avec son champ `method` ; section « Réglages personnels » dans `MAIN.md` ; tableau des standards par méthode dans le README |

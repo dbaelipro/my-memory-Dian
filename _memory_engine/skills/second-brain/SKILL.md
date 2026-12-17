@@ -5,7 +5,7 @@ description: À utiliser dès que l'utilisateur manipule une source de connaissa
 
 # Second cerveau : manipuler les sources
 
-**Version du moteur : 6.0.23.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.24.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 %% v0 (moteur 5.2). Méthode de référence : `areas/MyMemoryEngine/docs/Source filing method.md`, qui prime sur ce skill. Skill métier en inner-sourcing : toute area peut l'améliorer, à la demande de l'utilisateur. %%
 
@@ -15,7 +15,7 @@ Réponds en français. Ce skill complète `memory-engine` (dépôt, fiches, enre
 
 ## La méthode en une minute
 Building a Second Brain (Tiago Forte), seule méthode des connaissances ; GTD reste celle des projets.
-- **PARA** : l'area = Area, la fiche d'un projet actif = Project, `docs/resources/` = Resources, fiches closes et Drive = Archives.
+- **PARA** : l'area = Area, la fiche d'un projet actif = Project, `docs/resources/` = Resources, fiches closes, `docs/archives/` et Drive = Archives.
 - **CODE** : Capture → Organize → Distill → Express.
 - **Consolidation progressive** : on ne résume pas d'avance ; chaque fois qu'un projet se sert d'une note, il ajoute une couche.
 
