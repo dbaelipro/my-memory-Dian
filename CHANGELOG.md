@@ -4,7 +4,7 @@ Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilise
 
 ## 6.0 — Le vocabulaire des méthodes (2026-12-17)
 
-Version 6.0.0. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
+Versions 6.0.0 et 6.0.21. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
 
 **Nouveautés**
 - **Areas, projets, Main.** Une area par projet Claude (`areas/<Area>/`), un projet par conversation (`areas/<Area>/projects/`), et la conversation **Main** pour le tableau de bord `MAIN.md`. Les mots « domaine », « epic » et HOME disparaissent.
@@ -19,10 +19,15 @@ Version 6.0.0. La démo prend le vocabulaire de GTD et de Building a Second Brai
 - **Pratiques de référence** : `standard-gtd-practice` et `standard-second-brain-practice`, avec un Gap analysis à remplir pour votre propre pratique.
 - Chaque skill porte la version du moteur ; `sessions.py` signale un skill périmé.
 
+**6.0.21 — un moteur neutre et ses standards**
+- **Un seul fichier personnel** : `_memory_engine/settings.md` (propriétaire, dépôt, langue, skills, tâches planifiées). Le reste du moteur dit « l'utilisateur » et se met à jour sans adaptation. `MAIN.md` y renvoie depuis sa section « Réglages personnels ».
+- **Des Conventions aux standards** : les Conventions gardent les principes et renvoient à six standards du moteur, un par geste, chacun rattaché à une méthode (GTD, Second Brain, Lean, Software Engineering). Le README les présente dans un tableau.
+
 **Pour passer de 1.1 à 6.0**
 - Lancez le prompt [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur) dans votre conversation HOME, puis renommez-la **Main**.
 - Renommez : `domains/` en `areas/`, chaque `epics/` en `projects/`, chaque `docs/biblio/` en `docs/resources/`, `HOME.md` en `MAIN.md` (ajoutez-y une section Inbox), `linkedin/` en `sources/linkedin/` et `registre.md` en `registry.md`. Supprimez les `References.md` après avoir fait une fiche de `docs/resources/` pour chaque source qui compte.
 - Frontmatter : `maj` → `updated`, `poids` → `weight`, `langue` → `language`, `verifie` → `verified`, `domaine` → `area`, `max_epics_actifs` → `max_active_projects` ; `type: domaine` → `area`, `type: epic` → `project`, `type: racine` → `root` ; phases `collecting` → `brainstorming`, `launching` → `organizing`, `abandonne` → `cancelled`.
+- Remplissez `_memory_engine/settings.md` (copié du modèle) avec votre dépôt et vos réglages.
 - Réinstallez tous les skills, et ajoutez `personal-monitoring` si vous voulez la veille. Lancez `python3 _memory_engine/bin/sessions.py` : il signale ce qui reste.
 
 **Exemples** : PersonalTrips montre un projet en attente (`waiting_for`), MyCareer un standard d'area, TechEngineering une archive.

@@ -75,7 +75,8 @@ SESSIONS.md                projets en cours, triés par weight, et lien de leur 
 REVUE.md                   revue hebdomadaire : préparée le samedi, puis cérémonie avec vous dans Main (option)
 CLAUDE.md                  contrat court, lu par Claude à chaque session
 _memory_engine/            le moteur : rien de votre contenu
-  Conventions.md           les règles, source unique ; elles priment sur le skill
+  Conventions.md           les principes et le renvoi vers chaque standard ; elles priment sur le skill
+  settings.md              vos réglages : propriétaire, dépôt, langue, tâches ; seul fichier personnel du moteur
   Guide.md                 ce guide
   CHANGELOG.md             historique des versions du moteur
   skills/memory-engine/    source du skill principal, à installer sur votre compte Claude
@@ -84,7 +85,7 @@ _memory_engine/            le moteur : rien de votre contenu
   skills/content-review/   skill consommateur d'exemple : relecture de contenus avec une grille
   agents/                  agents (linkedin-collect), copiés dans .claude/agents/ pour Claude Code
   bin/sessions.py          génère SESSIONS.md et vérifie la mémoire
-  standards/               modèle de standard générique (standard-standard.md : écrire un standard)
+  standards/               un standard par geste : conversation, structure, documents, projet, moteur, et standard-standard
   tests/                   scénarios de test des skills
   bin/linkedin*.{py,js}    scripts de la collecte LinkedIn
   model/example/           area d'exemple : modèle et espace de test

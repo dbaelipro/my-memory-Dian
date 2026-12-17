@@ -41,6 +41,30 @@ Deux pratiques de référence décrivent comment le système applique chaque mé
 
 L'arborescence, les noms de champs et leurs valeurs sont en anglais (`areas/`, `updated`, `weight`, `type: project`) ; le contenu des fiches et les noms d'areas et de projets restent dans votre langue.
 
+## Les règles : des Conventions aux standards
+
+Les règles se lisent du plus court au plus détaillé.
+
+1. **[Conventions](_memory_engine/Conventions.md)** : les principes qui valent partout et le renvoi vers chaque standard. C'est le point d'entrée.
+2. **Les standards du moteur** (`_memory_engine/standards/`) : un par geste, une page, avec son « bon » visible.
+3. **Les pratiques de référence** (`areas/MyMemoryEngine/docs/standards/`) : comment le système applique GTD et Second Brain, avec un Gap analysis à remplir pour votre pratique. Une area écrit les siens dans son `docs/standards/`.
+4. **Les skills** (`_memory_engine/skills/`) appliquent ces règles et portent la version du moteur, que `sessions.py` contrôle.
+
+Chaque standard relève d'une seule méthode (champ `method` de son en-tête) :
+
+| Standard | GTD | Second Brain | Lean | Software Engineering |
+|---|---|---|---|---|
+| [standard-conversation-ritual](_memory_engine/standards/standard-conversation-ritual.md) | | | A3 : une conversation, un objectif d'apprentissage | |
+| [standard-repository-structure](_memory_engine/standards/standard-repository-structure.md) | Areas of focus | | | |
+| [standard-documents](_memory_engine/standards/standard-documents.md) | | Organize, Resources | | |
+| [standard-project-lifecycle](_memory_engine/standards/standard-project-lifecycle.md) | Project, Natural Planning, Waiting For | | | |
+| [standard-gtd-practice](areas/MyMemoryEngine/docs/standards/standard-gtd-practice.md) | Les cinq étapes, Weekly review | | | |
+| [standard-second-brain-practice](areas/MyMemoryEngine/docs/standards/standard-second-brain-practice.md) | | PARA et CODE | | |
+| [standard-standard](_memory_engine/standards/standard-standard.md) | | | Standardized work, kaizen, PDCA | |
+| [standard-engine](_memory_engine/standards/standard-engine.md) | | | | Tout changement commité, versionnement, CHANGELOG |
+
+Tout ce qui vous est propre (propriétaire, dépôt, langue, tâches planifiées) est dans un seul fichier, [`_memory_engine/settings.md`](_memory_engine/settings.md).
+
 ## La mémoire en un coup d'œil
 
 | Fichier | Rôle |
@@ -92,7 +116,7 @@ Les skills du compte suivent dans Claude Code : ils sont synchronisés au démar
 ```text
 Cette conversation est Main. Installe MyMemoryEngine dans ce dépôt vide, sans rien me demander :
 1. Clone https://github.com/dbaelipro/my-memory-Dian à côté, et copie son contenu dans ce dépôt, sauf .git/, LICENSE, CHANGELOG.md (les notes de version du modèle) et les areas d'exemple (areas/MyCareer, areas/TechEngineering, areas/PersonalTrips).
-2. Remplace partout <votre-compte>/<votre-memoire> par le nom complet de ce dépôt (propriétaire/nom), puis <votre-memoire> seul par son nom.
+2. Remplace partout <votre-compte>/<votre-memoire> par le nom complet de ce dépôt (propriétaire/nom), puis <votre-memoire> seul par son nom. Dans _memory_engine/settings.md, ajuste la langue si besoin.
 3. Dans MAIN.md, vide les priorités d'exemple, la ligne « À ne pas travailler » et l'Inbox d'exemple, et mets le lien de cette session dans « Accès ». Dans README.md, retire la ligne des areas d'exemple de « Pour aller plus loin ». Lance python3 _memory_engine/bin/sessions.py, fais un commit sur main et pousse.
 4. Fabrique un ZIP par skill : _memory_engine/skills/memory-engine/ (en memory-engine/ à la racine du ZIP) et _memory_engine/skills/second-brain/ (en second-brain/), et donne-les-moi à télécharger.
 Termine en me disant d'ajouter ces ZIP à mon compte Claude, puis de revenir ici taper /memory-engine Main.

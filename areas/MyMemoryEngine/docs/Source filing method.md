@@ -64,4 +64,5 @@ Dans le dépôt cloné de la conversation, plein texte, d'abord dans `docs/` de 
 ## Règles qui en découlent
 - Le texte source reste dans la note, dans git : la consolidation se superpose à lui. Le Drive ne sert qu'aux archives.
 - Aucun lien vers `sources/linkedin/` : c'est un point de stockage, pas une référence.
+- `References.md` ne liste pas les notes de `docs/resources/` une par une : il y renvoie.
 - Pas de champ d'intérêt : l'utilisateur n'enregistre que des posts utiles.

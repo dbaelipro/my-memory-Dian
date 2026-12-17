@@ -1,11 +1,11 @@
 ---
 name: second-brain
-description: À utiliser dès que l'utilisateur manipule une source de connaissance dans sa mémoire (<votre-compte>/<votre-memoire>) : garder un lien, un article, un post LinkedIn, un Google Doc ou un PDF, ranger des notes dans docs/resources/, chercher ce qu'une area sait, s'en servir dans un projet, faire une note de concept. Guide pas à pas selon Building a Second Brain.
+description: À utiliser dès que l'utilisateur manipule une source de connaissance dans sa mémoire : garder un lien, un article, un post LinkedIn, un Google Doc ou un PDF, ranger des notes dans docs/resources/, chercher ce qu'une area sait, s'en servir dans un projet, faire une note de concept. Guide pas à pas selon Building a Second Brain.
 ---
 
 # Second cerveau : manipuler les sources
 
-**Version du moteur : 6.0.0.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.21.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 %% v0. Méthode de référence : `areas/MyMemoryEngine/docs/Source filing method.md`, qui prime sur ce skill. Skill métier en inner-sourcing : toute area peut l'améliorer, à la demande de l'utilisateur. %%
 

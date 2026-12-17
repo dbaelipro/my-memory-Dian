@@ -1,6 +1,6 @@
 ---
 name: linkedin-collect
-description: Importe dans le dépôt mémoire <votre-compte>/<votre-memoire> les posts LinkedIn enregistrés par l'utilisateur et pas encore importés, rangés directement dans docs/resources/ de leur area. Lecture seule sur LinkedIn, par Claude dans Chrome. Lancé depuis la conversation Main, à la demande.
+description: Importe dans le dépôt mémoire les posts LinkedIn enregistrés par l'utilisateur et pas encore importés, rangés directement dans docs/resources/ de leur area. Lecture seule sur LinkedIn, par Claude dans Chrome. Lancé depuis la conversation Main, à la demande.
 model: haiku
 ---
 

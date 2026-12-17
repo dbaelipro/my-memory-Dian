@@ -19,6 +19,11 @@
 <!-- Ce qui n'est pas encore rangé dans une area : ni area ni projet. Chaque ligne a un sort (une area, un projet, une idée, ou rien) et sort de la liste quand il est décidé ; la cérémonie du samedi la vide jusqu'à zéro. Ce n'est pas un sas pour ce qui passe par Claude : une conversation range directement dans son area. -->
 - Un sujet qui vous intéresse et qui n'a pas encore d'area, en une ligne.
 
+## Réglages personnels
+<!-- Tout ce qui vous est propre dans le moteur est dans un seul fichier : remplacez-le à l'installation, le reste se met à jour sans adaptation. -->
+- [settings](_memory_engine/settings.md) : propriétaire, dépôt, langue, skills, tâches planifiées.
+- Votre pratique des méthodes : les Gap analysis de [standard-gtd-practice](areas/MyMemoryEngine/docs/standards/standard-gtd-practice.md) et [standard-second-brain-practice](areas/MyMemoryEngine/docs/standards/standard-second-brain-practice.md), vierges au départ.
+
 ## Accès
 - [Projets en cours et leurs sessions Claude](SESSIONS.md)
 - [Description de la mémoire](README.md)

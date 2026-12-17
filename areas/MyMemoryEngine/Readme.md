@@ -10,7 +10,7 @@ updated: 2026-12-17
 ## 1. État de l'art
 **Raison d'être** : une mémoire par area, tenue par Claude, qui permet de finir les projets un par un.
 
-**Situation** : système installé depuis le modèle, version 6.0.0 ([[CHANGELOG]]).
+**Situation** : système installé depuis le modèle, version 6.0.21 ([[CHANGELOG]]).
 
 **Projets**
 

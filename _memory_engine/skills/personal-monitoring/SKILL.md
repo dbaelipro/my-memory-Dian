@@ -1,11 +1,11 @@
 ---
 name: personal-monitoring
-description: À utiliser pour la veille quotidienne de l'utilisateur (tâche planifiée du matin, ou « fais ma veille ») : au plus trois sujets utiles, avec lien, choisis d'après ses projets en cours et les problèmes favoris de ses areas (dépôt <votre-compte>/<votre-memoire>).
+description: À utiliser pour la veille quotidienne de l'utilisateur (tâche planifiée du matin, ou « fais ma veille ») : au plus trois sujets utiles, avec lien, choisis d'après ses projets en cours et les problèmes favoris de ses areas.
 ---
 
 # Veille personnelle
 
-**Version du moteur : 6.0.0.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.21.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 %% v0. %%
 
@@ -16,7 +16,7 @@ Réponds en français. Ce skill complète `memory-engine` (dépôt, règles) san
 - à la demande de l'utilisateur (« fais ma veille »).
 
 ## Étapes
-1. **Dépôt** : `git pull --ff-only origin main` (clone `<votre-compte>/<votre-memoire>`, ajouté à la session s'il manque).
+1. **Dépôt** : `git pull --ff-only origin main` (clone du dépôt de `_memory_engine/settings.md`, ajouté à la session s'il manque).
 2. **Ce qui compte aujourd'hui** :
    - les projets en `running`, `organizing` et `brainstorming` dans `SESSIONS.md`, du poids le plus faible au plus fort : lis l'objectif et la prochaine action de leur fiche ;
    - les **problèmes favoris** de chaque area (section dédiée de `areas/X/Readme.md` ; à défaut, la raison d'être et le Next) ;
