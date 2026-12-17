@@ -14,7 +14,7 @@ Vous travaillez avec Claude sur plusieurs sujets : votre carrière, un outil tec
 4. **Le focus est une règle, pas un effort.** Un seul projet actif par area, une seule prochaine action par projet, une revue chaque semaine. La conversation **Main** est le tableau de bord : elle montre les priorités et vous dit quoi faire ensuite.
 5. **Les règles sont dans le dépôt.** Les [Conventions](_memory_engine/Conventions.md) et des standards d'une page décrivent chaque geste ; un skill Claude les applique. Pour changer le comportement de Claude, on modifie un fichier et on fait un commit. Pas de serveur, pas de base de données.
 
-Ces principes viennent de deux méthodes connues : GTD pour les projets et Building a Second Brain pour les connaissances (détail plus bas).
+Ces principes viennent de méthodes connues : Getting Things Done pour les projets, Building a Second Brain pour les connaissances, le Lean pour l'amélioration continue et les pratiques du génie logiciel pour la fiabilité (détail plus bas).
 
 ## Comment ça s'articule
 
@@ -45,11 +45,14 @@ flowchart LR
 >
 > Tout le système tient sur ces correspondances.
 
-## Les deux méthodes
+## Les méthodes qui l'ont inspiré
 
-Le vocabulaire est celui de deux méthodes connues, une par usage :
-- **GTD** (David Allen) pour les projets : une seule prochaine action, un projet actif par area, une revue chaque semaine. Les phases d'un projet suivent son Natural Planning Model : `brainstorming`, `organizing`, `running`, `closing`, puis `monitoring` (terminé) ou `cancelled`. Un projet bloqué par quelqu'un porte `waiting_for`.
+Rien n'est inventé ici : le système assemble des méthodes éprouvées, et en reprend le vocabulaire pour que vous puissiez lire les originaux.
+- **Getting Things Done** (David Allen) pour les projets : une seule prochaine action, un projet actif par area, une revue chaque semaine. Les phases d'un projet suivent son Natural Planning Model : `brainstorming`, `organizing`, `running`, `closing`, puis `monitoring` (terminé) ou `cancelled`. Un projet bloqué par quelqu'un porte `waiting_for`.
 - **Building a Second Brain** (Tiago Forte) pour les connaissances : PARA pour ranger (Projects, Areas, Resources, Archives), CODE pour le flux (Capture, Organize, Distill, Express), consolidation progressive au moment où un projet se sert d'une note.
+- **Le Lean** pour l'amélioration : chaque conversation vise un objectif d'apprentissage, comme un A3 ; chaque geste est décrit par un standard d'une page (standardized work) et s'améliore par petits pas (kaizen), en cycle PDCA (Plan, Do, Check, Act) ; chaque projet se ferme par un closing qui capture ce qu'on a appris.
+- **Les pratiques du génie logiciel** pour la fiabilité : tout changement est un commit Git, le moteur a un numéro de version et un CHANGELOG, et un script (`sessions.py`) vérifie la mémoire comme un test.
+- **Un emprunt plus ponctuel** : avant de lancer un projet, Claude vous interroge une question à la fois pour vérifier sa cohérence avec l'area, à la manière du skill « grill-me » de Matt Pocock.
 
 Deux pratiques de référence décrivent comment le système applique chaque méthode : [standard-gtd-practice](areas/MyMemoryEngine/docs/standards/standard-gtd-practice.md) et [standard-second-brain-practice](areas/MyMemoryEngine/docs/standards/standard-second-brain-practice.md), avec un Gap analysis à remplir pour votre propre pratique. La théorie : [Building a Second Brain](areas/MyMemoryEngine/docs/Building%20a%20Second%20Brain.md).
 
