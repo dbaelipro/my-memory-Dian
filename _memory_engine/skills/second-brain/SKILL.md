@@ -5,7 +5,7 @@ description: À utiliser dès que l'utilisateur manipule une source de connaissa
 
 # Second cerveau : manipuler les sources
 
-**Version du moteur : 6.0.26.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.27.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 %% v0 (moteur 5.2). Méthode de référence : `areas/MyMemoryEngine/docs/Source filing method.md`, qui prime sur ce skill. Skill métier en inner-sourcing : toute area peut l'améliorer, à la demande de l'utilisateur. %%
 
@@ -52,6 +52,21 @@ Quand l'utilisateur cherche ce que sa mémoire sait sur un sujet :
 3. Rien ou trop peu : élargis aux autres areas, en lecture seule, et dis-le en une ligne.
 4. Ne cherche pas dans `sources/linkedin/` ; signale seulement, avec `python3 _memory_engine/bin/linkedin.py pending`, combien d'anciennes notes de l'area attendent d'être rangées depuis Main.
 5. Si une note trouvée sert au projet en cours, ajoute-lui une couche (« Distill »).
+
+## Archiver (Archive)
+Archiver, c'est ranger l'inactif sans rien perdre : on déplace, on ne supprime jamais.
+1. **Quoi** : une note hors méthode, une revue datée, une note importée que plus rien n'utilise ; la fiche d'un projet fini reste dans `projects/` (sa phase `monitoring` vaut archivage).
+2. **Où** : `areas/X/docs/archives/` de la même area, avec `git mv` ; le texte de la note n'est pas modifié, pas même une ligne « archivé le ».
+3. **Liens** : corrige dans le même commit tous les liens qui pointaient vers l'ancien chemin (`[[Nom]]` n'a pas de chemin, seuls les liens Markdown sont à revoir) ; relance `sessions.py`.
+4. **Retour** : une note archivée revient par `git mv` inverse, quand un projet en a besoin.
+5. **Validation** : propose, l'utilisateur valide, un seul commit `X : archivage <titre court>`, puis une ligne disant où elle est.
+
+## Nettoyage juste à temps
+Au lancement d'un projet (`memory-engine`, section 3), regarde `docs/` et `docs/resources/` de **l'area du projet** seulement :
+1. Repère au plus cinq notes qui n'aident pas ce projet : hors méthode, revues datées, doublons, sources jamais utilisées et sans lien.
+2. Pour chacune, une ligne : le titre et la raison de l'archiver.
+3. Propose le petit lot ; l'utilisateur valide, retire ou ajoute ; applique « Archiver » ci-dessus en un commit.
+4. Pas de grand rangement : ce qui ne gêne pas le projet reste là, et les autres areas se nettoient au fil de leurs projets. Zéro note à archiver est une réponse valable : dis-le en une ligne.
 
 ## Express
 Ce que les projets produisent à partir des sources va dans `docs/` ou dans les livrables du projet. Si une source change l'orientation de l'area (raison d'être, manques, idées), propose la mise à jour du Readme à l'utilisateur ; ne la fais pas sans lui.

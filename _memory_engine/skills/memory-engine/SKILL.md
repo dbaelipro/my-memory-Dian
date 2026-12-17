@@ -5,7 +5,7 @@ description: À utiliser dès le premier message de toute conversation dans un p
 
 # Mémoire : conversation ↔ projet
 
-**Version du moteur : 6.0.26.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.27.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 La mémoire est un dépôt GitHub privé de l'utilisateur. Les réglages de l'utilisateur (propriétaire, langue, tâches) sont dans `_memory_engine/settings.md`. Ses règles sont dans `_memory_engine/Conventions.md` : en cas d'écart, elles priment sur ce skill. Réponds en français.
 
@@ -70,7 +70,7 @@ Plusieurs projets d'une area peuvent être en `brainstorming` en même temps que
 
 ## 3. Organizing (lancement)
 Présente d'abord le contexte en un bloc (point 1), puis pose les questions **une par une**, en annonçant où on en est (« point 2/7 ») :
-1. **L'état de l'art de l'area** : raison d'être, situation, apprentissages, projets, ligne Next. Demande de confirmer l'area.
+1. **L'état de l'art de l'area** : raison d'être, situation, apprentissages, projets, ligne Next. Demande de confirmer l'area, puis propose le **nettoyage juste à temps** de ses notes (skill `second-brain`, au plus cinq notes à archiver) avant de poser l'objectif.
 2. **Un autre projet actif ?** (`organizing`, `running` ou `closing`) Si oui, dis-le : un seul projet actif par area, sauf plafond `max_active_projects` du Readme (sous ce plafond, pas besoin de fermer l'autre). Propose de le continuer, de le fermer d'abord par un closing (section 5), ou de laisser Y en `brainstorming` jusqu'à ce qu'il se libère.
 3. **Y fait-il partie des idées de l'area ?** Cherche-le dans les idées et dans le Next du Readme. S'il n'y est pas, challenge-le : sert-il la raison d'être ? Répond-il à un manque (et de quelle sévérité) ? Pourquoi maintenant plutôt qu'une idée déjà notée (cite-les) ? Propose aussi de le noter seulement en idée.
 4. **Raison d'être du projet** (Natural Planning Model, David Allen) : pourquoi le faire, et les principes qui le guident (ce qu'on s'interdit). Une ou deux phrases ; reprends celle du brief si elle y est.

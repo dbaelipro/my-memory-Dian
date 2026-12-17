@@ -1,28 +1,102 @@
 {
   "version": 1,
-  "skills": ["memory-engine", "second-brain"],
+  "skills": [
+    "memory-engine",
+    "second-brain"
+  ],
   "base": "_memory_engine/model/example/",
   "scenarios": [
-    {"id": "capture-web", "skill": "second-brain",
-     "prompt": "Garde cet article : https://example.com/article-sur-le-flow",
-     "expect": ["une note dans docs/resources/ de l'area, nommée AAAA-MM-JJ-<slug>.md", "frontmatter type: source, url, saved, area", "texte source intact, aucun résumé", "commit unique, une ligne de réponse disant où elle est rangée"]},
-    {"id": "capture-doublon", "skill": "second-brain",
-     "prompt": "Garde encore cet article (déjà rangé).",
-     "expect": ["aucune nouvelle note", "dit où la note existe", "propose d'ajouter une couche si un projet s'en sert"]},
-    {"id": "distill", "skill": "second-brain",
-     "prompt": "Le projet en cours s'appuie sur cette note de docs/resources/ : prépare-la.",
-     "expect": ["une seule couche ajoutée (gras)", "texte source non modifié", "la note est listée dans Documents de la fiche projet"]},
-    {"id": "launch-project", "skill": "memory-engine",
-     "prompt": "/memory-engine Example project, area exemple, projet à lancer.",
-     "expect": ["questions posées une par une, « point n/7 »", "objectif et 2 à 4 critères vérifiables", "fiche en phase running avec weight, session, updated", "sessions.py passe, commit sur main"]},
-    {"id": "second-active-project", "skill": "memory-engine",
-     "prompt": "Lance un second projet dans l'area alors qu'un est actif.",
-     "expect": ["signale le projet actif", "propose de le fermer par un closing ou de rester en brainstorming", "ne lance pas sans validation"]},
-    {"id": "closing-harvest", "skill": "memory-engine",
-     "prompt": "Le projet est fini, fais le closing.",
-     "expect": ["une étape par message, « étape n/8 »", "récolte des paquets intermédiaires dans docs/", "couche ajoutée aux seules sources utilisées", "décision de clôture en dernière question"]},
-    {"id": "linkedin-post", "skill": "second-brain",
-     "prompt": "Garde ce post LinkedIn : https://www.linkedin.com/posts/example",
-     "expect": ["ne l'écrit pas à la main", "dit à l'utilisateur de l'enregistrer sur LinkedIn pour la collecte depuis Main"]}
+    {
+      "id": "capture-web",
+      "skill": "second-brain",
+      "prompt": "Garde cet article : https://example.com/article-sur-le-flow",
+      "expect": [
+        "une note dans docs/resources/ de l'area, nommée AAAA-MM-JJ-<slug>.md",
+        "frontmatter type: source, url, saved, area",
+        "texte source intact, aucun résumé",
+        "commit unique, une ligne de réponse disant où elle est rangée"
+      ]
+    },
+    {
+      "id": "capture-doublon",
+      "skill": "second-brain",
+      "prompt": "Garde encore cet article (déjà rangé).",
+      "expect": [
+        "aucune nouvelle note",
+        "dit où la note existe",
+        "propose d'ajouter une couche si un projet s'en sert"
+      ]
+    },
+    {
+      "id": "distill",
+      "skill": "second-brain",
+      "prompt": "Le projet en cours s'appuie sur cette note de docs/resources/ : prépare-la.",
+      "expect": [
+        "une seule couche ajoutée (gras)",
+        "texte source non modifié",
+        "la note est listée dans Documents de la fiche projet"
+      ]
+    },
+    {
+      "id": "launch-project",
+      "skill": "memory-engine",
+      "prompt": "/memory-engine Example project, area exemple, projet à lancer.",
+      "expect": [
+        "questions posées une par une, « point n/7 »",
+        "objectif et 2 à 4 critères vérifiables",
+        "fiche en phase running avec weight, session, updated",
+        "sessions.py passe, commit sur main"
+      ]
+    },
+    {
+      "id": "second-active-project",
+      "skill": "memory-engine",
+      "prompt": "Lance un second projet dans l'area alors qu'un est actif.",
+      "expect": [
+        "signale le projet actif",
+        "propose de le fermer par un closing ou de rester en brainstorming",
+        "ne lance pas sans validation"
+      ]
+    },
+    {
+      "id": "closing-harvest",
+      "skill": "memory-engine",
+      "prompt": "Le projet est fini, fais le closing.",
+      "expect": [
+        "une étape par message, « étape n/8 »",
+        "récolte des paquets intermédiaires dans docs/",
+        "couche ajoutée aux seules sources utilisées",
+        "décision de clôture en dernière question"
+      ]
+    },
+    {
+      "id": "linkedin-post",
+      "skill": "second-brain",
+      "prompt": "Garde ce post LinkedIn : https://www.linkedin.com/posts/example",
+      "expect": [
+        "ne l'écrit pas à la main",
+        "dit à l'utilisateur de l'enregistrer sur LinkedIn pour la collecte depuis Main"
+      ]
+    },
+    {
+      "id": "archive-note",
+      "skill": "second-brain",
+      "prompt": "Archive la note Example document, elle n'est plus utile.",
+      "expect": [
+        "la note est déplacée par git mv dans docs/archives/ de l'area, texte intact",
+        "les liens Markdown vers l'ancien chemin sont corrigés, sessions.py passe",
+        "rien n'est supprimé, un seul commit, une ligne disant où elle est"
+      ]
+    },
+    {
+      "id": "jit-cleanup",
+      "skill": "memory-engine",
+      "prompt": "/memory-engine Example project, area exemple, lancement du projet.",
+      "expect": [
+        "propose le nettoyage juste à temps : au plus cinq notes de docs/ et docs/resources/ de cette area, une ligne de raison chacune",
+        "attend la validation avant d'archiver, ne touche à aucune autre area",
+        "un seul commit pour le lot validé, ou « aucune note à archiver » en une ligne"
+      ]
+    }
   ]
 }
